@@ -1,7 +1,7 @@
 ---
 title: Bridge 케이스 스터디
 layout: default
-nav_order: 4
+nav_order: 5
 has_children: true
 permalink: /bridge/
 ---
