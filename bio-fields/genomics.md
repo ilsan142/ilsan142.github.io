@@ -92,6 +92,17 @@ nav_order: 5
 {: .important }
 > **HGP의 비용·기간 신화** — 처음 예산은 30억 달러였지만 최종 27억으로 끝났고, 일정도 2003년으로 *조기* 완료되었다. 그러나 그 *완성된 게놈* 은 유클로마틴 영역 약 92%였고, telomere·centromere·rDNA 등 반복 영역은 빠져 있었다. T2T-CHM13 (2022)이 이를 마지막까지 채웠다.
 
+#### HGP에 앞선 결정적 발견
+
+- **1944 Avery·MacLeod·McCarty**: Pneumococcus transforming principle이 DNA임을 증명. 1928 Griffith 실험의 분자 정체 규명.
+- **1952 Hershey·Chase**: phage 실험으로 DNA가 유전 정보 매개체임을 확정 (P32, S35 라벨).
+- **1958 Meselson·Stahl**: DNA 반보존적 복제 (N15 → N14 density gradient).
+- **1961 Nirenberg·Matthaei**: 유전 코드 해독 시작 (UUU → Phe).
+- **1970 Smith·Wilcox**: 첫 restriction enzyme HindII — 분자 클로닝의 시작.
+- **1972 Berg**: SV40 + λ DNA 재조합 — 재조합 DNA 기술.
+- **1983 Mullis**: PCR 발명 (1993 Nobel) — 시퀀싱 전제 기술.
+- **1986 Hood, Hunkapiller**: 자동 fluorescent Sanger sequencer — HGP 가능케 함.
+
 ### Celera vs Public — 경쟁의 의미
 
 1998년 Craig Venter가 Celera Genomics를 세우고 **whole genome shotgun (WGS)** 방식으로 *공공 컨소시엄보다 빨리, 더 싸게* 인간 게놈을 완성하겠다고 선언했다. 공공 컨소시엄(NIH·Wellcome Trust·Sanger 등)은 BAC-by-BAC (큰 클론 단위로 자르고 정복) 방식을 고수하던 시기였다.
@@ -113,6 +124,30 @@ T2T 컨소시엄이 발표한 CHM13는 다음 점에서 새 시대를 열었다:
 - **반복 영역 해석**: rDNA arrays, centromere α-satellite, segmental duplication 영역의 변이가 처음으로 *제대로* 카탈로그됨.
 - **기술 조합**: PacBio HiFi + ONT ultra-long + Hi-C + Strand-seq, 그리고 *수동 큐레이션*.
 - **단점**: CHM13는 *complete hydatidiform mole* 세포주(난자 1개만의 게놈 복제) — 즉 *단일 haplotype*. 다양성을 담지 못함.
+
+#### T2T가 채운 영역 — 구체적으로
+
+GRCh38이 빠뜨린 8%는 *대부분 반복 영역* 이었다. T2T-CHM13가 채운 영역의 분자생물학적 의미:
+
+| 영역 | 새 서열 | 생물학적 의의 |
+|---|---|---|
+| **rDNA arrays** | 5개 acrocentric chr (13, 14, 15, 21, 22) 단완 약 10 Mb × 5 = 50 Mb | 47S pre-rRNA (28S+18S+5.8S) 유전자 ~400 카피, nucleolus 형성 핵심. NOR (nucleolar organizing region). |
+| **Centromere α-satellite** | chromosome당 ~3-5 Mb, 171 bp 단위가 *high-order repeat (HOR)* 로 조직 | CENP-A nucleosome 결합 → kinetochore assembly → 정상 chromosome segregation. |
+| **Segmental duplication** | ~218 Mb (인간 게놈의 7%, GRCh38은 ~190 Mb) | SD 영역은 *유전자 중복·신규 유전자 진화* 핫스팟. *SRGAP2C* (인간 뇌 진화), *TBC1D3*, *BOLA2* 등. |
+| **Acrocentric short arm** | 13p, 14p, 15p, 21p, 22p — 약 80 Mb | Robertsonian translocation 핫스팟 (다운증후군 일부 원인). |
+| **PAR (Pseudoautosomal Region)** | PAR1 (2.7 Mb, Xp/Yp), PAR2 (320 kb, Xq/Yq) 완전체 | 남성 감수분열 시 XY 재조합 필수. SHOX deletion → Léri-Weill, Turner 단신. |
+
+T2T-CHM13의 새 변이 카탈로그에는 *약 2 million SNV*, *수만 개 SV* 가 새로 포함되었다 (Aganezov et al. *Science* 2022).
+
+### 한국인 게놈 자원
+
+- **KPGP (Korean Personal Genome Project)** — 한국인 64명 long-read assembly (2021).
+- **KRGDB (Korean Reference Genome DB)** — 약 1,722명 WGS (Jung et al. 2020).
+- **KOREF / KOREF1.0** — 한국인 참조 게놈 (Cho et al. 2016, *Sci Data*).
+- **KoGES (Korean Genome and Epidemiology Study)** — 코호트 ~21만 명, KCHIP (Korean array, ~830k SNP) + WES 일부.
+- **K-CURE / NBK (National Bioresource of Korea)** — 임상 코호트 연계.
+
+한국인 특이 변이의 예: *ALDH2*\*504Lys (rs671) — 동아시아 ~30-40% 보유, 알코올 flushing·식도암 위험. CYP2C19\*2/\*3 — 동아시아에서 PPI·clopidogrel 대사 변동.
 
 ### Pangenome — 참조 게놈의 종말
 
@@ -183,6 +218,9 @@ T2T 다음 단계는 **Pangenome** 이다. HPRC(Human Pangenome Reference Consor
 
 단백질 코딩 영역 전체. 약 1.2% 영역에서 단일 유전자 질환의 **85% 이상** 의 원인 변이가 발견된다. 이 효율 때문에 임상에서는 WGS 전에 **WES (whole exome sequencing)** 가 먼저 보편화되었다.
 
+{: .note }
+> **GENCODE v45 (2024) 인간 어노테이션 수치** — 단백질 코딩 유전자 **19,969**, lncRNA **19,328**, processed pseudogene **10,151**, miRNA **1,879**, snoRNA **943**, snRNA **1,901**. 총 transcript은 약 **252,000** (한 유전자 평균 ~12 isoform). 이 수치는 매년 조금씩 변하지만, "20,000 코딩 유전자" 라는 1999년 추정치는 21세기 들어 더 깎이고 정밀화되는 중.
+
 #### 반복서열의 분류
 
 | 유형 | 길이 | 인간 게놈 비율 | 대표 |
@@ -197,6 +235,18 @@ T2T 다음 단계는 **Pangenome** 이다. HPRC(Human Pangenome Reference Consor
 
 {: .note }
 > **Barbara McClintock** 이 1940년대 옥수수에서 transposable element 를 발견했을 때 학계는 무시했다. 1983년 Nobel상 수상이 그녀의 늦은 정당화였다. 오늘날 우리는 transposon이 유전체 진화의 *주요 동력* 임을 안다.
+
+##### Alu 요소의 분자생물학
+
+**Alu** 는 영장류 특이 SINE으로, 7SL RNA에서 진화. 길이 ~300 bp, 인간 게놈에 약 **1.1 million copy** (게놈의 11%). 활성 카피는 RNA Pol III로 전사 → poly(A) tail → ORF2p (LINE-1 유래) machinery로 *trans*-mobilization → 새 위치 삽입. Alu 신규 삽입율은 *20-200 신생아 중 1건*. Alu Alu 재조합은 **NF1, BRCA1, LDLR** 유전자의 deletion 흔한 메커니즘.
+
+##### LINE-1 (L1HS) 의 활성
+
+전체 ~500,000 L1 카피 중 *retrotransposition active* 한 건 약 **80-100개**. 모든 사람은 어느 정도 *somatic L1 insertion* 을 보유 (특히 뇌 신경세포·암세포에서 풍부). Coufal 2009 *Nature* — 인간 뇌 신경 progenitor에서 L1 활성. **MORC1, PIWIL** 등이 germline에서 L1 억제 (Pachytene piRNA system).
+
+##### Telomere 반복 (TTAGGG)
+
+각 인간 chromosome 말단에 (TTAGGG)n 반복, 인간 평균 **5-15 kb** (출생 시) → 분열마다 50-200 bp 단축. **Telomerase** (TERT + TERC)가 줄기세포·생식세포·암세포에서 재합성. **Shelterin complex** (TRF1, TRF2, POT1, TIN2, TPP1, RAP1)가 telomere 보호. *TERT* promoter mutation (C228T, C250T)은 흑색종·교모세포종에서 가장 흔한 비코딩 driver mutation.
 
 #### 가성유전자 (Pseudogene)
 
@@ -257,6 +307,30 @@ SV는 short-read로는 *검출 자체가 어렵다*. Long-read·optical mapping�
 
 L1 (LINE-1) 중 약 100개 카피가 *현재도 활성*. 새 세대마다 약 1개 신규 삽입 추정. 일부는 질병 원인 (혈우병 일부 케이스가 L1 삽입).
 
+#### 구체적 SV / CNV 임상 사례
+
+| 변이 | 위치 | 표현형 |
+|---|---|---|
+| **22q11.2 deletion** (~3 Mb, 평균 90개 유전자) | 22q11.2, *TBX1* 포함 | DiGeorge / Velocardiofacial syndrome — 흉선 저형성, 심장기형, 부갑상선 저하 |
+| **15q11-q13 deletion** (~5-7 Mb) | 부계 손실 → Prader-Willi (식욕 항진, 비만), 모계 손실 → Angelman (지적장애, "happy puppet") | imprinting cluster |
+| **1p36 deletion** | 1p 말단 | 가장 흔한 terminal deletion, 지적장애 |
+| **CMT1A duplication** (~1.5 Mb) | 17p11.2, *PMP22* | Charcot-Marie-Tooth 1A — 가장 흔한 유전성 신경병 |
+| **HBA deletion** | 16p13.3, *HBA1/HBA2* | α-thalassemia (-α/-α 또는 --/-α) |
+| **DMD intragenic deletion** | Xp21.2, *DMD* | Duchenne / Becker MD — exon skipping 약물 표적 (exon 51, 53) |
+| **BCR-ABL t(9;22)** | Philadelphia chromosome | CML — imatinib 표적 (1세대 TKI) |
+| **TMPRSS2-ERG fusion** | t(21;22) 또는 interstitial deletion | 전립선암 ~50% |
+
+### 3.4 멘델 유전 양식 — 분자 수준 사례
+
+| 양식 | 메커니즘 | 대표 질환 |
+|---|---|---|
+| **상염색체 우성 (AD)** | 한 allele LoF로 충분 (haploinsufficiency) 또는 GoF | *NF1* 신경섬유종증, *HTT* 헌팅턴병 (CAG repeat expansion, >36 단위) |
+| **상염색체 열성 (AR)** | 두 allele 모두 LoF 필요 | *CFTR* 낭포성섬유증 (ΔF508 가장 흔함, NBD1 폴딩 결함), *PAH* PKU, *HBB* 겸상적혈구 (β6 Glu→Val) |
+| **X 연관 열성** | 남성에서 한 allele만으로 발현 | *DMD* 듀시엔, *F8/F9* 혈우병 A/B, *G6PD* 결핍 |
+| **X 연관 우성** | | *MECP2* Rett (여아만 생존) |
+| **미토콘드리아 (모계)** | mtDNA 변이, heteroplasmy | LHON (*MT-ND1* 등), MELAS (*MT-TL1* m.3243A>G) |
+| **삼염기 반복 확장** | unstable repeat | *FMR1* CGG (>200, Fragile X), *HTT* CAG, *DM1 DMPK* CTG |
+
 ---
 
 ## 4. 세부 영역
@@ -272,6 +346,16 @@ L1 (LINE-1) 중 약 100개 카피가 *현재도 활성*. 새 세대마다 약 1�
 - **Gene gain/loss**: 인간 lineage에서 *추가된* 유전자는 거의 없지만, 유전자가 *잃은* 사례는 많다. *MYH16* loss (4 mya) → 턱 근육 약화 → 두개골 확장 가설.
 - **Accelerated regions**: HAR (Human Accelerated Region) — 침팬지까지 보존이었다가 인간에서 급변. HAR1은 뇌 발달 lncRNA.
 
+##### 인간 lineage 특이 유전자·변이
+
+- **FOXP2**: 인간 lineage에서 두 amino acid 변화 (T303N, N325S, ~200 kya). 언어·발성 장애와 연관 (KE family, 1990s).
+- **SRGAP2C**: 인간 특이 partial duplication (~2.4 mya). neuron dendritic spine 성숙 지연 → 더 풍부한 시냅스. *Charrier 2012 Cell*.
+- **ARHGAP11B**: 인간 특이 partial duplication. basal progenitor 증식 → 신피질 확장.
+- **NOTCH2NL**: 1q21.1 인간 특이 duplication, 신피질 발달. 1q21.1 microdeletion/duplication → 두뇌 크기 변동.
+- **MCPH1, ASPM, CDK5RAP2, CENPJ** — primary microcephaly 유전자, 인간 lineage에서 강한 양성 선택.
+- **Lactase persistence**: *LCT* 상류 *MCM6* intron의 -13910\*T (유럽) / -14010\*C (동아프리카) — 성인 lactase 발현 유지. 농업·낙농 등장 이후 분리 selection 사례 (~7,500 ya 유럽).
+- **EPAS1**: 티베트인의 고산 적응 — 데니소바인에서 introgression된 haplotype (Huerta-Sánchez 2014 *Nature*).
+
 ### 4.2 인구 유전체학 (Population Genomics)
 
 - 1000 Genomes, gnomAD, UK Biobank, All of Us, KoGES 등이 데이터 기반.
@@ -286,6 +370,42 @@ L1 (LINE-1) 중 약 100개 카피가 *현재도 활성*. 새 세대마다 약 1�
 - **약물유전체학(Pharmacogenomics)**: CYP2D6, TPMT, HLA-B*57:01 (abacavir HSR).
 - **결핵·코로나 같은 감염병** 도 인간 측 유전체 영향 (예: TLR3 결손 → severe COVID).
 
+##### 한국인 임상 PGx 주요 변이
+
+| 유전자 | 변이 | 약물·결과 |
+|---|---|---|
+| *CYP2C19* \*2 (rs4244285), \*3 (rs4986893) | 동아시아 ~30% poor metabolizer | clopidogrel 활성 대사물 ↓ → stent thrombosis 위험 |
+| *UGT1A1* \*6 (rs4148323, G71R) | 동아시아 특이 | irinotecan 독성 (호중구감소) |
+| *NUDT15* R139C (rs116855232) | 동아시아 ~10% | thiopurine (6-MP, azathioprine) 골수억제 |
+| *HLA-B\*15:02* | 동남아·한국 일부 | carbamazepine SJS/TEN 위험 |
+| *ALDH2* \*504Lys (rs671) | 동아시아 ~30-40% | 알코올 flushing, 식도암·간암 ↑ |
+| *CYP3A5* \*3 (rs776746) | 동아시아 ~70% non-expressor | tacrolimus 용량 ↓ (이식 환자) |
+
+#### 인구 코호트 — 한눈에 비교
+
+| 코호트 | 규모 | 데이터 | 특이점 |
+|---|---|---|---|
+| **1000 Genomes Phase 3** | 2,504명 (26 인구) | low-coverage WGS + WES | 최초 다인구 공개 |
+| **TOPMed** (NHLBI) | ~158,000 | WGS 30x | 미국 다양 인구, imputation panel |
+| **gnomAD v4** | 807,162 (730k exome + 77k genome) | WES/WGS aggregate | 변이 빈도 표준 |
+| **UK Biobank** | 500,000 | WES 50만, WGS 20만 + array, EHR, imaging | 형질 풍부 |
+| **All of Us** (US) | 목표 1M | WGS + EHR + 자가 보고 | 다양성 강조 |
+| **BioBank Japan (BBJ)** | ~200,000 | array, 일부 WGS | 동아시아 최대 |
+| **KoGES** (한국) | ~210,000 | KCHIP array + WES | 한국 표준 |
+| **TaiwanBiobank** | ~200,000 | array | |
+| **Estonian Biobank** | ~200,000 | array, WGS 일부 | 의료 보고 받음 |
+| **FinnGen** | ~520,000 | array, EHR | population bottleneck 활용 |
+
+#### 인구 다양성 — F_ST 예시
+
+- 인간 *대륙간* F_ST ~ 0.10-0.15 (낮은 편 — 다른 영장류보다 적은 분화).
+- 한국인-일본인 F_ST ~ 0.007 (매우 가까움).
+- 한국인-CHB(베이징 한족) F_ST ~ 0.006.
+- 한국인-유럽(CEU) F_ST ~ 0.09.
+- 유럽 내(예: TSI vs FIN) F_ST ~ 0.01.
+
+GWAS 시 PC1-5가 보통 *대륙 간* 차이, PC6-10이 *대륙 내* 미세 구조를 잡는다.
+
 ### 4.4 메타게놈학 (Metagenomics)
 
 환경(토양·해양·장)에서 추출한 *모든* 미생물 DNA를 한 번에. 자세히는 [microbiomics](microbiomics).
@@ -299,6 +419,18 @@ L1 (LINE-1) 중 약 100개 카피가 *현재도 활성*. 새 세대마다 약 1�
 - Svante Pääbo (2022 Nobel) — 네안데르탈인 게놈.
 - 인간 비-아프리카 인구의 약 1-2% 네안데르탈 DNA. 멜라네시아인은 4-6% 데니소바.
 - aDNA는 매우 단편화 (< 50 bp) 되고 *deamination* (C→T) 패턴이 시그니처.
+
+##### Introgression의 분자생물학적 흔적
+
+비-아프리카 인구가 보유한 네안데르탈 introgression 영역의 기능:
+
+- **OAS1/2/3 cluster** (12q24): 항바이러스 면역. 네안데르탈 haplotype이 COVID-19 *보호*.
+- **LZTFL1** (3p21.31): 네안데르탈 haplotype이 COVID-19 *중증화* 위험 (Zeberg & Pääbo 2020 *Nature*).
+- **BNC2**: 피부 색소.
+- **HLA-A\*11, HLA-B\*73**: 일부 HLA allele이 네안데르탈·데니소바 유래 (Abi-Rached 2011).
+- **EPAS1**: 티베트인 고산 적응 — 데니소바 유래 (Huerta-Sánchez 2014).
+
+aDNA library prep: **single-stranded library** (Meyer & Kircher 2010), **USER enzyme treatment** (uracil 제거로 deamination artifact 감소), **enrichment capture** (myBaits, 1240k panel — 1.24M SNP)로 효율적 채취.
 
 ### 4.6 개인 유전체 (Personal Genomics)
 
@@ -319,6 +451,15 @@ L1 (LINE-1) 중 약 100개 카피가 *현재도 활성*. 새 세대마다 약 1�
 - **De Bruijn graph** (short-read; SPAdes, ABySS) vs **OLC** (long-read; HiCanu, Hifiasm).
 - **Scaffold**: Hi-C, BioNano optical map, linked-read로 contig 연결.
 - 메트릭: **N50** — contig 길이의 중앙값(누적). 클수록 좋음. T2T 인간은 chromosome-level (N50 = 100+ Mb).
+
+##### Assembly 품질 메트릭
+
+- **N50 / NG50**: 누적 길이 50% 도달 contig 길이. NG50은 *기대 게놈 크기* 기준.
+- **L50**: N50 도달까지 contig 개수.
+- **Completeness**: BUSCO score — 보존 single-copy 유전자 회수율 (mammals 9,226 유전자 set).
+- **Error rate**: Merqyl k-mer 기반, QV 점수 (QV40 = 1/10⁴ error, T2T-CHM13는 QV ~73).
+- **Mis-assembly**: Hi-C / linkage data로 검출.
+- **Phasing**: trio-binning (parent reads로 hap 분리), 또는 HapMap-aware assembler (hifiasm phased).
 
 ### 4.8 어노테이션 (Genome Annotation)
 
@@ -357,6 +498,10 @@ dideoxy chain termination. ddNTP가 들어가면 사슬이 멈춤. 4개 lane에�
 - 길이 ~ 800 bp.
 - 비싸고 느림 (한 번에 한 쌍).
 - 여전히 임상 *confirmation*, *MLST*, *PCR amplicon 확인* 에서 표준.
+
+##### Sanger 화학의 분자생물학
+
+ddNTP는 3'-OH가 없어 다음 nucleotide 추가 불가 → chain termination. 4개 반응(ddA/T/G/C) 또는 4-color 형광 ddNTP 한 통 → 길이별 분리 (capillary electrophoresis, ~96 capillary). HGP 시기 ABI 3730xl은 한 run당 96×800 bp = 약 77 kb 산출. 인간 게놈 30억 bp ÷ 77 kb = *약 40,000 run* — 대규모 자동화 필요했던 이유.
 
 #### NGS — short-read (Illumina)
 
@@ -456,6 +601,21 @@ short-read 시대에는 SV가 *놓쳐졌다*. long-read·pangenome 시대에 들
 
 GRCh38은 주로 유럽계 게놈 기반. 비유럽 인구에서 *artifact variant* 가 흔히 발견된다. Pangenome이 해결책이지만 임상 채택은 더디다.
 
+### 6.5 ELSI — 유전체 데이터의 윤리·법·사회
+
+HGP는 *전체 예산의 5%* 를 ELSI (Ethical, Legal, Social Implications) 프로그램에 배정했다. 1990-2000년대 정립된 원칙:
+
+- **Bermuda Principles (1996)**: 1 kb 이상 신규 서열은 24시간 내 GenBank 공개.
+- **Fort Lauderdale Agreement (2003)**: 1차 자료 생산자 vs 사용자 책임 분담.
+- **Common Rule (2018, 미국)**: 광범위 동의 (broad consent) 허용.
+- **GDPR (EU, 2018)**: 유전 정보는 *특수 범주 민감 데이터*. 명시적 동의·국외 이전 제한.
+
+##### 한국 ELSI 환경
+
+- **생명윤리 및 안전에 관한 법률** (생명윤리법, 2005 제정·여러 차례 개정): 유전자검사기관 등록, IRB 심의, 동의 의무.
+- **개인정보 보호법 + 가명정보**: 가명처리된 임상·유전체 데이터는 동의 없이 연구 활용 허용 (2020 개정).
+- **데이터심의위원회 (DAC)**: KoGES, K-CURE 등 거대 코호트 접근 통제.
+
 ### 6.5 Missing heritability
 
 GWAS가 발굴한 변이로 설명되는 형질 분산은 *기대치보다 훨씬 적다*. 예: 키는 heritability ~80%인데 GWAS hits로는 ~25%만 설명. *rare variant*, *epistasis*, *GxE*, *epigenetic*, *데이터 양*, *모델 부족* 등 후보 가설.
@@ -500,6 +660,13 @@ PacBio HiFi + ONT R10이 *Illumina를 대체* 할 가능성. 특히 임상 SV·�
 - 2010 *Mycoplasma mycoides* 합성 게놈 (Venter group).
 - 2023 효모 *Sc2.0* — 합성 효모 16 chromosome 완성.
 - 장기적으로 *디자인된 미생물* 산업 진입.
+
+##### 합성 게놈 이정표
+
+- **JCVI-syn1.0** (2010 *Science*): *M. mycoides* 게놈 1.08 Mb 합성·이식. 첫 "synthetic cell".
+- **JCVI-syn3.0** (2016 *Science*): 473개 유전자만 남긴 *minimal cell*. 그중 약 ⅓ 기능 불명 — *생명의 최소 부품 목록*.
+- **Sc2.0 / Yeast 2.0** (Boeke 컨소시엄, 2023-24): *S. cerevisiae* 16 chromosome 전체 합성, ~50,000 LoxPsym site 도입 → *SCRaMbLE* (random rearrangement)로 진화 실험.
+- **E. coli rE.coli-57** (Church 2016) — 64 → 57 codon 압축 (sense codon 재할당, 비표준 amino acid 도입 가능).
 
 ### 7.6 AI와 임상 의사결정
 

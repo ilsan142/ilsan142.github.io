@@ -322,9 +322,27 @@ DNA-binding domain 모티프(zinc finger, helix-turn-helix, leucine zipper)는 �
 
 DNA 복제는 **특정 위치(origin)** 에서 시작됩니다.
 
-- *E. coli*: origin 1개 (**oriC**, ~245 bp) — 전체 게놈 4.6 Mb를 양방향으로 동시 복제
-- 인간 (진핵): origin 수만 개 — 한 origin이 ~100 kb 책임. 전체 게놈 3 Gb를 6~8시간 안에 복제하려면 다중 origin 필수
-- 효모 (*S. cerevisiae*): **ARS (Autonomously Replicating Sequence)** — 효모 origin의 별명, 분자생물학 실험에 자주 등장
+- *E. coli*: origin 1개 (**oriC**, ~245 bp) — 9-mer DnaA box × 5개 + 13-mer AT-rich (unwinding 영역). 전체 게놈 4.6 Mb를 양방향으로 동시 복제, ~40분 소요
+- 인간 (진핵): origin 수만 개 (~30,000~50,000 추정) — 한 origin이 ~100 kb 책임. 전체 게놈 3 Gb를 6~8시간 안에 복제하려면 다중 origin 필수. 진핵 origin은 명확한 consensus 서열 없음 (chromatin 상태가 더 중요)
+- 효모 (*S. cerevisiae*): **ARS (Autonomously Replicating Sequence)** — `WTTTAYRTTTW` (ACS, ARS Consensus Sequence). 효모 origin의 별명, 분자생물학 실험에 자주 등장
+
+#### Licensing — 한 세포주기에 한 번만 복제하는 안전장치
+
+진핵의 복제 시작은 두 단계로 시간적으로 분리됨 (over-replication 방지):
+
+```
+G1 phase: ORC (Origin Recognition Complex, 6-subunit) → origin 결합
+                ↓
+          Cdc6 + Cdt1 동원
+                ↓
+          MCM2-7 helicase double hexamer 로딩 ("licensing")
+                ↓
+S phase 시작: CDK + DDK 인산화 → CDC45·GINS 결합 → CMG 활성 → 풀기 시작
+                ↓
+          한 번 발사된 origin은 그 cycle 내내 재로딩 불가 (Geminin이 Cdt1 억제)
+```
+
+**Cancer 연관**: ORC·MCM 발현 증가는 종양 마커. **Geminin loss-of-function** → re-replication → genome instability.
 
 ### 5.3 리플리좀(Replisome) — 복제 기계
 
@@ -332,15 +350,19 @@ DNA 복제는 **특정 위치(origin)** 에서 시작됩니다.
 
 | 단백질 | 역할 |
 |---|---|
-| **Helicase** (헬리카제, *E. coli*: DnaB) | 이중나선을 풀어 단일가닥으로 |
-| **SSB / RPA** (Single-Strand Binding Protein) | 풀린 단일가닥이 다시 안 붙게 보호 |
-| **Topoisomerase I / II (Gyrase)** | 풀림으로 생기는 위쪽의 supercoil을 제거 |
-| **Primase** (프라이마제, *E. coli*: DnaG) | 짧은 RNA primer를 깔아 polymerase의 시작점 제공 |
-| **DNA polymerase III** (대장균) / **Pol δ, ε** (진핵) | 실제 DNA 합성 (5'→3') |
-| **DNA polymerase I** (대장균) / **Pol δ** (진핵) | RNA primer 제거 + 그 자리 채움 |
-| **DNA ligase** | Okazaki fragment 끝 연결 (인산다이에스터 결합) |
-| **Sliding clamp** (대장균: β-clamp, 진핵: PCNA) | polymerase가 DNA에서 떨어지지 않게 잡아줌 (processivity) |
-| **Clamp loader** (RFC) | sliding clamp를 DNA에 끼워 넣음 |
+| **Helicase** (헬리카제, *E. coli*: DnaB / 진핵: **MCM2-7 complex + CDC45 + GINS = CMG**) | 이중나선을 풀어 단일가닥으로. CMG는 leading strand를 따라 3'→5' 이동 (Costa·Berger 2020) |
+| **SSB / RPA** (Single-Strand Binding Protein) | 풀린 단일가닥이 다시 안 붙게 보호. RPA = 70/32/14 kDa heterotrimer, 한 분자가 ~30 nt ssDNA 덮음 |
+| **Topoisomerase I / II (Gyrase)** | 풀림으로 생기는 앞쪽의 (+)supercoil 제거. Topo I = single-strand 절단, Topo II = double-strand. **항암제 표적**: irinotecan/topotecan (Topo I), etoposide/doxorubicin (Topo II) |
+| **Primase** (프라이마제, *E. coli*: DnaG / 진핵: **Pol α-primase** 4-subunit) | 8-12 nt RNA primer를 깔아 polymerase의 시작점 제공 |
+| **DNA polymerase III** (대장균) / **Pol δ (lagging), Pol ε (leading)** (진핵) | 실제 DNA 합성 (5'→3'). 인간 Pol ε = POLE catalytic, Pol δ = POLD1. 둘 다 3'→5' proofreading exonuclease |
+| **DNA polymerase I** (대장균) / **FEN1 + Pol δ** (진핵) | RNA primer 제거 + 그 자리 채움. FEN1 = flap endonuclease |
+| **DNA ligase** (대장균: LigA / 진핵: **Lig1**) | Okazaki fragment 끝 연결 (인산다이에스터 결합). NAD⁺ (대장균) 또는 ATP (진핵) 사용 |
+| **Sliding clamp** (대장균: β-clamp, 진핵: **PCNA**, homotrimer ring) | polymerase가 DNA에서 떨어지지 않게 잡아줌. PCNA = "유전체의 도구띠" — repair·translesion·재조합 단백질 모두 PIP-box로 결합 |
+| **Clamp loader** (**RFC** Replication Factor C, 5-subunit pentamer) | sliding clamp를 DNA에 ATP-dependent로 끼워 넣음 |
+| **Telomerase** (TERT 단백질 + **TERC** RNA template + dyskerin) | 텔로미어 연장. TERC의 `CUAACCCUAAC` template로 인간 `TTAGGG` 반복 합성 |
+
+{: .note }
+> **인간 Pol α-primase 의 핸드오프**: Pol α-primase가 ~30 nt 만든 후 (RNA 8-12 nt + iDNA 20-30 nt), RFC가 PCNA를 로딩 → Pol α 떨어짐 → Pol ε(leading) 또는 Pol δ(lagging) 가 PCNA에 결합해 elongation. 이게 "polymerase switching" — 진핵 복제의 핵심 정밀 단계.
 
 ### 5.4 Leading vs Lagging Strand
 
@@ -365,21 +387,41 @@ DNA 합성은 **5'→3' 방향만** 가능. 그런데 이중나선의 두 가닥
 
 ### 5.5 종결과 텔로미어(Telomere)
 
-선형 염색체의 끝은 복제할 때마다 짧아집니다 (**end-replication problem**). 마지막 primer 자리는 채워지지 않기 때문.
+선형 염색체의 끝은 복제할 때마다 짧아집니다 (**end-replication problem**). 마지막 primer 자리는 채워지지 않기 때문 — DNA polymerase는 **3'-OH만 사용** 하므로, lagging strand 5' 끝의 RNA primer 제거 후 그 자리를 채울 방법이 없음 → 한 분열당 ~50-100 bp 손실.
 
 해결책: **텔로미어(Telomere)**
-- 끝쪽에 반복 서열 (인간: `TTAGGG` × 수천~수만 번) — 잘려도 정보 손실 없음
-- **Telomerase** (텔로머라제, Carol Greider·Elizabeth Blackburn·Jack Szostak, 2009년 노벨상) — RNA template를 이용해 텔로미어 연장
-- 대부분 체세포(somatic)에서 telomerase 꺼져 있음 → 분열할 때마다 짧아짐 → **세포 노화(senescence)** 의 분자적 시계 (**Hayflick limit**)
-- 줄기세포·생식세포·암세포 → telomerase 켜져 있음 → 무한 분열
+- 끝쪽에 반복 서열 (인간: `TTAGGG` × ~2,500~수천 번, 평균 10-15 kb 신생아 ↓ 5-7 kb 노년) — 잘려도 정보 손실 없음
+- **Shelterin 복합체**: TRF1, TRF2, POT1, TIN2, TPP1, RAP1 — 텔로미어를 덮어 **t-loop** (3' overhang이 안으로 접혀 들어감) 형성. DNA repair 기구가 텔로미어를 DSB로 오인하지 못하게 차단
+- **Telomerase** (텔로머라제, Carol Greider·Elizabeth Blackburn·Jack Szostak, 2009년 노벨상) — **TERT** (역전사효소) + **TERC** (RNA template, 451 nt) + dyskerin/NOP10/NHP2/GAR1. TERC의 `3'-CCCAAUCCC-5'` template로 인간 `TTAGGG` 합성
+- 대부분 체세포(somatic)에서 telomerase 꺼져 있음 → 분열할 때마다 짧아짐 → **세포 노화(senescence)** 의 분자적 시계 (**Hayflick limit**, 1961, ~50-70 분열). 짧아진 텔로미어 → p53 활성 → senescence 또는 apoptosis
+- 줄기세포·생식세포·암세포 → telomerase 켜져 있음 → 무한 분열. **TERT promoter mutation** (C228T, C250T) — 흑색종 71%, glioblastoma 83% 등에서 발견, 가장 흔한 non-coding 발암 변이
+- **Alternative Lengthening of Telomeres (ALT)**: telomerase 없이 HR로 연장 — sarcoma·일부 glioma. ATRX/DAXX loss와 연관
+
+| 질환 | 메커니즘 |
+|---|---|
+| **Dyskeratosis congenita** | TERT, TERC, DKC1 (dyskerin) 변이 → 짧은 텔로미어 → 골수부전 |
+| **Idiopathic pulmonary fibrosis (IPF)** | TERT/TERC 변이 가족력 ~15% |
+| **Aplastic anemia** | 텔로미어 짧음과 연관 |
 
 {: .tip }
 > 텔로미어 길이는 노화·암 연구의 핵심 marker. 짧은 텔로미어 = 노화 가속, 긴 텔로미어 = 암 위험. 두 방향 모두 위험하다는 게 함정.
 
 ### 5.6 충실도(Fidelity)와 교정(Proofreading)
 
-DNA polymerase III의 자체 오류율: ~1/10⁵. **3'→5' exonuclease (proofreading) 활성** 으로 약 1/10⁷~10⁸.
-이후 mismatch repair (MMR) 까지 거치면 최종 오류율 ~1/10⁹~10¹⁰ — 한 세대당 인간 게놈(3×10⁹ bp)에 새 점돌연변이 약 50~100개.
+DNA 복제의 정확도는 **다층 방어** 로 달성:
+
+| 단계 | 오류율 | 메커니즘 |
+|---|---|---|
+| **Nucleotide selection** (base pairing) | ~10⁻⁴~10⁻⁵ | 올바른 dNTP가 active site에서 더 잘 맞음 (geometric selection) |
+| **+ Proofreading (3'→5' exonuclease)** | ~10⁻⁷ | Pol δ·ε의 exo domain이 잘못 들어간 base를 떼어냄. 1000-fold 향상 |
+| **+ MMR (mismatch repair)** | ~10⁻⁹~10⁻¹⁰ | MSH2-MSH6 인식 → MLH1-PMS2 절단 → Exo1 제거 → Pol δ 채움. 또 100-fold |
+
+→ 한 세대당 인간 게놈(3×10⁹ bp × 2 strands)에 새 점돌연변이 약 50-100개 (germline mutation rate ~1.2 × 10⁻⁸/bp/generation).
+
+**임상 의의**:
+- **POLE/POLD1 exonuclease domain mutation** (P286R, V411L) → "ultramutator" 종양 (대장암, 자궁내막암) — TMB > 100/Mb. 면역치료 매우 잘 반응
+- **MMR deficiency** (Lynch syndrome: MLH1/MSH2/MSH6/PMS2 germline LOF) → MSI-high → pembrolizumab 등 첫 "tumor-agnostic" 승인
+- **Replication stress** → ATR 활성 → 신약 표적 (berzosertib 등 ATR inhibitor 임상)
 
 이 숫자가 **진화 속도의 분자적 상한** 을 결정.
 
@@ -406,34 +448,77 @@ DNA는 매일 수만 번 손상됩니다 (UV, ROS, 화학물질, 복제 오류, 
 
 #### (a) Mismatch Repair (MMR) — 복제 직후 짝 잘못 맞은 곳
 
-- **MSH2·MSH6** (mismatch 인식, MutSα 복합체), **MLH1·PMS2** (MutLα), Exo1, Pol δ, ligase
-- *Lynch syndrome* (유전성 대장암) = MMR 유전자 돌연변이
-- 암에서 MMR 결함 → **MSI-high (Microsatellite Instability High)** → 면역치료(immune checkpoint inhibitor) 반응 좋음
+- **MutSα = MSH2 + MSH6** (single base mismatch, 작은 indel 인식) / **MutSβ = MSH2 + MSH3** (큰 loop)
+- **MutLα = MLH1 + PMS2** (nuclease 활성, 절단)
+- **Exo1** (5'→3' exonuclease, 잘못된 strand 제거), **PCNA** (어느 strand가 새것인지 표지 — nick 또는 RFC asymmetry)
+- 절단된 자리: **Pol δ가 재합성**, ligase가 봉합
+- *Lynch syndrome* (HNPCC, 유전성 대장암·자궁내막암) = MLH1·MSH2·MSH6·PMS2 germline 변이. 1 in 279 인구
+- 암에서 MMR 결함 → **MSI-high (Microsatellite Instability High)** — repeat 영역 (BAT25, BAT26, NR21, NR24, MONO27 5-marker panel)에서 길이 변화 → **면역치료 (pembrolizumab, dostarlimab) 반응 좋음**. 2017년 첫 "tissue-agnostic" FDA 승인 (any MSI-H solid tumor)
+- **Streck criteria**: 대장암 환자 중 dMMR 비율 ~15% (Lynch 3% + sporadic MLH1 hypermethylation 12%)
 
 #### (b) Base Excision Repair (BER) — 작은 염기 손상
 
-- **DNA glycosylase** (예: OGG1 — 8-oxoG 인식)가 손상된 염기만 제거 → AP site (abasic) 생성
-- AP endonuclease (APE1) → polymerase β → ligase III
-- 산화 손상의 주된 방어선
+- **DNA glycosylase** 가 손상 염기 인식·제거 → AP site (abasic) 생성. 인간 11종 glycosylase, 각각 다른 기질:
+  - **OGG1** — 8-oxoG (산화 손상의 대표)
+  - **MUTYH** — 8-oxoG와 잘못 짝지은 A 제거 (G:C→T:A 방지). LOF → MUTYH-associated polyposis (대장암)
+  - **UNG** — uracil (cytosine deamination 또는 misincorporated U)
+  - **MPG/AAG** — alkylated bases (3-methyladenine 등)
+  - **TDG, MBD4** — 5mC deamination 산물 T:G mismatch (DNA demethylation 경로의 핵심)
+- AP endonuclease (**APE1**) → 5'phosphate 형성 → **Pol β** 가 1 nt 채움 → ligase III/XRCC1 봉합 (short-patch BER) 또는 Pol δ/ε + FEN1 + Lig1 (long-patch)
+- 산화 손상의 주된 방어선. 대사 노화·신경퇴행 (Alzheimer 뇌의 OGG1 활성 감소) 연관
 
 #### (c) Nucleotide Excision Repair (NER) — bulky adduct, UV dimer
 
-- **XPC** 등이 큰 distortion 인식 → ~25-30 nt 단편 통째로 제거 → polymerase가 채움
-- *Xeroderma pigmentosum* (XP) = NER 유전자 돌연변이 — 햇빛 알레르기, 극단적 피부암 위험
+두 sub-경로:
+
+- **GG-NER (global genome)**: **XPC-RAD23B-CETN2** 가 distortion 인식
+- **TC-NER (transcription-coupled)**: stalled Pol II가 trigger, **CSA·CSB** 동원
+- 공통 후속: **TFIIH** (XPB·XPD helicase 포함, 전사에도 쓰이는 그 복합체!) 가 ds 풀기 → **XPA + RPA** 안정화 → **XPG (3' 절단), XPF-ERCC1 (5' 절단)** → 24-32 nt 절제 → Pol δ/ε 합성 → ligase
+- *Xeroderma pigmentosum* (XP, 7 complementation groups XPA-G) = NER LOF — 햇빛 노출 시 피부암 위험 ~1,000배 증가, 8세 평균 첫 종양 발생
+- *Cockayne syndrome* = CSA/CSB 변이 (TC-NER만 손상) — 성장 지연, 신경퇴행, 광민감
+- **Cisplatin DNA adduct**도 NER로 제거 → NER 활성 높은 종양은 cisplatin 저항
 
 #### (d) Homologous Recombination (HR) — DSB, 정밀
 
-- **자매 염색체(sister chromatid)** 를 template로 사용 → 정확한 복원
-- 핵심 인자: **BRCA1·BRCA2** (DNA repair 조절, 유방암·난소암 유전적 소인), RAD51 (가닥 침투)
-- **S/G2 phase** 에서만 (자매 염색체가 있어야 함)
-- *BRCA1/2 돌연변이* → HR 결함 → **PARP inhibitor (olaparib)** 가 잘 듣는 합성치사(synthetic lethality)
+분자 단계:
+
+```
+DSB
+  ↓
+MRN complex (MRE11-RAD50-NBS1) 인식 → ATM 활성
+  ↓
+End resection: CtIP + MRN → 짧은 절제 → BLM/DNA2 또는 EXO1 → 긴 3' ssDNA
+  ↓
+RPA가 ssDNA 코팅
+  ↓
+BRCA1 + BRCA2 → RPA를 RAD51로 교체 (BRCA2가 핵심 mediator)
+  ↓
+RAD51 nucleoprotein filament → homology search → sister chromatid 침투
+  ↓
+D-loop 형성 → Pol δ extension → Holliday junction
+  ↓
+Resolvase (MUS81-EME1, SLX1-SLX4, GEN1) 또는 BLM-TOP3A "dissolution"
+  ↓
+Crossover 또는 non-crossover 결과
+```
+
+- **S/G2 phase** 에서만 (sister가 있어야), G1에는 NHEJ가 우세 — 선택은 **53BP1 (NHEJ 촉진) vs BRCA1 (HR 촉진)** 의 길항
+- *BRCA1/2 돌연변이* → HR 결함 (HRD) → **PARP inhibitor (olaparib, talazoparib, niraparib)** 합성치사(synthetic lethality)
+- HRD score (LOH + telomeric AI + LST) ≥ 42 → PARPi 반응 예측 marker
+- 다른 HR 유전자 LOF도 PARPi 반응: PALB2, RAD51C/D, BARD1, ATM (부분)
 
 #### (e) Non-Homologous End Joining (NHEJ) — DSB, 빠르고 거침
 
-- 양 끝을 **직접 붙임** (template 없이) — 정확성 떨어짐 (작은 indel 자주 발생)
-- 핵심 인자: **Ku70/Ku80** (끝 인식), DNA-PKcs, **LIG4** (ligase IV)
+- **Ku70/Ku80 heterodimer** ring이 끝을 잡음 (먼저 도착)
+- **DNA-PKcs** (3,000 aa 거대 kinase) 동원 → autophosphorylation
+- **Artemis** (endonuclease) 가 끝 trim (hairpin, overhang 처리)
+- **Pol μ, Pol λ** (template-independent 또는 short microhomology) 가 채움
+- **LIG4 + XRCC4 + XLF (Cernunnos)** 가 봉합
+- 부정확 — junction에 자주 1-10 bp indel
 - **G1 phase**에서도 작동 (사실상 모든 세포주기) → 진핵의 DSB 주 처리 경로
 - **CRISPR-Cas9 knockout** 의 분자적 기반: Cas9가 DSB 만들면 NHEJ가 거칠게 봉합하면서 indel 만듦 → frameshift → KO
+- *V(D)J recombination* (lymphocyte receptor diversity) 도 NHEJ에 의존 — LIG4 결함 → SCID (combined immunodeficiency)
+- **MMEJ/alt-NHEJ**: 5-25 bp microhomology 사용 — Pol θ (POLQ) 의존. HR 결함 종양이 의존 → POLQ inhibitor (novobiocin 등) 임상 시도
 
 #### (f) Trans-Lesion Synthesis (TLS) — 손상 위를 그냥 지나가기
 
@@ -525,8 +610,41 @@ Promoter:  ...─[TATA box]─[Inr]─[DPE]─[TSS]─→
 ```
 
 - **Enhancer** 는 promoter에서 수십~수백 kb 떨어져 있어도 작동 — 3D chromatin loop로 가까워짐
-- **Mediator complex**: enhancer↔promoter 다리
+- **Mediator complex** (~30 subunit, ~1.5 MDa): enhancer↔promoter 다리. Pol II CTD와 결합
 - **Cohesin / CTCF**: TAD (Topologically Associating Domain) 경계 — enhancer가 잘못된 promoter에 못 가게 막음
+
+#### Transcription Factor DNA-binding domain의 분자 구조
+
+TF는 DNA major groove에 들어맞는 특정 fold 가짐 — 진화적으로 잘 보존된 ~50 family:
+
+| Family | 인식 모티프 | 대표 TF |
+|---|---|---|
+| **Zinc finger (C2H2)** | 각 ZF가 3 bp 인식, tandem array로 ~12-30 bp | SP1, EGR1, GLI, CTCF, ZFP transcription factors. 인간에서 가장 흔한 TF family (~700) |
+| **Homeodomain** | TAAT 코어, 60 aa helix-turn-helix | HOX, PAX, NKX2-5, OCT4 |
+| **bZIP (basic leucine zipper)** | dimerize, CRE/AP-1 site | c-Fos, c-Jun, CREB, ATF, C/EBP |
+| **bHLH** | E-box `CANNTG` | MyoD, c-Myc, MITF, HIF1α, MAX |
+| **Forkhead** | `RYAAAYA` | FOXP3 (Treg), FOXA1 (estrogen R 협력), FOXO |
+| **Nuclear receptor** | HRE (half-site or palindrome) | ER, AR, GR, PPAR, RAR — ligand 의존 활성 |
+| **Rel/NF-κB** | `GGGRNYYYCC` | p65, p50, c-Rel |
+| **HMG box** | 휘어진 결합 | SOX2, SRY, LEF1, TCF |
+| **MADS box** | CArG box | SRF, MEF2 |
+| **ETS** | `GGA(A/T)` core | ELK1, ERG, FLI1, SPI1 (PU.1) |
+
+**Pioneer TF** — 닫힌 chromatin에 직접 결합 가능 (FOXA1, GATA, OCT4, KLF4) — 발생·재프로그래밍의 1차 사건.
+
+**TF의 효과 메커니즘**:
+1. **Pol II 동원** (Mediator, TFIID 통해)
+2. **Chromatin remodeling 효소** (SWI/SNF, ISWI, CHD, INO80) 모집
+3. **Histone modifier** (HAT p300/CBP, HDAC) 모집
+4. **DNA methyltransferase·demethylase** 동원 (장기 침묵)
+5. **PIC 안정화 + pausing 해제** (BRD4-P-TEFb)
+
+#### Super-enhancer
+
+- **Whyte et al. 2013, Hnisz et al. 2013** (Young Lab): 일반 enhancer 보다 10-100배 큰 enhancer cluster (5-100 kb, 다수 TF + Mediator 밀집)
+- 세포 identity 결정 유전자 부근에 위치 (MYC, OCT4, NANOG, ESR1 등)
+- **BET inhibitor (JQ1, BMS-986158, OTX015)** 표적 — BRD4가 super-enhancer 활성에 필수
+- 임상: midline carcinoma (NUT-BRD4 fusion), AML, multiple myeloma 시험
 
 더 자세히 → [기능유전체학](functional-genomics) (enhancer mapping, ATAC-seq), [후성유전체학](epigenomics) (3D 게놈, Hi-C)
 
@@ -556,13 +674,45 @@ Pre-mRNA:    [Exon1]──[GU──Intron1──AG]──[Exon2]──[GU──I
 Mature mRNA: [Exon1]──[Exon2]──[Exon3]
 ```
 
-**Spliceosome** = 5종의 **snRNA (U1, U2, U4, U5, U6)** + 100여 단백질 = **snRNP** 복합체.
+**Spliceosome** = 5종의 **snRNA (U1, U2, U4, U5, U6)** + 100여 단백질 = **snRNP** 복합체. 크기 ~MDa급, 리보솜에 비견되는 megacomplex.
 
 핵심 신호:
-- **5' splice site**: 인트론 시작 `GU...`
-- **3' splice site**: 인트론 끝 `...AG`
-- **Branch point**: 인트론 안쪽 `A` (보통 3' ss 18-40 nt 상류)
-- **Polypyrimidine tract**: 3' ss 직전 C/U 반복
+- **5' splice site**: 인트론 시작 `GU...` (consensus: `MAG|GURAGU`, M=A/C, R=A/G)
+- **3' splice site**: 인트론 끝 `...YAG` (Y=C/U)
+- **Branch point**: 인트론 안쪽 `A` (보통 3' ss 18-40 nt 상류, consensus `YNYURAC`)
+- **Polypyrimidine tract**: 3' ss 직전 C/U 반복 (~15-40 nt)
+
+#### Spliceosome 조립 단계 (단계별 snRNP 동원)
+
+```
+1. E complex:  U1 snRNP → 5'ss 결합 (U1 RNA의 5' 끝이 GU와 상보결합)
+               SF1 → branch point A 결합
+               U2AF35/65 → 3'ss + polypyrimidine tract 결합
+                  ↓
+2. A complex:  U2 snRNP가 SF1을 대체하며 branch point에 결합
+               (branch A의 2'-OH가 노출됨)
+                  ↓
+3. B complex:  U4/U6.U5 tri-snRNP 동원
+                  ↓
+4. Bact:       U1, U4 방출 → catalytic activation (RNA rearrangement)
+                  ↓
+5. 1차 반응:   branch point A의 2'-OH가 5'ss phosphate 공격
+                  → 5' exon free 3'-OH + **lariat intermediate**
+                  ↓
+6. 2차 반응:   5' exon의 3'-OH가 3'ss phosphate 공격
+                  → exon-exon ligation + lariat intron 방출 (debranching enzyme이 분해)
+```
+
+**촉매는 RNA가 한다**: U6 snRNA가 두 금속이온(Mg²⁺) coordinated catalysis 수행 — spliceosome도 **ribozyme**. Group II self-splicing intron과 메커니즘 공유 → 진화적 기원 단서.
+
+#### Splicing factor 변이와 질환
+
+| 변이 | 질환 | 메커니즘 |
+|---|---|---|
+| **SF3B1 K700E** | MDS·CLL·uveal melanoma | branch point 인식 변화 → cryptic 3'ss 사용 |
+| **U2AF1 S34F** | MDS·AML·lung adenocarcinoma | 3'ss 선택 변화 |
+| **SRSF2 P95H** | MDS·CMML | ESE 인식 변화 |
+| **SMN1 deletion** | Spinal Muscular Atrophy (SMA) | snRNP 조립 결함 → 운동신경 사멸. **Nusinersen** (ASO)이 SMN2 exon 7 inclusion 촉진 |
 
 #### Alternative Splicing (대체 스플라이싱)
 
@@ -675,7 +825,10 @@ tRNA(transfer RNA): ~76 nt, cloverleaf 2차구조, L자 3차구조.
 **Aminoacyl-tRNA Synthetase (aaRS)**:
 - 20종 (각 아미노산마다 1종) — tRNA에 정확한 아미노산을 붙이는 효소
 - "Second genetic code" — 정확도 매우 높음 (오인식 1/10⁴~10⁵)
-- proofreading domain 있음 — 잘못 붙은 아미노산 떼어냄
+- 두 부류: **Class I** (10종, Rossmann fold, 단량체, 3' OH 위치 acylation) vs **Class II** (10종, antiparallel β-sheet, 이량체, 2' OH 또는 3' OH)
+- **Double sieve proofreading** (Fersht 1977): pre-transfer (잘못된 amino acid-AMP 분해) + post-transfer (잘못된 aa-tRNA 분해). 예: IleRS는 Val을 활성부위에서 분리 못 하지만 editing site에서 가수분해
+- **CARS2, AARS2, EARS2** 등 mt-aaRS 변이 → 미토콘드리아 질환 (leukoencephalopathy)
+- **Charcot-Marie-Tooth 신경병**: GARS, YARS, AARS, HARS 등 cytoplasmic aaRS 변이
 
 ### 8.3 Ribosome — 단백질 합성 공장
 
@@ -711,14 +864,28 @@ tRNA(transfer RNA): ~76 nt, cloverleaf 2차구조, L자 3차구조.
 
 #### Elongation
 
-1. A site에 aminoacyl-tRNA 들어옴 (**EF-Tu/eEF1A** 가 운반)
-2. Codon-anticodon 정합 확인 (GTP 가수분해 — proofreading)
-3. Peptide bond 형성 (P site tRNA 펩티드 → A site tRNA 아미노산으로)
-4. **Translocation**: ribosome 한 codon 이동 (**EF-G/eEF2**) — A→P, P→E, E→나감
-5. 반복
+1. A site에 aminoacyl-tRNA 들어옴 (**EF-Tu/eEF1A** GTPase가 운반, GTP 결합 시 활성)
+2. **Initial selection**: codon-anticodon Watson-Crick 결합 → 16S/18S rRNA 의 A1492·A1493·G530 (decoding center, *E. coli* 번호)이 minor groove 형태 인식 (**induced fit**) → EF-Tu의 GTPase 활성
+3. **Proofreading**: GTP 가수분해 후 또 한 번 검문 — 잘못 매칭이면 EF-Tu·tRNA 떨어짐 (**kinetic proofreading**, Hopfield 1974)
+4. Peptide bond 형성 — **23S/28S rRNA** 가 촉매 (P site tRNA의 ester bond를 A site amino acid의 α-NH₂가 공격 → peptide 이동). 단백질이 아니라 RNA가 효소 — **ribozyme**
+5. **Translocation**: ribosome 한 codon 이동 (**EF-G/eEF2** GTPase, GTP 가수분해) — A→P, P→E, E→나감
+6. 반복
 
 속도: 박테리아 ~20 aa/s, 진핵 ~5 aa/s.
-정확도: ~1/10⁴ (codon misincorporation rate).
+정확도: ~1/10⁴ (codon misincorporation rate). Initial selection (~1/100) × proofreading (~1/100) = 누적 ~1/10⁴.
+
+**번역 차단 항생제** (모두 ribosome 표적):
+
+| 항생제 | 표적 | 메커니즘 |
+|---|---|---|
+| **Streptomycin, gentamicin** | 30S decoding center | misreading 유발 |
+| **Tetracycline** | 30S A site | aminoacyl-tRNA binding 차단 |
+| **Chloramphenicol** | 50S peptidyl transferase | 펩티드 결합 차단 |
+| **Erythromycin (macrolide)** | 50S exit tunnel | nascent chain 통과 차단 |
+| **Linezolid** | 50S A site | initiation 차단 (Gram(+) 전용) |
+| **Puromycin** | A site analog | premature termination (실험 도구) |
+
+→ 박테리아 70S vs 진핵 80S 차이가 항생제 선택성의 분자적 근거.
 
 #### Termination
 
@@ -797,6 +964,48 @@ Christian Anfinsen (1972 노벨상): ribonuclease A를 denature 했다가 다시
 
 → 대부분의 신경퇴행성 질환 = **proteostasis (단백질 항상성) 실패**.
 
+#### Aggregation의 분자 단계 — 공통 구조 amyloid fibril
+
+대부분의 응집 질환은 **공통 구조** 로 수렴 — **cross-β sheet** (β-strand가 fibril 축에 수직, 4.7 Å 간격).
+
+```
+Native protein (folded)
+       ↓ misfolding (mutation, ROS, aging, seed)
+Partially unfolded intermediate (most toxic in many diseases)
+       ↓ self-assembly
+Oligomer (3-30 mer, soluble, very toxic — 진정한 neurotoxic species)
+       ↓
+Protofibril
+       ↓
+Mature amyloid fibril (insoluble, less toxic, sequester other proteins)
+       ↓
+Plaque / inclusion body
+```
+
+**Cryo-EM 시대** (2017~): amyloid fibril atomic structure 직접 결정 — Aβ, tau, α-synuclein, TDP-43, SOD1 등 모두 분해. 같은 단백질이라도 **strain** (다른 fibril 구조)이 다른 질환 표현형 결정 — prion 전파 메커니즘과 같음.
+
+#### 단백질 응집 표적 신약
+
+| 질환 | 약물 | 메커니즘 |
+|---|---|---|
+| **Alzheimer's** | **Lecanemab (Leqembi, 2023 FDA)**, **donanemab (2024)** | anti-Aβ mAb, plaque 제거 — 인지 감퇴 ~27-35% 둔화 (mild AD) |
+| **TTR amyloidosis (ATTR)** | **Tafamidis** (TTR stabilizer), **patisiran/inotersen** (siRNA/ASO) | TTR tetramer 안정화 또는 합성 차단 |
+| **Prion** | 임상 약물 없음 (PrP-targeting ASO 임상 시험 중) | |
+| **CF (ΔF508)** | **Trikafta** | CFTR corrector + potentiator |
+| **Parkinson's** | **Prasinezumab** (anti-αSyn mAb, phase 2/3) | |
+| **Huntington's** | **Tominersen** (HTT ASO, phase 3 실패), **AMT-130** (AAV-RNAi) | |
+
+#### Proteostasis network — 단백질 항상성
+
+세포는 **단백질 합성·폴딩·운반·분해의 균형** (Balch et al. 2008):
+- **HSF1 (Heat Shock Factor 1)**: HSP 발현 master regulator. stress 시 trimer 형성 → 핵 진입 → HSE 결합
+- **NRF2-KEAP1**: 산화 stress 반응
+- **UPR pathways** (IRE1, PERK, ATF6): ER stress
+- **Autophagy** (mTOR, AMPK 조절)
+- **노화**: proteostasis collapse — chaperone 발현 감소, autophagy 효율 저하
+
+**노화의 hallmark "loss of proteostasis"** (López-Otín 2013, 2023): 신경퇴행·암·대사 질환의 공통 원인.
+
 ### 9.5 AlphaFold 혁명 (2020~2024)
 
 **AlphaFold 2** (2020): MSA + Transformer + geometric attention → 단백질 3D 구조 예측 사실상 해결 (median GDT-TS > 90 in CASP14).
@@ -835,9 +1044,42 @@ Christian Anfinsen (1972 노벨상): ribonuclease A를 denature 했다가 다시
 
 여러 PTM이 조합되어 **단백질의 기능 상태를 인코딩** 합니다.
 
-- **Histone code**: H3K4me3 (activation), H3K27me3 (repression), H3K9ac, ... 같은 히스톤 변형의 조합이 chromatin 상태를 정의
-- **Tubulin code**: 미세소관의 PTM 패턴이 motor protein 친화도 결정
-- **Phospho-code**: receptor tyrosine kinase 의 여러 Tyr 인산화 → 어느 downstream 결합
+#### Histone code 구체적 예 (H3, H4 중심)
+
+| 변형 | 위치/의미 | 기능 |
+|---|---|---|
+| **H3K4me3** | promoter, 활성 유전자 TSS | active transcription. MLL/SET1 family가 추가, KDM5 family가 제거 |
+| **H3K4me1** | enhancer (특히 H3K27ac와 동반) | poised → active enhancer |
+| **H3K27me3** | broad domain, Polycomb 표적 (HOX 등) | facultative heterochromatin. **PRC2** (EZH2 + EED + SUZ12)가 추가 |
+| **H3K27ac** | active enhancer·promoter | activation, p300/CBP가 추가 |
+| **H3K9me3** | constitutive heterochromatin (반복 서열, centromere) | SUV39H1/2가 추가, HP1이 인식 → silencing |
+| **H3K36me3** | gene body (활성 유전자) | SETD2가 추가. KO → kidney cancer (SETD2 LOF in ccRCC) |
+| **H3S10ph** | mitosis marker | Aurora B kinase. 분열 단계 IF 마커 |
+| **H4K20me1** | replication regulation | SET8/PR-Set7 |
+| **H4K16ac** | chromatin decompaction | MOF/KAT8. 단일 잔기지만 30nm fiber 풀림에 결정적 |
+
+**암 변이**:
+- **EZH2 Y641 GOF** → H3K27me3 과잉 → follicular lymphoma. Tazemetostat (EZH2 inhibitor) FDA 승인
+- **H3K27M** (pediatric glioma) → PRC2 억제 → 발생 유전자 탈억제. "oncohistone"
+- **H3G34R/V** (giant cell tumor of bone, glioma)
+- **DOT1L** (H3K79 methyltransferase) → MLL-rearranged AML 표적
+
+#### Ubiquitin chain의 종류와 의미
+
+Ubiquitin 자체에 7개 Lys (K6, K11, K27, K29, K33, K48, K63) + N-terminal Met (M1) → 8 종류 chain 가능:
+
+| Chain | 신호 | 예 |
+|---|---|---|
+| **K48** | **proteasomal degradation** (가장 흔함, ~50%) | misfolded protein, cell cycle (cyclin) |
+| **K63** | non-degradative — DNA repair, NF-κB, autophagy | TRAF6 signaling, RNF168 in DSB repair |
+| **M1 (linear)** | **NF-κB** activation | LUBAC (HOIP+HOIL-1+SHARPIN)이 만듦 |
+| **K11** | cell cycle (APC/C 표적) | cyclin B, securin |
+| **K6, K27, K29, K33** | DNA repair, mitophagy 등 다양 | Parkin (K6, K11, K63 mix) |
+
+이 "ubiquitin code" 가 같은 분자(Ub)로 완전히 다른 운명을 코딩 — 76 aa 단백질의 놀라운 정보 밀도.
+
+- **Tubulin code**: α/β-tubulin의 C-terminal tail polyglutamylation·detyrosination → kinesin·dynein motor 친화도 결정. 일부 신경퇴행 질환과 연관
+- **Phospho-code**: EGFR의 8개 Tyr 인산화 부위 (Y992, Y1045, Y1068, Y1086, Y1148, Y1173, ...) — 각각 다른 SH2/PTB domain 단백질 (Grb2, SHC, PLCγ, Cbl) 동원
 
 → 인간 게놈에 약 2만 유전자, 단백질 다양성은 splicing × PTM × localization으로 약 백만 단위로 폭발.
 
@@ -860,6 +1102,21 @@ Christian Anfinsen (1972 노벨상): ribonuclease A를 denature 했다가 다시
 ## 11. 단백질 분해 (Degradation)
 
 세포 내 모든 단백질은 일정 반감기 후 분해됩니다 (반감기 분~일 단위, 평균 1~2일).
+
+### 11.0 단백질 반감기의 결정
+
+같은 세포 안에서 단백질마다 반감기 ms~hours~days로 차이 큼:
+- **Short-lived** (분 ~ 수십 분): cyclin, c-Myc, p53, IκB, HIF1α — 신호·세포주기 조절자
+- **Medium** (수 시간 ~ 하루): 대부분 효소·구조 단백질
+- **Long-lived** (수일 ~ 수주): histone, hemoglobin, crystallin (눈 lens는 평생), elastin (혈관·피부)
+
+**N-end rule** (Varshavsky 1986): N-terminal 아미노산이 반감기 결정 — Arg, Lys, Phe, Leu, Trp (destabilizing) → 빠른 분해. Met, Gly, Ala (stabilizing) → 안정.
+
+**Degron**: 분해 시그널 시퀀스
+- **DSGxxS** phosphodegron — β-TrCP 인식 (예: IκBα Ser32/36, β-catenin S33/37/41/45)
+- **D-box (RxxLxxxxN)**: APC/C 표적 (cyclin B)
+- **KEN box**: APC/C 표적
+- **PEST sequence** (Pro·Glu·Ser·Thr 풍부): 빠른 turnover marker (Cyclin, c-Fos, c-Myc)
 
 ### 11.1 Ubiquitin-Proteasome System (UPS)
 
@@ -887,9 +1144,18 @@ ubiquitin ─── E1 (activation) ─── E2 (conjugation) ─── E3 (lig
 - M1 (linear): NF-κB 등
 
 **임상**:
-- **Proteasome inhibitor (bortezomib)** → multiple myeloma
-- **PROTAC** (PROteolysis TArgeting Chimera): 표적 단백질 ↔ E3 ligase 강제 연결 → 분해 유도. "기존엔 약 못 만들던 표적" 도 분해할 수 있음 — 신약 개발의 새 패러다임
-- **Molecular glue** (lenalidomide 등): E3 ligase 기질 특이성 재프로그래밍
+- **Proteasome inhibitor**: **bortezomib** (Velcade, β5 subunit covalent binder, boronate) → multiple myeloma 1차 치료. **Carfilzomib** (epoxyketone, β5), **ixazomib** (oral) 후속
+- **PROTAC** (PROteolysis TArgeting Chimera): 표적 단백질 binder ─ linker ─ E3 ligase binder (CRBN ligand thalidomide-derived 또는 VHL ligand). 표적과 E3를 강제 연결 → polyub → 분해
+  - **ARV-110 (bavdegalutamide)**: AR 표적 (전립선암), CRBN-engaging
+  - **ARV-471 (vepdegestrant)**: ER 표적 (유방암), CRBN-engaging — phase 3
+  - **DT2216**: BCL-XL 표적, VHL-engaging — 혈소판 보존 (platelet은 VHL 없음)
+  - 장점: 촉매적 작용 (한 PROTAC이 여러 표적 분해), "기존엔 약 못 만들던 표적" 도 분해 (scaffold protein, TF)
+- **Molecular glue**: 작은 분자가 E3 ligase 기질 특이성을 재프로그래밍
+  - **Lenalidomide, pomalidomide** (IMiD): CRBN에 결합 → IKZF1/3 zinc finger 인식 → 분해 (multiple myeloma)
+  - **Indisulam**: DCAF15-RBM39 분해 (acute myeloid leukemia 시험)
+  - **CR8**: cyclin K 분해
+- **Deubiquitinase (DUB) inhibitor**: USP7 (HAUSP) inhibitor — p53 안정화 시도
+- **NAE1 inhibitor (pevonedistat)**: cullin neddylation 차단 → CRL E3 ligase 비활성 → 광범위
 
 ### 11.2 Autophagy (자가포식)
 
@@ -1015,6 +1281,25 @@ NGS 시대에 Southern·Northern은 사용 줄었지만 Western blot은 여전�
 
 확장: **CUT&RUN**, **CUT&Tag** — 더 적은 세포로, 더 깨끗하게.
 
+### 12.6.5 단백질 상호작용·구조 분석
+
+| 기법 | 측정 |
+|---|---|
+| **Y2H (Yeast Two-Hybrid)** | 두 단백질 결합 → 효모 reporter 활성. high-throughput interactome |
+| **Co-IP + MS** | 항체로 한 단백질 침전 → 결합 단백질을 MS 동정 (AP-MS) |
+| **BioID, TurboID** | promiscuous biotin ligase fusion → 근접 단백질 biotin 표지 (10 nm 반경) |
+| **APEX** | engineered peroxidase, biotin-phenol + H₂O₂ → 매우 빠른 표지 (수초) |
+| **Crosslinking + MS (XL-MS)** | DSS, BS3 등 chemical crosslink → 거리 제약 |
+| **HDX-MS (Hydrogen-Deuterium Exchange)** | 단백질 dynamics, 결합 영역 |
+| **SPR (Surface Plasmon Resonance)** | 결합 친화도·dynamics (kon, koff, KD) |
+| **ITC (Isothermal Titration Calorimetry)** | 결합 ΔH, ΔS, KD |
+| **FRET / smFRET** | 두 형광체 거리 (1-10 nm), 단일분자 dynamics |
+| **NMR** | 작은 단백질 구조·dynamics, 약물 binding |
+| **X-ray crystallography** | 정적 고해상도 구조 (~1-3 Å) |
+| **Cryo-EM** | 큰 복합체 (>50 kDa), 막단백질, dynamics (~2-4 Å with single-particle, ~1 Å에 근접) |
+| **MicroED** | 마이크로결정, 작은 분자도 가능 |
+| **AlphaFold2/3** | 시퀀스 → 3D 구조 + 복합체 (DeepMind) |
+
 ### 12.7 CRISPR-Cas9 — 유전자 편집
 
 2012년 Jennifer Doudna·Emmanuelle Charpentier (*Science*) 가 in vitro 증명, 2013년 Feng Zhang Lab·George Church Lab 이 인간세포 적용. 2020년 노벨화학상 (Doudna·Charpentier).
@@ -1068,6 +1353,15 @@ gRNA + Cas9 → 표적 DNA 결합 → DSB 생성
 | **circRNA** (circular) | varies | 5'-3' 결합된 원형 — miRNA sponge | 2012~ |
 | **tRNA fragment** (tRF) | ~14-30 nt | 발현 조절, stress 반응 | 최근 |
 | **eRNA** (enhancer RNA) | varies | enhancer 활성 markeer | 2010 |
+
+### 13.1.5 RNA modification — m⁶A 시스템 외 다른 변형
+
+**rRNA·tRNA의 PTM**:
+- rRNA에 ~200 변형 site (인간 28S에 95+ Ψ, 100+ 2'-O-methylation)
+- **snoRNA**가 guide: H/ACA snoRNA (Ψ 변환), C/D snoRNA (2'-O-methylation)
+- **Dyskerin (DKC1)** 변이 → X-linked dyskeratosis congenita (telomerase complex 결손 같이)
+- tRNA: ~50 변형 (m⁶A, Ψ, dihydrouridine, queuosine, mcm⁵s²U at wobble position, ...)
+- **TRMT10A** 변이 → microcephaly + diabetes
 
 ### 13.2 microRNA (miRNA)
 
@@ -1184,6 +1478,30 @@ miRNA 유전자 → Pri-miRNA → (Drosha) → Pre-miRNA (~70 nt hairpin)
 - m⁶A (가장 흔함, ~25% mRNA), m⁵C, Ψ (pseudouridine), m¹A, m⁷G ...
 - 100+ RNA 변형 종류. 각각의 기능, 조절은?
 - "RNA epigenetics" — 신생 분야
+
+#### m⁶A (N⁶-methyladenosine) — 가장 잘 연구된 RNA 변형
+
+- 인간 mRNA에 평균 3-5 m⁶A site, 대부분 `DRACH` motif (D=A/G/U, R=A/G, H=A/C/U) 의 A에 부착
+- **Writer**: **METTL3 + METTL14 + WTAP** 복합체가 추가 (METTL3가 catalytic)
+- **Eraser**: **FTO** (지방·비만 GWAS hit!), **ALKBH5** 가 제거 — 가역적
+- **Reader**: **YTHDF1/2/3** (cytoplasm, 안정성·번역), **YTHDC1** (nucleus, splicing·export), IGF2BP1/2/3 (안정성 향상)
+- 기능: mRNA 안정성, 번역 효율, splicing, nuclear export, miRNA processing
+- 분포: stop codon 근처·3'UTR·긴 internal exon에 풍부
+- 질환: AML에서 METTL3·FTO 과발현, glioblastoma에서 ALKBH5
+- 측정: m⁶A-seq, MeRIP-seq, miCLIP (단일 nucleotide 해상도), Nanopore direct RNA-seq
+
+#### 기타 mRNA 변형
+
+| 변형 | 빈도 | 기능 |
+|---|---|---|
+| **m⁵C** (5-methylcytosine) | rare in mRNA | NSUN2, DNMT2 효소. tRNA에 많음, mRNA에선 적음 |
+| **m¹A** | ~10⁻⁴ | TRMT6/61A. structural disruption (Watson-Crick face) |
+| **Ψ (pseudouridine)** | ~수십 per mRNA | PUS1-10. RNA 안정성, **mRNA 백신에 N1-methylpseudouridine** 사용 — 면역 반응 감소·번역 효율 증가 (Karikó·Weissman 2005, 2023 노벨생리의학상) |
+| **m⁷G** | cap (5' end) + 일부 internal | cap structure, eIF4E 결합 |
+| **A-to-I editing** | ADAR1/2, 주로 Alu repeat double-strand 영역 | proteome diversification (GluR2 Q/R site), innate immunity |
+| **m⁶Am** | cap에 인접 (first nt after cap) | PCIF1 효소. 안정성 ↑ |
+
+mRNA 백신 (BNT162b2, mRNA-1273) 의 모든 U가 N1-methylpseudouridine으로 대체 — 인체 면역의 TLR·RIG-I 자극을 피하면서 번역은 유지하는 핵심 trick.
 
 ### 16.7 Liquid-Liquid Phase Separation (LLPS, 액-액 상분리)
 

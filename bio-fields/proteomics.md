@@ -184,6 +184,32 @@ gel 의 한계(재현성 낮음, 막단백질·매우 산성/염기성 단백질
 
 ## 3. 핵심 개념
 
+### 3-0. 아미노산 20종 — 단백질의 알파벳
+
+단백질의 모든 다양성은 20종 표준 아미노산 (+ selenocysteine Sec, pyrrolysine Pyl)의
+조합. side chain 화학적 성격으로 분류:
+
+| 분류 | aa (1-letter) | 특징 |
+|---|---|---|
+| 소수성 비극성 | A, V, L, I, M, F, W, P, G | 단백질 코어, 막 |
+| 극성 비전하 | S, T, N, Q, C, Y | H-bond, PTM site |
+| 양전하 (염기성) | K, R, H | DNA/RNA 결합 |
+| 음전하 (산성) | D, E | 활성부위, 금속 결합 |
+| 특수 | C (disulfide), P (helix breaker), G (flexibility) | 구조 |
+
+**PTM 표적**:
+- **Ser/Thr/Tyr**: phosphorylation (kinase). 진핵 인산화의 86% : 12% : 2% (S : T : Y).
+- **Lys**: ubiquitination (K48, K63), acetylation, methylation (mono/di/tri),
+  sumoylation, ADP-ribosylation, succinylation, malonylation, biotinylation.
+- **Arg**: methylation (mono/di-asymmetric/symmetric), citrullination (Arg → Cit,
+  PAD enzyme — 류마티스 관절염 anti-CCP 항체).
+- **Cys**: disulfide bond, palmitoylation, prenylation (Ras CAAX motif), S-nitrosylation,
+  glutathionylation.
+- **Asn**: N-glycosylation (Asn-X-Ser/Thr motif).
+- **Asp/Glu**: γ-carboxylation (factor II, VII, IX, X; vitamin K 의존, warfarin
+  표적).
+- **N-말단**: acetylation (~80% 진핵 단백질), myristoylation, formylation.
+
 ### 3-1. Proteoform — 단백질의 "분자종"
 
 같은 유전자에서 나오는 단백질이 **하나가 아닌 점**이 단백질체학의 핵심 어려움이다.
@@ -218,11 +244,25 @@ gel 의 한계(재현성 낮음, 막단백질·매우 산성/염기성 단백질
 이게 단순한 통계가 아니라 기능적으로 중요한 이유는,
 
 - **H3K4me3** vs **H3K27me3** — 같은 히스톤 H3의 다른 잔기 변형이 발현 활성화 / 억제로
-  정반대 신호.
-- **p53 K382 acetyl** vs **K382 methyl** — DNA 결합 활성이 완전히 다름.
-- **EGFR phospho-Y1068** — 활성, **phospho-Y1173** — 다른 신호 경로.
+  정반대 신호. K4me3는 active promoter, K27me3는 Polycomb-mediated repression, K9me3는
+  heterochromatin (HP1 결합), K27ac는 active enhancer marker. 같은 N-말단 tail (~30 aa)의
+  몇 잔기 차이가 유전체 전체 수준 발현 패턴을 결정.
+- **p53 K382 acetyl** vs **K382 methyl** — DNA 결합 활성이 완전히 다름. K382 acetyl
+  (p300/CBP 매개)은 p53의 transcriptional activity 안정화, 같은 잔기의 methyl (Set8)은
+  반대로 repressive. p53 한 단백질에 ~36개 PTM site가 보고됨 (Ser15·Ser20·Ser46·Lys120·
+  Lys164·Lys305·Lys370·Lys373·Lys382 등).
+- **EGFR phospho-Y1068** vs **phospho-Y1173** — Y1068은 Grb2 SH2 도메인 결합 → Ras-MAPK,
+  Y1173은 Shc 결합 → 다른 cascade, Y1045는 c-Cbl 결합 → ubiquitination/degradation.
+  같은 분자 한 부위 차이가 신호 경로 전체를 분기시킴.
+- **TP53 PTM 지도** (PhosphoSitePlus 등록 기준):
+  - Ser15·Ser20 phosphorylation: ATM/ATR (DNA damage response, IR/UV 후 수 분 내)
+  - Ser46 phosphorylation: HIPK2 (apoptosis 결정)
+  - Lys120 acetylation: Tip60/MOF (apoptosis 표적 유전자 PUMA 선택)
+  - Lys382 acetylation: p300/CBP (안정화·co-activator 결합)
+  - Lys48 polyubiquitin: MDM2 (proteasomal degradation, 정상 세포 반감기 ~20분 결정)
 
-같은 "EGFR" 이라도 PTM이 다르면 다른 분자다.
+같은 "EGFR" 이라도 PTM이 다르면 다른 분자다. Smith·Kelleher의 proteoform 개념이 단순한
+용어가 아니라, 신호전달의 분기점을 구분하기 위한 **필수 분해능**임을 강조한다.
 
 ### 3-2. Bottom-up vs Top-down
 
@@ -247,14 +287,26 @@ proteoform에서 왔는지는 잃어버린다.
 혈장(human plasma)의 단백질 농도 분포:
 
 ```
-Albumin            40 mg/mL          ←──── 가장 풍부
-Immunoglobulin     10 mg/mL
-Transferrin         3 mg/mL
-...
-Troponin (정상)     1 pg/mL          ←──── 심근경색 biomarker
+Albumin            40 mg/mL  (~6×10⁻⁴ M, 585 aa, 66.5 kDa)   ←── 가장 풍부
+Immunoglobulin G   10 mg/mL  (4 chain heterotetramer)
+Transferrin         3 mg/mL  (철 수송, 76 kDa)
+Fibrinogen          3 mg/mL  (응고)
+Haptoglobin        ~1 mg/mL  (free Hb 결합)
+C-reactive protein 5 mg/L   (염증 marker)
+TNF-α (염증 시)    10 pg/mL  (cytokine)
+IL-6 (정상)       ~1 pg/mL
+Troponin I (정상)  0.04 pg/mL  ← 심근경색 진단 cutoff (cTnI > 40 pg/mL)
                         │
-                        └── albumin과 4×10¹⁰배 차이
+                        └── albumin과 ~10¹⁰배 차이
 ```
+
+혈장의 가장 풍부한 22종 단백질(albumin, IgG, transferrin, haptoglobin, α1-antitrypsin,
+α2-macroglobulin 등) 이 전체 단백질 질량의 ~99%를 차지한다. 나머지 ~20,000+ 단백질이
+1%를 나눠 가진다. 임상 biomarker는 대부분 이 1% 안에 있다.
+
+비교: hemoglobin은 적혈구 내부에서 ~150 g/L (~5 mM monomer 기준 ~2.3 mM tetramer),
+adult 한 명에 ~750 g 의 Hb 보유. 백혈구 단백질은 mass spec 전에 RBC lysis로 제거하지
+않으면 Hb가 신호를 압도.
 
 이걸 한 측정에 다 잡으려면 dynamic range 10¹⁰ 이 필요하다. 현재 어떤 단일 MS 실행도
 10⁵–10⁶ 이 한계. 그래서 **depletion**(top abundant protein 제거 column),
@@ -312,26 +364,60 @@ SRM 측정 원리:
 
 #### 4-3-1. Phosphoproteomics
 
-가장 성숙. ~50,000 phospho-site가 PhosphoSitePlus에 등록.
+가장 성숙. ~50,000 phospho-site가 PhosphoSitePlus에 등록. 진핵 세포에서 Ser/Thr/Tyr
+phosphorylation의 잔기 비율은 대략 **86% : 12% : 2%** (Olsen et al. 2006 *Cell*).
+효모는 SerP > ThrP > TyrP, 인간에선 TyrP가 신호전달 분기에 결정적.
 
 - **농축(enrichment)** — TiO₂, IMAC(immobilized metal affinity chromatography, Fe³⁺
   또는 Ti⁴⁺), TMT 표지 + phospho enrichment.
 - **검색 도구** — MaxQuant, FragPipe(PTM-Shepherd), Spectronaut.
 - **응용** — 신호전달(signaling) cascade 매핑, 약물 표적 검증.
 
+**대표 임상·생물학 phospho-site** (PhosphoSitePlus, Hornbeck et al. 2015):
+
+| 단백질 | site | 효소(kinase) | 의미 |
+|---|---|---|---|
+| **Rb** (retinoblastoma) | Ser780, 807, 811 | CDK4/6-cyclin D | E2F 해리 → S phase entry, 표적약 palbociclib |
+| **TP53** | Ser15 | ATM/ATR | DNA damage 안정화 |
+| **AKT** | Thr308, Ser473 | PDK1, mTORC2 | 활성화 |
+| **ERK1/2** | Thr202/Tyr204 | MEK1/2 | dual phosphorylation 활성 |
+| **MAPK p38** | Thr180/Tyr182 | MKK3/6 | 스트레스 반응 |
+| **STAT3** | Tyr705 | JAK1/2 | dimer 형성 → 핵 이동 |
+| **EGFR** | Tyr1068, Tyr1173, Tyr1045 | autophosphorylation | 각각 Grb2, Shc, c-Cbl 결합 |
+| **eIF4E-BP1** | Thr37/46, Ser65 | mTORC1 | 4E-BP1 해리 → cap 의존 번역 |
+| **CDK1 (Cdc2)** | Tyr15 | Wee1 (억제), Cdc25 (활성화) | mitotic entry switch |
+
+신약과 직접 연결: **palbociclib·ribociclib·abemaciclib** (CDK4/6 inhibitor, ER+ 유방암),
+**trametinib** (MEK inhibitor, BRAF-V600E melanoma), **everolimus** (mTOR inhibitor),
+**ruxolitinib** (JAK1/2 inhibitor, myelofibrosis) — 모두 위 phospho cascade의 노드 표적.
+
 #### 4-3-2. Ubiquitinomics
 
-- **di-Gly enrichment** — ubiquitin이 trypsin으로 잘리면 ubiquitin의 마지막 2 잔기
-  (Gly-Gly)가 표적 Lys에 남는다. anti-K-ε-GG 항체로 농축.
+- **di-Gly enrichment** — ubiquitin(76 aa, 8.6 kDa)이 trypsin으로 잘리면 ubiquitin의
+  마지막 2 잔기(Gly-Gly)가 표적 Lys에 남는다. anti-K-ε-GG 항체로 농축.
+- Ubiquitin은 Lys 7개 (K6, K11, K27, K29, K33, K48, K63) + 자체 N-말단(M1)으로 polyubiquitin
+  chain을 만든다. **K48 chain**: 26S proteasome → 분해 신호 (대부분). **K63 chain**:
+  DNA damage signal, NF-κB 신호, endosomal sorting. **M1 linear chain**: LUBAC, NF-κB.
+  같은 ubiquitin이 어떤 잔기로 연결되었는가가 운명을 결정.
 - 도전: ubiquitin과 NEDD8, ISG15가 같은 di-Gly motif를 남겨 구분 어려움. 화학적
-  trapping 필요.
+  trapping 필요. **PROTAC** (proteolysis targeting chimera) 신약 개발의 분자 기제가
+  바로 이 E3 ligase recruitment — Arvinas의 ARV-471 (ER degrader, 유방암), bardus의
+  CRBN-recruit 분자가 K48 polyUb 신호 유도.
 
 #### 4-3-3. Glycoproteomics
 
-- **N-linked** (Asn-X-Ser/Thr motif) — 가장 흔함.
-- **O-linked** — Ser/Thr에 GalNAc 또는 GlcNAc.
+- **N-linked** (Asn-X-Ser/Thr motif, X≠Pro) — 가장 흔함. 세포 표면·분비 단백질의
+  ~50%가 N-glycosylated. ER에서 dolichol-P-P-GlcNAc₂Man₉Glc₃ precursor가 OST 효소로
+  Asn에 전달, Golgi에서 trimming + extension → high-mannose / hybrid / complex glycan.
+- **O-linked** — Ser/Thr에 GalNAc 또는 GlcNAc. **O-GlcNAc** (단당 GlcNAc 단독)는 핵·
+  세포질 단백질의 nutrient sensor, OGT/OGA enzyme이 동적 조절. **mucin-type O-GalNAc**은
+  분비 단백질·점막.
+- 임상 의의: IgG의 Fc N297 glycan이 ADCC 활성을 결정. 의료용 항체(rituximab, trastuzumab
+  등)의 effector function에 직결. **afucosylated IgG** (예: obinutuzumab) 가 ADCC가
+  훨씬 강함. PSA의 glycan 패턴이 양성/악성 전립선 질환 감별에 사용.
+- ABO 혈액형은 적혈구 표면 glycan의 차이 (A: GalNAc, B: Gal, O: 없음) — H antigen.
 - 도전: glycan 자체가 분지(branched)된 polymer라 PTM 자체가 한 sequence가 아닌
-  "구조". 도구: pGlyco, GlycoPAT, MSFragger-Glyco.
+  "구조". 도구: pGlyco, GlycoPAT, MSFragger-Glyco, Byonic.
 
 #### 4-3-4. 기타
 
@@ -377,6 +463,25 @@ PPI 데이터는 **방향성·정량성·시점성** 이 없다. "A가 B와 bind
 - **TMT temporal** — 시간 시리즈를 TMT로 multiplex.
 - **AHA labeling** — methionine 유사체로 새로 합성된 단백질만 표지.
 
+**구체 반감기 예시** (Schwanhausser et al. 2011 *Nature*, 마우스 NIH3T3 fibroblast):
+
+| 단백질 | 반감기 | 비고 |
+|---|---|---|
+| **MYC** | ~20 분 | proto-oncogene, polyUb-K48로 빠른 turnover |
+| **p53** | ~20 분 (정상) | MDM2 매개 분해, DNA damage 시 안정화 (수시간) |
+| **Cyclin B1** | ~30 분 (M phase end) | APC/C-CDC20 매개 ubiquitination |
+| **Cyclin D1** | ~30 분 | FBX4 / GSK3β 인산화 후 분해 |
+| **IκBα** | ~5 분 (자극 시) | NF-κB 신호 trigger |
+| **β-actin** | ~50 시간 | 골격 단백질 |
+| **GAPDH** | ~100 시간 | housekeeping |
+| **Histone H3, H4** | ~수 일–수 주 | chromatin 구성 |
+| **Crystallin** (수정체) | ~수십 년 | 세포 turnover 없음 — 일생 |
+| **Collagen** (피부) | ~수십 년 | tissue matrix |
+
+평균: 진핵 단백질의 median 반감기는 약 9시간 (마우스 fibroblast), 인간 HeLa에선 ~24시간.
+번역률(translation rate)은 평균 ~40 단백질/mRNA/시간. 한 세포에 분당 합성되는 단백질
+수는 ~10⁶ 개.
+
 조직별·세포타입별 turnover 지도는 점차 정착하는 분야(Mathieson et al. 2018, Schwanhausser
 et al. 2011).
 
@@ -415,6 +520,23 @@ MS 대신 항체·aptamer로 정량.
 **Olink** 와 **SOMAscan** 은 2020년대 임상 proteomics의 게임체인저. UK Biobank가 2023년
 Olink 3000-plex 패널을 50,000 명에 적용해 거대 코호트 형성.
 
+##### Olink PEA의 분자 메커니즘
+
+두 항체 (A·B)가 같은 단백질에 결합 시에만 짧은 oligonucleotide 두 쪽이 가까이 위치 →
+proximity-dependent hybridization + DNA polymerase extension → qPCR 또는 NGS로 정량.
+"두 항체 동시 결합 = 신호" 라서 단일 항체의 cross-reactivity 위험이 줄어듦. 이게
+multiplex 시 specificity의 핵심. SOMAscan의 aptamer (SOMAmer)는 modified DNA (slow
+off-rate), 분자 종마다 specific.
+
+##### pQTL 발견 — 단백질 levels의 유전학
+
+UK Biobank Olink 3072 protein × ~50,000 EUR participant pQTL 분석 (Sun 2023 *Nature*) →
+14,287 pQTL (cis 1,953 + trans 12,334). 신약 표적 검증의 새 표준: pQTL을 이용한
+Mendelian randomization으로 "단백질 X 증가 → 질환 위험 변화"를 자연 실험으로 추정. 예:
+**IL-6R 차단 → 심근경색 위험 ↓** (tocilizumab은 류마티스 약이지만 심혈관 효과 시사),
+**PCSK9 결손 → LDL ↓ → 심혈관 ↓** (evolocumab·alirocumab — FDA 승인 항PCSK9 항체의
+근거).
+
 ### 4-8. 단일세포 proteomics
 
 | 방법 | 검출 단백질 / 세포 | 비고 |
@@ -444,8 +566,12 @@ Phase 4: Validation       — 큰 코호트(수천), 표준 assay
 Phase 5: Clinical assay   — ELISA 또는 LC-MS 임상 도입
 ```
 
-대부분 discovery에서 멈춘다. 임상까지 갈 확률 < 1%. 그러나 **PSA**(전립선암), **CA125**
-(난소암), **troponin**(심근경색), **BNP**(심부전) 등 임상에 정착한 것도 있다.
+대부분 discovery에서 멈춘다. 임상까지 갈 확률 < 1%. 그러나 **PSA**(전립선암 — kallikrein-3,
+KLK3, 33 kDa serine protease), **CA125**(난소암 — MUC16의 epitope, 200 kDa mucin),
+**troponin I/T**(심근경절 손상 — cTnI/cTnT, 사망세포에서 혈중 누출, AMI 진단 cutoff
+~40 pg/mL), **BNP/NT-proBNP**(심부전 — 심실 stretch 시 분비되는 32 aa natriuretic peptide),
+**hCG**(임신·생식세포종 — α/β heterodimer), **HER2/neu**(유방암, ERBB2), **EGFR**
+(폐암), **CEA**(대장암), **AFP**(간세포암) 등 임상에 정착한 것도 있다.
 
 ---
 
@@ -471,6 +597,28 @@ MS는 세 부분으로 나뉜다.
 
 ESI는 multiply charged ions ([M+nH]ⁿ⁺)이 생성되어 큰 분자도 (m/z 범위 안에) 잡힌다.
 이 때문에 단백질체학에선 ESI가 주류.
+
+**ESI 단계별 원리** (Fenn 1989, 2002 노벨상):
+
+```
+LC eluent (10–500 nL/min) → metal needle, +3–5 kV
+   │
+   ▼
+Taylor cone 형성 → spray droplet (~µm)
+   │
+   ▼
+용매 증발 + Rayleigh limit → Coulomb fission (droplet 쪼개짐)
+   │
+   ▼
+desolvated gas-phase peptide ion: [M+2H]²⁺, [M+3H]³⁺ ...
+                                  (트립신 peptide는 보통 +2 또는 +3)
+   │
+   ▼
+heated capillary inlet → ion funnel → mass analyzer
+```
+
+ESI의 charge state는 단백질 native vs denatured에서 다르다. native ESI (NH₄OAc buffer)는
+낮은 charge state 유지 → 복합체 stoichiometry 측정 (native MS).
 
 #### 5-1-2. Mass analyzer — m/z를 어떻게 측정하나
 
@@ -575,6 +723,24 @@ TMT 11-plex 또는 18-plex (TMTpro)
                        └── MS² spectrum의 reporter ion 강도로 정량
 ```
 
+**TMTpro 18-plex reporter ion m/z** (정확질량 단위 Da, MS²에서 측정):
+
+| channel | reporter m/z | channel | reporter m/z |
+|---|---|---|---|
+| 126 | 126.1277 | 131C | 131.1442 |
+| 127N | 127.1248 | 132N | 132.1413 |
+| 127C | 127.1311 | 132C | 132.1475 |
+| 128N | 128.1281 | 133N | 133.1446 |
+| 128C | 128.1344 | 133C | 133.1508 |
+| 129N | 129.1315 | 134N | 134.1479 |
+| 129C | 129.1378 | 134C | 134.1541 |
+| 130N | 130.1348 | 135N | 135.1515 |
+| 130C | 130.1411 | | |
+| 131N | 131.1381 | | |
+
+N/C isobaric pair는 ¹⁵N vs ¹³C 동위원소 배치 차이 (~6 mDa)로 구분 — Orbitrap의 ppm
+분해능이 결정적.
+
 - 장점: high multiplex, 정량 정확
 - 단점: ratio compression(낮은 ratio가 1로 수렴) 문제 — SPS-MS³(synchronous precursor
   selection) 로 완화.
@@ -642,6 +808,28 @@ PSM의 confidence를 보완.
 - **Percolator** (2007–) — SVM 기반 PSM rescoring. 전통적인 표준.
 - **MS²Rescore** (2019–) — Prosit 등 DL 예측을 feature로 추가.
 - **MSBooster** (2023) — FragPipe 안에서.
+
+**기본 수치 감각** (단백질체학 한계 이해용):
+
+- 평균 단백질: ~330 aa, ~37 kDa
+- 인간 한 세포의 단백질 분자 수: ~2×10¹⁰ (HeLa, ~2 ng dry mass의 ~50%)
+- 발현 단백질 종 수: 한 cell type당 ~10,000–12,000 (Beck et al. 2011 *MSB*)
+- 가장 풍부한 단백질 한 종이 차지하는 비중: ribosomal subunit, actin 등이 ~1%
+- 100 µg lysate trypsin digest → ~5×10⁹ peptide 분자 → LC-MS에서 ~10⁵ peptide ID
+- 한 protein 당 평균 검출 peptide: 3–15개 (sequence coverage 10–40%)
+- 인간 단백질 가장 짧은 것: ~30 aa (penta-peptide hormone, microprotein 제외 시)
+- 가장 큰 인간 단백질: **titin** (TTN, ~34,350 aa, 3.8 MDa) — 골격근 sarcomere의
+  분자 스프링. 가장 긴 단일 polypeptide chain.
+- ribosome 번역 속도: 진핵 ~5 aa/sec, 원핵 ~20 aa/sec — 평균 단백질(330 aa)이 합성되는데
+  60초 안팎 소요.
+
+##### 한국 단백질체 자원
+
+- **KPOC** (Korea Proteome Organization Consortium) — 한국 단백질체 연구 학회.
+- **KOPDB** (Korean Proteome Database) — 한국인 baseline proteome.
+- 서울대·연세대·KAIST·KBSI·UNIST의 mass spec 시설.
+- 한국기초과학지원연구원(KBSI) 단백질체연구센터, 한국인 임상 코호트 (KARE, HEXA)와 결합한
+  pQTL 연구.
 
 #### 5-5-4. 새 방향 — DL 직접 식별
 

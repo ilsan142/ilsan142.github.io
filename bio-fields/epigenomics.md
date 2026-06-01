@@ -148,6 +148,20 @@ Takahashi & Yamanaka — *Oct4, Sox2, Klf4, c-Myc* 네 개 TF로 분화 세포�
 | **Eraser (passive)** | (복제 시 DNMT1 부재로 희석) | |
 | **Reader** | MeCP2, MBD1-4 | 메틸 CpG에 결합 → repressor 모음 |
 
+##### DNMT 단백질 도메인 구조
+
+- **DNMT1** (~1,620 aa): N-terminal RFTS (Replication Foci Targeting Sequence, UHRF1·hemimethyl 인식) + CXXC (unmethylated CpG inhibitory) + BAH1/2 + 촉매 도메인. 복제 fork에서 PCNA·UHRF1 통해 hemimethyl CpG 인식 → 새 strand 메틸화 (maintenance).
+- **DNMT3A/3B**: ADD 도메인 (H3K4me0 인식, K4me3는 차단) + PWWP 도메인 (H3K36me2/3 인식 → gene body 메틸화) + 촉매 도메인. *de novo* 메틸화 — 발달·X inactivation·imprinting 동안.
+- **DNMT3L**: 촉매 활성 *없음*, 그러나 DNMT3A/B와 heterotetramer 형성 → 활성 증대. 생식세포 imprinting에 필수.
+
+##### TET 산화 단계와 baseJ 화학
+
+TET (TET1/2/3, Fe(II)/α-KG dioxygenase): 5mC → **5hmC** → **5fC** → **5caC**. 5fC/5caC는 TDG (Thymine DNA glycosylase) + BER (Base Excision Repair) 로 제거 → 무메틸 C 복원. *active demethylation* 경로 전체.
+
+##### S-adenosyl methionine (SAM) — methyl 공여체
+
+DNA·히스톤·RNA 메틸화의 *공통 methyl donor*. methionine cycle: methionine → SAM → (메틸 전달) → SAH → homocysteine → (folate cycle, B12 cofactor) → methionine. **MTHFR C677T** (rs1801133) — 효소 활성 ~30-70% → 혈장 homocysteine ↑ → 메틸화 결손 가능성. 임신 중 folate 보충은 *NTD* 예방뿐 아니라 epigenome 유지에 직접 관련.
+
 #### 메틸화의 역할
 
 - **promoter CGI 메틸화 → 침묵**: 가장 잘 알려진 효과.
@@ -165,6 +179,26 @@ Takahashi & Yamanaka — *Oct4, Sox2, Klf4, c-Myc* 네 개 TF로 분화 세포�
   - **IGF2 / H19** locus — IGF2 (부계 발현, 성장 promoter), H19 (모계 발현, lncRNA).
 - 임프린팅 해제(Loss of Imprinting, LoI)는 **Beckwith-Wiedemann syndrome**, *암* 의 원인.
 
+##### 주요 imprinted cluster 자세히
+
+| Cluster | 위치 | 부계 발현 | 모계 발현 | 관련 질환 |
+|---|---|---|---|---|
+| **IGF2 / H19** | 11p15.5 | *IGF2* (성장 인자) | *H19* (lncRNA) | Beckwith-Wiedemann (overgrowth, IGF2 ↑), Silver-Russell (under-growth, IGF2 ↓), Wilms tumor (IGF2 LoI) |
+| **KCNQ1OT1 / CDKN1C** | 11p15.5 (centromeric) | *KCNQ1OT1* (lncRNA) | *CDKN1C* (p57) | BWS (CDKN1C 손실) |
+| **SNRPN / UBE3A** | 15q11-q13 | *SNRPN, SNORD116* cluster | *UBE3A* (brain only) | PWS (부계 손실), AS (모계 UBE3A 손실) |
+| **DLK1 / MEG3** | 14q32 | *DLK1, RTL1* | *MEG3, MIR-cluster* | Temple, Kagami-Ogata |
+| **GNAS** | 20q13 | *GNASXL, NESP55-AS* | *GNAS, NESP55* | Albright (PHP1A/B), McCune-Albright (somatic) |
+| **PEG10** | 7q21 | *PEG10* | — | retroelement 유래, placenta |
+
+ICR (Imprinting Control Region) 의 *differentially methylated region (DMR)* 이 *germline* 에서 설정 — 정자 DNMT3A/3L vs 난자 DNMT3A/3L 차이로 결정.
+
+##### Loss of Imprinting (LoI) 분자 기전
+
+- *Uniparental disomy (UPD)*: 한 부모로부터 chromosome 두 카피 모두 (예: matUPD15 → PWS).
+- *ICR microdeletion*: imprinting 정보 자체 손실 (AS의 일부).
+- *ICR hypermethylation/hypomethylation*: 메틸화 패턴 역전 (BWS).
+- *Point mutation in ICR or imprinted gene*: 드물지만 가능.
+
 #### Epigenetic Clock (메틸화 시계)
 
 특정 CpG 부위의 메틸화 수준이 *연대기적 나이* 와 강하게 상관 → 모델로 *생물학적 나이* 추정.
@@ -178,6 +212,25 @@ Takahashi & Yamanaka — *Oct4, Sox2, Klf4, c-Myc* 네 개 TF로 분화 세포�
 | **DunedinPACE** | 2022 | longitudinal | 노화 *속도* |
 
 응용: aging research, 노화 개입 시험 (CALERIE study에서 칼로리 제한 → GrimAge 감속).
+
+##### Horvath clock 353 CpG의 특성
+
+- **21개 조직**에서 학습 — 다조직 universal clock.
+- 절반은 *age에 따라 hypermethylation*, 절반은 *hypomethylation*.
+- *Polycomb target* (H3K27me3 영역) 의 CpG가 풍부 — 발달 동안 침묵된 부위의 메틸화 누적이 노화 시그니처.
+- elastic net regression (Glmnet) 으로 fit. **chronological age** 와 R > 0.96.
+- 한계: *유전자별 인과* 미상. clock이 노화를 *측정* 하지만 *원인* 인지는 미해결.
+
+##### Aging clock 비교
+
+| Clock | 학습 outcome | 강점 |
+|---|---|---|
+| Horvath 2013 | chronological age | universal, 모든 조직 |
+| Hannum 2013 | chronological age | blood only, 정확 |
+| **PhenoAge** (Levine 2018) | clinical biomarker (CRP, glucose, albumin 등 9개) | mortality 더 예측적 |
+| **GrimAge** (Lu 2019) | mortality, smoking pack-years | 가장 강력한 사망 예측 |
+| **DunedinPACE** (Belsky 2022) | *pace of aging* (longitudinal slope) | 노화 속도, 개입 sensitive |
+| **Causality-enriched Clock** (CausAge, 2024) | Mendelian Randomization-prioritized CpG | causal aging biomarker 후보 |
 
 #### 측정 기술
 
@@ -195,6 +248,15 @@ Takahashi & Yamanaka — *Oct4, Sox2, Klf4, c-Myc* 네 개 TF로 분화 세포�
 - nucleosome = H2A·H2B·H3·H4 각 2개 (octamer) + 147 bp DNA.
 - linker: H1.
 - N-terminal tail (특히 H3, H4)에 *수많은 잔기* (K, R, S, T)가 변형 부위.
+
+##### H3 tail의 변형 위치 (자주 인용)
+
+```
+ARTKQTARKSTGGKAPRKQLATKAARKSAPATGGVKKPHRYRPGTVALREIRRYQKSTELLIRKLPFQRLVREI...
+1   5   9   14  18 23 27 36                                              56
+```
+
+핵심 잔기: **K4** (활성 promoter), **K9** (heterochromatin), **K14** (활성), **K18** (활성, p300), **K23**, **K27** (Polycomb), **K36** (gene body, elongation), **K56** (DNA damage·복제). 또 **S10/T11** (분열기 H3S10ph), **S28**, **T6, T22** (kinase target). H4 N-tail: **K5, K8, K12, K16, K20** — H4K16ac은 chromatin compaction 직접 방해 (Shogren-Knaak 2006).
 
 #### 주요 변형 종류
 
@@ -286,6 +348,24 @@ ATP-dependent 복합체. nucleosome을 *움직이거나, 제거하거나, 교환
 
 SWI/SNF 복합체는 인간 암 약 20%에서 *어느 서브유닛이든* 변이. drug target으로 부상.
 
+##### BAF / PBAF / ncBAF 차이
+
+| Subunit | BAF (canonical) | PBAF | ncBAF (GBAF) |
+|---|---|---|---|
+| ATPase | SMARCA4 (BRG1) or SMARCA2 (BRM) | SMARCA4 | SMARCA4 |
+| 공통 core | SMARCC1/2, SMARCD1-3, SMARCE1, SMARCB1 (SNF5) | 동일 | SMARCC1/2, SMARCD1, no SMARCB1 |
+| 특이 subunit | ARID1A or ARID1B | ARID2, PBRM1, BRD7 | BRD9, GLTSCR1/1L |
+| 흔한 mutation 암 | endometrial (ARID1A 40-50%), ovarian clear cell, gastric | renal ccRCC (PBRM1 ~40%), HCC | synovial sarcoma (SS18-SSX fusion이 ncBAF 침입) |
+
+##### 환경 → epigenome 시그니처 사례
+
+- **흡연 + AHRR (aryl hydrocarbon receptor repressor)**: cg05575921 hypomethylation — 흡연 노출 가장 강한 epigenome biomarker. cessation 후 *수년* 에 걸쳐 부분 회복.
+- **알코올 + cg06690548 (SLC7A11)**: 음주 빈도와 메틸화 변화.
+- **BMI / 비만 + HIF3A (cg22891070)**: BMI와 가장 강한 EWAS hit (Dick 2014 *Lancet*).
+- **Dutch Hunger Winter (1944-45)**: 임신 초기 노출 → *IGF2 DMR* hypomethylation 60년 후에도 잔존 (Heijmans 2008 *PNAS*).
+- **Holocaust survivor 자손**: *FKBP5* (HPA axis cortisol response) intron 메틸화 변화 (Yehuda 2016 *Biol Psychiatry*).
+- **공해(PM2.5)**: 미토콘드리아 메틸화·F2RL3 hypomethylation.
+
 ### 3.5 Polycomb 와 Trithorax
 
 #### Polycomb (PRC1, PRC2)
@@ -296,6 +376,21 @@ SWI/SNF 복합체는 인간 암 약 20%에서 *어느 서브유닛이든* 변이
 - **PRC1**: H3K27me3을 *읽어* (CBX) 자신을 모집, H2AK119ub 기록 (RING1A/B).
 - 결과: chromatin compaction, *발달 시 침묵 유지*.
 - 대표 표적: HOX cluster (먼저 발견된 폴리콤 표적).
+
+##### PRC2 복합체 구조와 allosteric activation
+
+**Core PRC2**: **EZH2** (촉매, SET domain) + **EED** (WD40 7-blade propeller) + **SUZ12** (VEFS domain) + **RBBP4/7** (histone chaperone). 보조: **JARID2, AEBP2, PCL1-3 (PHF1/MTF2/PHF19)**.
+
+핵심 allosteric loop: EED의 aromatic cage가 *이미 존재하는 H3K27me3* 을 인식 → EZH2 SET 활성 약 7배 증가. 이로써 *spread* 메커니즘 — 한 부위에서 시작된 H3K27me3가 인접으로 확산. **EED inhibitor (EED226, MAK683)** 가 이 allosteric site 표적.
+
+##### PRC1 — variant complexes
+
+- **Canonical PRC1 (cPRC1)**: RING1A/B + PCGF2/4 (BMI1) + CBX (H3K27me3 reader) + PHC. H3K27me3 의존적 모집.
+- **Variant PRC1 (vPRC1)**: RING1A/B + PCGF1/3/5/6 + RYBP/YAF2 (CBX 대신). H3K27me3 *비의존적*, CpG island에서 *H2AK119ub 먼저* → PRC2 모집 → H3K27me3. 즉 vPRC1 → PRC2 → cPRC1 순차 모델.
+
+##### HOX cluster 사례
+
+척추동물 HOX A/B/C/D 4개 cluster, 각 9-13 유전자. 발달 동안 *colinear* 활성 (3'→5' 순서대로 시간·공간). 비활성 HOX 부위는 H3K27me3 + PRC1·2. 활성화 시 H3K27me3 → H3K4me3·H3K27ac 전환. **HOTAIR** lncRNA (HOXC11-HOXC12 사이)가 *trans*-acting으로 HOXD locus 침묵 가이드.
 
 #### Trithorax
 
@@ -353,6 +448,23 @@ cohesin이 DNA에 올라타 → 양방향 extrusion 시작
 - 분자 모터 (cohesin ATPase) 가 *능동적으로* DNA를 끌어들임.
 - *Single-molecule* 실험 (Davidson, Bhatt) 으로 직접 관찰됨 (2019).
 
+##### CTCF orientation 규칙
+
+CTCF는 ~19 bp non-palindromic motif에 결합 — *방향성* 을 가짐. TAD/loop 형성의 핵심 규칙:
+
+- **Convergent CTCF** (→ ←): cohesin이 둘 사이에서 멈춤 → 안정한 loop·TAD anchor 형성. CTCF ChIP-seq peak의 *~90% loop anchor* 가 이 배치.
+- **Divergent CTCF** (← →): boundary 역할, loop 형성 안 됨.
+- **Tandem CTCF** (→ →): 약한 anchor.
+
+*Inversion mutation* 이 한 쪽 CTCF 방향을 뒤집으면 TAD 경계 붕괴 → ectopic enhancer 활성 (예: *EPHA4*, *WNT6* limb malformation, Lupiáñez 2015 *Cell*).
+
+##### TAD 경계 붕괴 → enhancer hijacking 사례
+
+- **MYC**: 8q24 super-enhancer가 TAD 경계 SV로 *MYC* 영역에 들어옴 → AML, 림프종.
+- **TAL1 (T-ALL)**: ~1 kb interstitial deletion으로 CTCF site 손실 → 인접 enhancer hijack → TAL1 발현.
+- **LMO2 (T-ALL)**: gene desert SV가 enhancer 가져옴.
+- **IGF2 (Wilms tumor, BWS)**: H19 ICR 메틸화 변화로 IGF2 enhancer가 양 allele에서 활성.
+
 #### Liquid-liquid phase separation (LLPS, biomolecular condensate)
 
 - 일부 chromatin 영역은 *분리된 상(liquid droplet)* 으로 행동.
@@ -382,6 +494,23 @@ cohesin이 DNA에 올라타 → 양방향 extrusion 시작
 - **XIST** lncRNA가 한쪽 X 전체를 *코팅* → PRC2·H3K27me3·DNA 메틸화 도입 → Barr body.
 - **TSIX** 는 XIST antisense, 활성 X에서 XIST 억제.
 - 무작위 선택 (random XCI) — 모든 세포에서 동일 X는 아님. 일부 escape gene.
+
+##### XCI 단계별 분자 사건
+
+1. **Counting & choice** (착상 전후, ~E5.5 마우스): X-controlling element가 active X 결정.
+2. **XIST upregulation**: 침묵될 X에서 XIST가 ~17 kb 전사 → *cis* 로 X coating.
+3. **PRC2 모집**: XIST RepA region (5' 8 hairpins) → SPEN·SHARP → HDAC3 + NCoR → 1차 침묵; PRC2 → H3K27me3.
+4. **H3K9me3, H4K20me1 도입, H4 hypoacetylation**.
+5. **macroH2A 도입**: variant histone 누적.
+6. **DNA methylation**: 유전자 promoter에 *de novo* 메틸화 (수일 후 안정화).
+7. **Late replication**, **nuclear periphery localization** (Barr body).
+
+##### Escape genes
+
+X 비활성화를 *벗어나* 양 allele에서 발현되는 유전자 ~15-25%. 대표:
+- **PAR1/PAR2 유전자** (모두 escape, 남녀 동일 dosage 필요): SHOX, IL3RA, CSF2RA.
+- **XIST 자체**, **DDX3X**, **KDM6A (UTX)**, **KDM5C (JARID1C)** — 모두 X·Y에 paralog가 있음.
+- escape gene이 *Turner (45,X)* 와 *Klinefelter (47,XXY)* 표현형의 분자 기반.
 
 #### HOTAIR
 
@@ -413,6 +542,19 @@ cohesin이 DNA에 올라타 → 양방향 extrusion 시작
   - 사람 — Dutch Hunger Winter (1944-45) — 임신 초기 기근 → 자손·손주 대사 영향. 메커니즘은 *불완전한* 메틸화 reset 가설.
 - *germline reset* — 수정 후·원시생식세포(PGC)에서 메틸화 대부분 지워짐. *imprinted loci, transposon*만 일부 escape. 그래서 진정한 transgenerational은 어려움.
 
+##### 두 차례 epigenetic reprogramming (포유류)
+
+1. **수정 후 (preimplantation)**: 부계 정자 DNA는 *active* demethylation (TET3 + replication-coupled passive 결합), 모계는 *passive* (DNMT1 일시 배제, 세포분열로 희석). 8-cell ~ blastocyst에서 *최저 메틸화* → ICM에서 *de novo* 메틸화 (DNMT3A/B).
+2. **원시생식세포 (PGC, E6.25-E13.5 마우스)**: 거의 모든 메틸화 (>95%) 지워짐. imprinting DMR도 erase. 이후 *sex-specific* 재설정 — 정자에서는 출생 전, 난자에서는 출생 후 성숙기까지.
+
+위 두 단계가 *transgenerational inheritance 의 분자적 장벽*. 그러나 *resistant 영역* — IAP·LINE·일부 imprinted DMR — 이 환경 노출 정보를 일부 전달할 수 있다는 가설.
+
+##### Dutch Hunger Winter 후속
+
+- Heijmans 2008 *PNAS*: 임신 *초기* 노출 → IGF2 DMR -hypomethylation 60년 후도 잔존.
+- Tobi 2014 *Nat Commun*: 추가 6개 locus 메틸화 변동 — INSR, KLF13, CPT1A 등 대사 유전자.
+- 임상: 그 코호트의 자손에서 *2형당뇨·심혈관질환·정신분열* 위험 ↑.
+
 논쟁 진행 중. 일부 발견은 *transgenerational* 보다 *transient parental effect* 로 재해석되기도.
 
 ### 3.10 암 후성유전 (Cancer Epigenomics)
@@ -430,6 +572,27 @@ cohesin이 DNA에 올라타 → 양방향 extrusion 시작
 
 - **CIMP-high 결장암** — 우측 결장, BRAF V600E, MSI 흔히 동반. CRC 분자아형의 하나.
 - 신경교종 (glioma) CIMP — IDH1 R132H mutation과 강하게 연관.
+
+##### G-CIMP (Glioma CIMP)
+
+IDH1 R132H 또는 IDH2 R172K mutation → *2-hydroxyglutarate (2HG)* 누적 → TET2 등 α-KG 의존 효소 억제 → 5mC 제거 결손 → 광범위 hypermethylation. CIMP+ glioma는 *lower-grade*, 예후 양호 (oligodendroglioma 1p/19q codel 포함), TMZ 반응 좋음. *MGMT promoter methylation* 도 동시 평가 (TMZ 반응 예측).
+
+##### 자주 침묵되는 tumor suppressor (CpG island hypermethylation)
+
+| 유전자 | 암 | 기능 |
+|---|---|---|
+| ***CDKN2A* (p16/INK4a)** | 거의 모든 암 | CDK4/6 억제, RB 경로 |
+| ***MLH1*** | CIMP-high CRC, endometrial | MMR — silencing → MSI |
+| ***BRCA1*** | sporadic breast, ovarian (~10%) | HRR — silencing → HRD |
+| ***MGMT*** | glioma | O6-methylguanine repair — silencing → TMZ 반응 ↑ |
+| ***RASSF1A*** | 다양 | Ras 신호 억제 |
+| ***DAPK1*** | 림프종 | apoptosis |
+| ***GSTP1*** | 전립선 | detoxification |
+| ***CDH1*** (E-cadherin) | gastric (diffuse type), lobular breast | adhesion — EMT |
+
+#### 5hmC의 조직 분포
+
+5hmC는 모든 조직 평균 *5mC의 ~10%*. 그러나 **뇌 (특히 Purkinje cell, hippocampus)** 에서 5mC의 **40%** 까지 — 신경 분화 마커. ESC에서도 풍부 (TET1 highly expressed). 5hmC enriched 영역: enhancer, gene body of *highly transcribed* gene. Glioma·신경교종에서 5hmC가 *극도로 감소* — IDH mutation 의해.
 
 #### IDH mutation → 메틸화 변화
 
@@ -455,6 +618,26 @@ cohesin이 DNA에 올라타 → 양방향 extrusion 시작
 - BCG 백신 → H3K4me3·H3K27ac 변화 → 두 번째 자극 시 *더 강한* cytokine 반응.
 - Beta-glucan, 콜레스테롤도 trained immunity 유도.
 - 임상 의미: 비특이적 백신 효과, 자가면역 진행.
+
+##### Trained immunity의 분자 회로
+
+- **인식 수용체**: Dectin-1 (β-glucan), NOD2 (BCG·muramyl dipeptide).
+- **대사 reprogramming**: glycolysis ↑ (Warburg-like), glutaminolysis → α-ketoglutarate ↑·fumarate 누적 → KDM5 억제 → H3K4me3 stable.
+- **마크 변화**: cytokine gene (TNF, IL6, IL1B) promoter·enhancer에 *H3K4me1·H3K4me3·H3K27ac* 유지 — 두 번째 자극 시 빠른 transcription.
+- **임상 함의**: BCG 백신이 *비특이적 어린이 사망률 감소* (네덜란드 코호트), COVID-19 시기 일부 trained immunity 가설.
+
+### 3.12 Nucleosome의 분자 구조
+
+- **Core particle**: H2A·H2B·H3·H4 각 2개 (octamer) + ~147 bp DNA가 1.65 turn 감김.
+- **각 히스톤** ~ 11-15 kDa, *histone fold* 도메인 (α1-loop-α2-loop-α3).
+- **Linker DNA** 평균 50 bp (인간), **H1** binding으로 chromatosome 형성.
+- **Histone variants**:
+  - **H2A.Z** (활성 promoter, +1/-1 nucleosome, INO80/SWR1 deposit)
+  - **H2A.X** (DNA damage; γ-H2AX = S139ph, DDR marker)
+  - **macroH2A** (X 비활성화·heterochromatin)
+  - **H3.3** (활성 영역·telomere·centromere, HIRA·ATRX chaperone)
+  - **CENP-A** (centromere 특이, kinetochore base)
+- **Histone chaperone**: CAF-1 (복제 의존 H3-H4 deposition), HIRA (복제 비의존), NAP1, ASF1.
 
 ---
 
@@ -640,6 +823,26 @@ CRISPR-기반 *targeted* epigenetic 변경.
 - cfDNA fragmentation pattern, nucleosome positioning, methylation → tumor origin·burden 추정.
 - **Grail Galleri**, **Guardant Reveal**.
 - 비침습적 multi-cancer detection.
+
+##### cfDNA의 분자 특성
+
+- 평균 **166 bp** — nucleosome wrap (147 bp) + linker.
+- 짧은 fragment(<150 bp) 비율 ↑ → 종양 유래 가능성.
+- TSS·CTCF site 근처의 *coverage dip* 패턴이 tissue origin 정보 (DELFI, FrEIA approach).
+- Galleri 시험: 50개 암 종류, 1년 cancer detection 약 1% 양성 예측치 (PPV), tissue of origin 정확도 ~88%.
+- 메틸화 기반 분류: tissue별 *unique methylation haplotype* — 췌장암, 대장암, 폐암 등 origin 추정.
+
+### 7.6 Epigenetic aging interventions
+
+- *Reprogramming* (partial OSKM) — 노화 마우스에서 epigenetic age reversal (Sinclair lab, Ocampo).
+- 인체 임상은 초기.
+
+##### Partial reprogramming 실험적 결과
+
+- **Ocampo 2016 Cell**: LAKI 조기노화 마우스에 *cyclic, transient* OSKM (4F) 발현 → 수명 연장 (24w → 30w). 정상 마우스 노년 cohort 일부 회춘.
+- **Lu 2020 Nature** (Sinclair lab): OSK (Myc 제외) 마우스 망막 신경에서 시력 회복, DNAm age reversal.
+- **Chen 2021 Nat Aging**: 인간 chondrocyte ex vivo, OSK partial reprogramming → 노화 표현형 일부 회복.
+- 위험: 완전 reprogramming은 *teratoma* 형성. *transient·partial* 균형이 핵심.
 
 ### 7.6 Epigenetic aging interventions
 

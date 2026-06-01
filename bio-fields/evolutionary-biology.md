@@ -207,6 +207,17 @@ mutation의 종류는 [유전학](genetics) 의 10절·13절.
 - 침팬지-인간 분기 ~6-7 mya (화석 + 유전체)
 - 마우스-쥐 분기 ~12-15 mya
 - 포유류 방산 ~100 mya (K-Pg 직전·직후)
+- 유양막류-rodent 분기 ~90 mya
+- 척추동물-무척추동물 ~600 mya (Cambrian explosion)
+
+#### 인간-침팬지 calibration의 정량
+
+- 게놈 평균 분기율 ~1.2% (single nucleotide difference per site)
+- 두 lineage 합산이므로 한쪽으로 나눠 6 mya / (1.2% × 0.5) = **~1.0 × 10⁻⁹ substitution/site/year** ≈ **1.2 × 10⁻⁸ /site/generation** (세대 25년 가정)
+- 직접 측정 (trio WGS, Kong et al. 2012 *Nature*): de novo mutation rate ≈ 1.2 × 10⁻⁸ /bp/generation — fossil calibration과 일치
+- **부계 효과**: de novo mutation의 ~75-80%가 부계 유래 (정자 생성 시 분열 多). 아버지 나이 1년에 새 mutation ~1-1.5개 증가 (Kong 2012)
+
+**Slowdown of molecular clock**: 더 오래된 사건일수록 saturation으로 underestimate. Multiple substitution correction (Jukes-Cantor, Kimura 2-parameter, GTR) 필요.
 
 ### 4.3 Clock의 한계 — Rate Heterogeneity
 
@@ -584,6 +595,40 @@ MCMC로 sampling
 - 진핵에는 드물지만 0은 아님 (특히 단세포 진핵, 일부 식물)
 - 분류학·계통학을 복잡하게 만듦 — "tree of life" 가 진정한 tree인지 (반대편: "web of life")
 
+#### HGT 메커니즘 (박테리아)
+
+1. **Transformation**: 환경 DNA 흡수 (Streptococcus pneumoniae가 고전적, Griffith 1928 실험의 분자 기반)
+2. **Transduction**: bacteriophage가 host DNA 운반 (lytic·lysogenic 양쪽)
+3. **Conjugation**: F-pilus를 통한 DNA 직접 전달 (plasmid + 일부 chromosome)
+4. **Vesicle-mediated**: outer membrane vesicle (OMV)
+
+**의학적 의의**:
+- **NDM-1** (New Delhi metallo-β-lactamase): 거의 모든 β-lactam 분해 → carbapenem 내성. 인도·중국에서 plasmid로 빠르게 확산
+- **mcr-1**: colistin 내성 (last-resort 항생체 무력화). 2015 중국에서 발견 → 1년 만에 전 세계
+- *vanA* operon: vancomycin 내성 — Enterococcus → Staph aureus (VRSA)로 전이
+
+### 10.5 Endosymbiosis — 미토콘드리아·엽록체의 분자 증거
+
+**Lynn Margulis 1967**의 endosymbiont theory 분자 증거:
+
+| 증거 | 미토콘드리아 | 엽록체 |
+|---|---|---|
+| **자체 게놈** | 16.6 kb 원형 mtDNA, 37 유전자 | ~150 kb 원형 cpDNA, ~120 유전자 |
+| **70S ribosome** | mitoribosome (55S 실제) — chloramphenicol·tetracycline 민감 | 70S 그대로 |
+| **이중막** | 외막 (host endocytic), 내막 (박테리아) | 외막, 내막 (cyanobacteria) |
+| **이분열** | fission (DRP1, MFF) | binary fission |
+| **계통수** | α-proteobacteria (특히 *Rickettsiales*) | cyanobacteria |
+| **단백질 import 시스템** | TOM/TIM (이중막), N-terminal targeting peptide cleavage | TOC/TIC |
+| **세포지질** | cardiolipin (내막, 박테리아 특이 지질) | thylakoid 지질 |
+
+**Gene transfer to nucleus**: 원래 박테리아 게놈 ~수천 유전자가 핵으로 이동. 현재 mtDNA는 13개 단백질만 코딩, 나머지 ~1500 mitochondrial protein은 핵 유전자 + import.
+
+**왜 mtDNA가 남아있는가?**: CoRR hypothesis (Allen 1993) — redox 조절을 위해 local 단백질 (특히 ETC 핵심) 합성 필요 / 또는 hydrophobic 막단백질 import 어려움.
+
+**Numt (nuclear mitochondrial DNA)**: 미토콘드리아 DNA가 핵으로 이동한 흔적 — 인간 게놈에 ~500 numt fragment. 진행 중인 transfer 증거.
+
+**LECA (Last Eukaryotic Common Ancestor)** ~2 bya: archaea (Asgard) host + α-proteobacteria endosymbiont. 식물 LECA는 추가로 cyanobacteria endosymbiont (~1.5 bya, primary plastid endosymbiosis). 일부 algae는 secondary·tertiary endosymbiosis (다른 algae를 또 삼킴).
+
 ---
 
 ## 11. 인간 진화 (Human Evolution)
@@ -605,6 +650,35 @@ MCMC로 sampling
 ~50-60 ky: Out of Africa expansion
 ~30 ky:   Neanderthal 멸종
 ```
+
+#### 한국인의 분자 진화·이주 흔적
+
+한국인은 동아시아 인구 (East Asian, EAS) 의 한 분기. 최근 paleogenomics·population genomics 연구:
+
+- **CommonMind / KOREF**: 한국인 ~30 WGS, 약 700만 SNV
+- **GenomeAsia 100K**: 아시아 24개 국가 ~1,700 개체 — 한국인 포함
+- **Tsosie 2020, Wang 2021**: 동아시아인은 ANE (Ancient Northern Eurasian) + ESEA (Early Southeast Asian) admixture
+- **한국인 ancestry components (ADMIXTURE K=10)**:
+  - Northeast Asian (Tungusic) ~50-60%
+  - Han Chinese ~20-30%
+  - Japanese (Yayoi/Jomon mix) ~10%
+  - 소수 ANE, Siberian
+- **Jomon admixture**: 한국·일본인 모두 ~5-10% Jomon (paleolithic Japanese) component. 한국 남부에서 더 높음
+
+**한국인 이주 시나리오** (Choi 2017, Jeong 2019, Kim 2022):
+1. ~40 kya: Out of Africa 후 동아시아 도착
+2. ~25-15 kya: Last Glacial Maximum에 동아시아 refuge
+3. ~10 kya: Neolithic 농경 전파 (millet, rice)
+4. ~3 kya: Bronze Age 이주 (slot from northern Manchuria/Siberia)
+5. ~2 kya~present: 한반도·만주·일본 admixture
+
+**한국인 특이 적응 후보** (positive selection scan):
+- *ABCC11* (dry earwax, ~95% A allele)
+- *ALDH2* rs671 (Asian flush)
+- *EDAR* V370A (hair, sweat gland)
+- *FADS2* (omega-3·omega-6 대사 변이, 동아시아 특이)
+- *NRG1, FGFR2* (한국인 키 GWAS)
+- *PPP1R3B, GCKR* (대사 변이)
 
 ### 11.2 Out of Africa vs Multiregional Hypothesis
 
@@ -644,6 +718,53 @@ MCMC로 sampling
 | **AMY1** | copy number variation | 녹말 소화 (농경 인구에서 증가) | ~10 kya |
 | **CCR5-Δ32** | 32 bp deletion | HIV resistance, 흑사병 저항? | ~700 ya (논쟁) |
 | **DARC null (Duffy)** | sub-Saharan에서 ~100% | P. vivax 말라리아 저항 | |
+
+#### 깊이 들여다보는 사례 1: LCT — 수렴 진화의 교과서
+
+성인 lactase 발현 (lactase persistence, LP) 은 인류 진화의 **고전적 양성선택 + convergent evolution** 사례.
+
+**MCM6 enhancer 영역의 다른 변이가 같은 표현형 (LCT 발현 유지) 을 만듦**:
+
+| Allele | 위치 | 인구 | 발견 |
+|---|---|---|---|
+| **−13910 C>T** (rs4988235) | LCT 상류 ~14 kb (MCM6 intron 13) | 북·서유럽 fixation 가까이 | Enattah 2002 |
+| **−22018 G>A** (rs182549) | 더 상류 | 유럽, 일부 |  |
+| **−13907 C>G** | | 동아프리카 (Beja, Somali) | Tishkoff 2007 |
+| **−13915 T>G** | | 사우디아라비아, 동아프리카 | Tishkoff 2007, Enattah 2008 |
+| **−14010 G>C** | | 동아프리카 (Maasai, Tutsi) | Tishkoff 2007 |
+| **−13779 C>G**, **−14091 C>G**, **−13906 T>A** 등 | | 추가 변이 | |
+
+→ 5개 이상의 독립 변이가 약 5-10 kya에 각각 발생, **모두 같은 영역의 enhancer 활성을 늘려 성인 LCT 발현 유지** — **convergent evolution at single locus**.
+
+선택 강도: s ≈ 0.05-0.1 (per generation) — 인간에서 측정된 가장 강한 양성선택 중 하나. **목축·낙농 (cattle domestication ~10 kya 근동, ~7 kya 유럽)** 시작 시기와 일치.
+
+한국인·동아시아: 거의 모두 LP allele 없음 → 성인 lactose intolerance가 정상. 동아시아는 목축보다 농경 위주였음.
+
+#### 깊이 들여다보는 사례 2: EPAS1 — Denisovan 유래 고산 적응
+
+티베트인 고산 거주 (~3500 m): 일반인은 폐 적혈구 ↑·뇌졸중 위험 — 티베트인은 적혈구가 안 늘면서도 산소 운반 효율적.
+
+- **Yi et al. 2010 *Science*** + **Beall et al. 2010 *PNAS***: EPAS1 (HIF-2α) 인근 GWAS top hit
+- **Huerta-Sánchez et al. 2014 *Nature***: 티베트 EPAS1 haplotype이 Denisovan 게놈과 일치 → **adaptive introgression**. 5-segment 32.7 kb haplotype, 한족에는 0.7%만, 티베트인 80%+
+- 메커니즘: 저산소 시 HIF-2α 반응 조절 → 적혈구 증가 억제, NOS 통해 혈류 ↑
+- **시간**: Denisovan 교배 (~40-60 kya) 후 티베트 고원 식민 (~30 kya 또는 더 일찍) 시 강한 양성선택 — selection coefficient s ≈ 0.025 (Peng et al. 2017)
+- 다른 고산 적응:
+  - **안데스 (Quechua)**: 적혈구 증가형 — EPAS1 다른 변이 + EGLN1
+  - **에티오피아 (Amhara)**: 별도 메커니즘 — BHLHE41 등
+
+→ 세 인구가 같은 고산 환경에 **다른 유전자 경로로 적응** — **convergent adaptation, different molecular paths**.
+
+#### 깊이 들여다보는 사례 3: 동아시아·한국인의 적응 흔적
+
+| 유전자 | 변이 | 의미 |
+|---|---|---|
+| **ALDH2** rs671 (Glu504Lys) | aldehyde dehydrogenase 결손 | "Asian flush" — 알코올 → acetaldehyde 축적. 동아시아 ~30% 빈도. 식도암 위험 ↑. 진화 동력 미상 (천연두 저항 가설 등) |
+| **ABCC11** rs17822931 (G>A) | apocrine gland 분비 | "wet vs dry earwax", 액취증 결정. 동아시아·아메리카 원주민에 A allele 우세 (dry, 무취) — 한국·중국·일본 ~95%+ |
+| **EDAR** V370A | ectodysplasin receptor | 동아시아·아메리카 원주민의 굵은 모발, 두꺼운 치아 enamel, 더 많은 sweat gland. 약 30 kya 부상 |
+| **OCA2 / HERC2** | 눈 색깔 | 유럽계 blue eye, 동아시아는 brown 보존 |
+| **MFSD12** | 검은 피부 색소 | 사하라 이남에서 선택 (Crawford 2017) |
+| **PCSK9, LDLR** | 콜레스테롤 대사 | 한국인 GWAS에서 동아시아 특이 변이 |
+| **CDH8, NRG1** | 한국인 키 GWAS hit | KoGES, KARE 코호트 |
 
 ### 11.6 Selection Detection Methods (인간 집단)
 
@@ -718,6 +839,39 @@ IBD segment의 길이 → 공통조상까지 시간 추정 (긴 segment = 가까
 - Neanderthal-modern human 분기 (~500-700 kya)
 - 농경 후 인구 폭발
 
+#### Uniparental marker — mtDNA와 Y chromosome haplogroup
+
+**mtDNA (Mitochondrial Eve)**:
+- 모든 현대인 mtDNA의 MRCA: ~150-200 kya 아프리카 여성 ("Mitochondrial Eve")
+- macrohaplogroup L (아프리카, ~12개 subclade)
+- L3에서 ~70 kya M, N 분기 (OOA의 분자 흔적)
+- N → R → 유럽 H, J, K, T, U, V 등
+- M → 동아시아 A, B, C, D, G, M7, M8(C), M9, M10
+- **한국인 mtDNA**: D4 (가장 흔함 ~30%), D5, M7, M8, M9, N9, A, B, F 등 — 동아시아 전형
+
+**Y chromosome haplogroup (Y-Adam)**:
+- ~200-300 kya 아프리카 (mtEve보다 다소 새로움 — 다른 분산)
+- A (가장 깊은 root), B, E (아프리카) → F (OOA)
+- F → G, H, I, J, K → 동아시아 O 계열 등
+- **한국인 Y haplogroup**: **O2 (이전 O3, ~40%, M122)**, **O1b (~30%, M268)**, C2 (~15%), N (~5%), D (~5%) — 동남아·시베리아·일본과 교집합
+- 한국·일본 공유 D1a2 (M55, 일본 Yayoi/조몬 관련)
+
+**Mitochondrial Eve ≠ Y Adam의 동시대 인물**: 두 marker는 단일 lineage만 추적하므로 다른 시점.
+
+#### Coalescent Theory — sample의 조상 추적
+
+Kingman 1982, **Hudson 1990s** 정리. genealogy의 통계적 framework.
+
+핵심 아이디어:
+- 현재 sample에서 시간을 거꾸로 가며 lineage가 만나는 (coalesce) 시점 추적
+- 두 lineage가 coalesce 할 확률 per generation: **1/(2Nₑ)** (diploid)
+- 두 sample TMRCA 평균: 2Nₑ generation
+- n samples 모두 coalesce할 평균 시간 (single ancestor): ~4Nₑ generation
+- gene tree는 species tree와 다를 수 있음 (ILS)
+- 도구: ms, msprime, SLiM (forward+coalescent hybrid)
+
+**ARG (Ancestral Recombination Graph)**: recombination 포함한 coalescent — 한 개체 게놈을 따라 다른 부분이 다른 ancestor 가짐. 도구: tsinfer, Relate, ARGweaver — 모든 인간 sample의 거대 ARG 추론 (Speidel 2019).
+
 ### 12.5 Site Frequency Spectrum (SFS)
 
 집단에서 변이의 allele frequency 분포.
@@ -758,6 +912,45 @@ IBD segment의 길이 → 공통조상까지 시간 추정 (긴 segment = 가까
 | **Cytosine deamination (C→U → T)** | 5' end에서 C→T, 3' end에서 G→A (반대 가닥) | damage pattern으로 진위 확인 (mapDamage) |
 | **낮은 endogenous content** (보통 < 1%) | 효율적 capture, deeper sequencing |
 | **PMD (post-mortem damage)** | 진정한 변이와 구별 | 통계적 filter |
+
+#### aDNA damage pattern — "진짜 옛 DNA임을 증명하는 화학 지문"
+
+aDNA가 modern contamination인지 진위 확인하는 핵심 화학 패턴:
+
+```
+시간 → 가수분해 + 산화로 DNA 단편화
+        │
+        ↓
+1. Strand breaks: 보통 < 100 bp 단편화 (apurinic site 가수분해)
+2. Cytosine deamination:
+     - ssDNA overhang 영역에서 C → U → (NGS에서) T로 read
+     - **5' end에서 C→T 비율 ~10-40%** (충분히 오래된 sample)
+     - **3' end에서 G→A 비율 ~10-40%** (반대 strand의 C→T)
+     - 가운데 영역은 dsDNA로 보호 → 손상 적음
+3. AP (abasic) site → blockage of polymerase
+
+       5' end                                    3' end
+       ▲                                          ▲
+   C→T │░░░░░░░░░░░░dsDNA region░░░░░░░░░░░│ G→A
+       │ damage frequency 높음          damage 높음
+       │                                          │
+       ssDNA overhang                    ssDNA overhang
+       (가수분해 + deamination)         (반대 strand의 deamination)
+```
+
+- **UDG (uracil-DNA glycosylase) treatment**: deaminated U 제거 → damage 부분에 indel 생성 또는 mask. "half-UDG" 방법은 damage signal 보존
+- **Damage profile은 sample 진위의 결정적 증거**: modern contamination은 이 패턴 없음
+- **mapDamage / DamageProfiler**: 정량 도구
+- **endogenous content**: tooth cementum, petrous bone (내이 뼈) 가 가장 높음 (DNA 풍부 + 보존 좋음). Petrous bone: 50-90% endogenous human DNA 가능
+
+#### 주요 aDNA milestone 사례
+
+- **Tianyuan man (40 kya, China)** — 동아시아 modern human ancestry
+- **Ust'-Ishim (45 kya, Siberia)** — Neanderthal admixture 시간 측정 (~50-60 kya, 더 큰 segment)
+- **Yamnaya pastoralist (5 kya, Pontic steppe)** — 청동기 유럽·아시아 확산, Indo-European 언어 전파 (David Reich Lab)
+- **Anzick-1 (12.6 kya, Montana)** — Clovis 문화, 모든 현대 native American과 가까움
+- **Saqqaq Greenland (4 kya)** — 첫 ancient human WGS (2010, Rasmussen)
+- **Sungir (~30 kya, Russia)** — 가족 부장유전체
 
 ### 13.3 주요 aDNA 발견
 
@@ -810,10 +1003,30 @@ IBD segment의 길이 → 공통조상까지 시간 추정 (긴 segment = 가까
 
 ### 14.5 SARS-CoV-2
 
-- 2019년 말 등장
-- 매월 mutation 누적 (10⁻³~10⁻⁴ per site per year) — RNA virus 표준
-- Alpha, Delta, Omicron 등 variant 출현
-- 면역 회피·전파성 진화 실시간 관찰 — molecular epidemiology의 큰 사례
+- 2019년 말 등장 (Wuhan, 박쥐 SARS-related CoV에서 유래, 중간 숙주 미상)
+- 게놈 ~30 kb (+) ssRNA, 14 ORF, **Spike (S) glycoprotein** 1273 aa — RBD가 ACE2 결합
+- Mutation rate ~10⁻³ /site/year (NSP14 proofreading exonuclease 있음에도) — DNA virus보다 빠름
+- **Variant timeline**:
+  - **Alpha (B.1.1.7, 2020.09 UK)**: N501Y in RBD → ACE2 affinity ↑, 전파성 ~50% 증가
+  - **Beta (B.1.351, S. Africa)**: K417N, E484K, N501Y — 면역 회피
+  - **Delta (B.1.617.2, 2021 India)**: L452R, T478K — 전파성 + 일부 면역 회피, 입원·중증화 ↑
+  - **Omicron (B.1.1.529, 2021.11 S. Africa)**: Spike에 ~30 변이 (RBD에 15+) — 강한 면역 회피, 그러나 폐 친화도 감소·중증화 감소
+  - **BA.2, BA.5, XBB, EG.5, JN.1, KP.3, ...**: Omicron sub-lineage의 끊임없는 진화
+- **Antigenic drift vs shift**: 인플루엔자와 다르게 reassortment 없음 (segment 없음) → drift만
+- **Convergent evolution**: 독립적 lineage에서 같은 변이 (S:E484K, S:N501Y, S:K417N) 반복 출현 — fitness landscape의 peak가 비슷
+- **GISAID·Nextstrain**: 실시간 phylogenetic tracking. ~17M+ 게놈 (2024 기준), 인류 역사상 가장 많이 시퀀싱된 단일 종
+- **mRNA 백신 진화 대응**: bivalent (original + BA.5), monovalent JN.1 — antigen update가 인플루엔자보다 빠름
+- 면역 회피·전파성 진화 실시간 관찰 — molecular epidemiology의 큰 사례, **dN/dS in spike RBD ≈ 5-10** (강한 양성선택)
+
+#### 적응 진화 사례 더 — 인간 표적
+
+**HIV의 host 적응**:
+- HIV-1 group M의 sub-Saharan 유래, ~1900s 인간 전염 (chimp SIVcpz → human)
+- 인간 *APOBEC3G* (cytidine deaminase) 가 HIV 게놈 hypermutation 유도 → HIV의 *Vif* 가 APOBEC3G 분해
+- **CCR5-Δ32** homozygote는 HIV 저항 — Berlin·London patient (allogeneic BMT로 사실상 cure)
+- HLA-B*57:01 보유자는 진행 느림 (elite controller)
+
+**결핵·인간 진화**: TB는 ~70,000년 인류 동반자 추정. *TLR1, SLC11A1, IL10* 등에서 선택 흔적.
 
 ### 14.6 적응 진화의 일반 패턴
 
@@ -837,6 +1050,31 @@ IBD segment의 길이 → 공통조상까지 시간 추정 (긴 segment = 가까
 5. **Host-pathogen coevolution**: 끝없는 군비 경쟁
 6. **Cancer is evolution within body**: clonal evolution (Nowell 1976) — 종양 = 세포의 자연선택
 
+#### 사례로 보는 진화의학
+
+**Thrifty genotype (James Neel 1962)**: 기근 시대에 유리했던 "에너지 저장 유전형" 이 현대 calorie 과잉 환경에서 비만·2형당뇨 위험으로 작동. 폴리네시아·Pima Indian 등에서 type 2 diabetes 빈도 매우 높음 — 후속 GWAS는 일부만 지지.
+
+**HbS-말라리아 balanced polymorphism**:
+- HbA/HbA: 말라리아 취약, anemia 없음 — 정상 fitness in 비-말라리아 지역
+- HbA/HbS: 말라리아 저항 (sickle된 적혈구가 P. falciparum 제거), mild anemia — **최적 fitness in 말라리아 지역**
+- HbS/HbS: sickle cell anemia, 어릴 때 사망 — fitness 매우 낮음
+- 평형 빈도: q ≈ s_AA / (s_AA + s_SS) — 사하라 이남에서 HbS allele ~10-15%
+- 유사 사례: HbC, HbE (동남아), thalassemia, G6PD deficiency, ovalocytosis — 모두 말라리아 저항 + cost
+
+**Antagonistic pleiotropy의 후보**:
+- *APOE ε4*: 젊을 때 인지 우위 + 콜레스테롤 흡수 유리 가설, 노년에 Alzheimer 위험 증가 (3-4배). 다른 영장류는 ε4가 ancestral
+- *p53*: 종양 억제 (젊을 때 유리) ↔ stem cell exhaustion·노화 가속 (노년 비용)
+- *FOXO3*: 장수 allele이지만 fertility 감소 가능
+
+**HLA 다양성 — Red Queen race**:
+- HLA-A, -B, -C, -DRB1 등 수천 allele — 인간 게놈에서 가장 polymorphic
+- 병원체-숙주 군비 경쟁: rare allele advantage (negative frequency-dependent selection)
+- 한국인 흔한 HLA: HLA-A*33:03, B*44:03, C*14:03, DRB1*13:02 등
+- **HLA-B*15:02** + carbamazepine → SJS/TEN (동아시아 위험, 유럽계 거의 없음)
+- 짝짓기에서 MHC-dissimilar 선호 (mouse, 인간도 약한 증거)
+
+**Hygiene hypothesis**: 유년기 미생물·기생충 노출 부족 → 면역 dysregulation → allergy, autoimmune 증가 (선진국). Strachan 1989.
+
 ### 15.2 응용
 
 - 항생제 사용 전략 (resistance 진화 늦추기)
@@ -844,6 +1082,67 @@ IBD segment의 길이 → 공통조상까지 시간 추정 (긴 segment = 가까
 - 항암 치료 sequence (resistance 우회)
 - 정신질환의 진화적 가설
 - microbiome과 dysbiosis
+
+---
+
+## 15.5 암 = 체내 진화 (Somatic Evolution)
+
+종양은 **세포 수준에서 일어나는 진화** — 다윈주의의 모든 요소가 한 개체 안에서 작동.
+
+```
+정상 세포 (수십조 분열)
+     ↓ 1차 mutation (driver, 예: APC LOF in colon)
+초기 clone
+     ↓ clonal expansion (~수년)
+     + 추가 driver (KRAS, TP53, SMAD4 등)
+adenoma → adenocarcinoma (Vogelstein·Fearon 1990 colon cancer 모델)
+     ↓ 추가 변이 + clonal selection (chemo, immune escape)
+metastasis
+     ↓ 약물 저항 clone 선택
+recurrence
+```
+
+#### 암 진화의 핵심 개념
+
+- **Clonal evolution** (Nowell 1976): 세포 클론이 stepwise mutation + selection
+- **Branching evolution vs linear**: 한 종양에 여러 sub-clone 공존 (intratumor heterogeneity)
+- **Phylogenetic reconstruction**: somatic mutation을 marker로 sub-clone tree
+- **TRACERx** (Tracking Cancer Evolution through therapy, Charles Swanton): 폐암·신장암 multi-region sequencing
+- **MRCA of tumor** (Most Recent Common Ancestor): 모든 종양 세포의 공통 조상 → trunk mutation
+- **Truncal vs branch mutation**: trunk는 모든 세포에 (치료 표적 우선), branch는 일부만 (저항·재발)
+
+#### Driver vs Passenger Mutation
+
+- **Driver**: 종양에 fitness advantage 부여 (대부분 KRAS·TP53·PIK3CA 등 ~수십 hot gene)
+- **Passenger**: 동승, 표현형 영향 없음 (대부분, 수백~수만)
+- **dN/dS in cancer** (Martincorena 2017): 종양에서도 dN/dS 측정 → driver 식별 (positive selection signal)
+- 대부분 종양: dN/dS ≈ 1 (neutral evolution이 지배) — 충격적 결과. 강한 selection은 driver gene에 국한
+
+#### Therapy resistance — 진화 의학
+
+- **Pre-existing resistant clone**: 치료 전부터 존재 (자연 mutation rate × population size)
+- **De novo resistance**: 치료 중 발생
+- **Combination therapy**: 다중 약물로 resistance escape 어렵게 (HIV HAART 모델)
+- **Adaptive therapy** (Gatenby): 종양 size를 일정 유지하며 sensitive clone 보존 → resistant clone 폭증 늦춤
+- **Liquid biopsy** (ctDNA): resistance 변이 조기 검출 — EGFR T790M, C797S, MET amp
+
+#### Mutational signature — 노출의 화학적 기록
+
+게놈의 mutation 패턴은 발암 원인을 기록:
+
+| Signature (COSMIC) | 원인 |
+|---|---|
+| **SBS1** (CpG → TpG) | 시간 (deamination at 5mC) — 모든 종양에 보편 |
+| **SBS2 + SBS13** (C→T, C→G at TpCpW) | APOBEC — 방광·자궁경부·유방암 |
+| **SBS3** (광범위) | HRD (BRCA1/2) |
+| **SBS4** | tobacco smoking (lung) |
+| **SBS6, 15, 20, 21, 26** | MMR deficiency |
+| **SBS7a/b** | UV (C→T at TpC) — melanoma, skin |
+| **SBS10a/b** | POLE proofreading defect — "ultramutator" |
+| **SBS22** | aristolochic acid (한약재, 약초 노출) |
+| **SBS24** | aflatoxin (간암) |
+
+Stratton·Alexandrov 등이 정립 (2013, 2020 update). pan-cancer atlas → 종양 etiology 추정 표준.
 
 ---
 

@@ -224,11 +224,43 @@ AaBb × AaBb → 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb  (표현형 9:3:3:1)
 
 → 부모가 모두 carrier (Aa) 면 자손 1/4이 환자, 2/4 carrier, 1/4 정상.
 
+#### 대표 질환의 분자 메커니즘 — "왜 왜 발병하는가"
+
+**Cystic Fibrosis — CFTR ΔF508 (p.Phe508del)**:
+- CFTR = cAMP 의존 Cl⁻ channel (ABC transporter family). 폐·췌장·생식관 상피 정점부
+- ΔF508 = NBD1 (nucleotide binding domain 1) 의 Phe508 잔기 결손 → **folding defect** → ER에서 ERAD로 분해 → 막에 도달하는 단백질 거의 없음
+- Class I-VI 변이 분류:
+  - Class I (G542X 등): nonsense → no protein
+  - Class II (ΔF508): folding/trafficking 결함 (가장 흔함)
+  - Class III (G551D): gating 결함 (열려도 닫혀 있음)
+  - Class IV (R117H): conductance 감소
+  - Class V (splicing): 양 감소
+  - Class VI: stability 감소
+- 임상 약물: **Ivacaftor** (CFTR potentiator, Class III에 효과), **Lumacaftor·Tezacaftor** (corrector, ΔF508 folding 일부 회복), **Trikafta = elexacaftor+tezacaftor+ivacaftor** (2019) — ΔF508 homo·hetero 양쪽에 효과, 폐기능 ~14% 개선
+
+**Sickle Cell — HBB c.20A>T (p.Glu6Val, "E6V")**:
+- β-globin의 6번째 아미노산 Glu(전하) → Val(소수성) — 단일 점돌연변이
+- 탈산소화 시 HbS가 hydrophobic patch로 polymerize → 14-strand fiber → 적혈구 sickle 모양 → 작은 혈관 폐색·용혈
+- **Heterozygote advantage**: HbA/HbS는 sickle 적혈구 부분 형성 → *Plasmodium falciparum* 감염된 RBC가 빨리 제거 → 말라리아 저항. 사하라 이남 아프리카·중동·인도에서 HbS allele 빈도 5-25%
+- 치료: hydroxyurea (HbF 유도), **Casgevy (exa-cel, 2023 FDA)** — CRISPR로 BCL11A 침묵 → fetal hemoglobin 재활성
+
+**Phenylketonuria — PAH 변이 (>1000종)**:
+- PAH (phenylalanine hydroxylase) + BH4 cofactor → Phe → Tyr 대사
+- LOF → Phe 축적 → 뇌 발달 손상 (Phe가 LAT1으로 BBB 통과해 다른 aa import 차단)
+- 신생아 스크리닝 (Guthrie test, 1960s) — 평생 저Phe 식이로 정상 발달 가능. 한국 신생아 스크리닝 표준 포함
+- **Sapropterin (Kuvan)**: BH4 보충 — 일부 missense에 효과
+- **Pegvaliase**: phenylalanine ammonia lyase 효소요법
+
+**Tay-Sachs — HEXA c.1278+1G>C (Ashkenazi 1278insTATC), p.Pro51Ser 등**:
+- Hexosaminidase A (αβ heterodimer) 결손 → GM2 ganglioside 축적 → 신경세포 사멸
+- 영아 발병형: 6개월 정상 발달 후 퇴행, ~4세 사망. 안저에 cherry-red spot
+- Ashkenazi Jews에서 carrier 1/30 (founder mutation) — Bnei Brak/Dor Yeshorim 등 종교적 carrier screening
+
 #### Autosomal Dominant (상염색체 우성)
 
 | 질환 | 유전자 | 특징 |
 |---|---|---|
-| **Huntington's disease (HD)** | **HTT** (chr 4p16) | CAG 반복 확장 (>40 = 발병). 중년 발병, 가차없이 진행 |
+| **Huntington's disease (HD)** | **HTT** (chr 4p16.3) | CAG 반복 확장 (>40 = 발병). 중년 발병, 가차없이 진행 |
 | **Achondroplasia** (왜소증) | **FGFR3** (chr 4p16) | 가장 흔한 왜소증. 점돌연변이 G380R |
 | **Marfan syndrome** | **FBN1** (chr 15q21) | fibrillin-1, 연결조직 |
 | **Familial Hypercholesterolemia (FH)** | **LDLR** (chr 19p13) | LDL receptor — 콜레스테롤 항상 높음 |
@@ -237,6 +269,38 @@ AaBb × AaBb → 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb  (표현형 9:3:3:1)
 | **Polycystic Kidney Disease (ADPKD)** | **PKD1·PKD2** | 신장 낭종 |
 
 부모 한 명만 환자 (Aa) 여도 자손 1/2이 환자.
+
+#### Dominant 질환 분자 메커니즘 예시
+
+**Huntington's disease — HTT CAG repeat expansion**:
+- HTT (Huntingtin) exon 1의 CAG 반복 (polyQ 코딩) 길이가 결정적:
+  - <27: 정상
+  - 27-35: intermediate (자식에서 확장 위험)
+  - 36-39: reduced penetrance (일부만 발병, 늦게)
+  - **≥40: full penetrance, 평균 ~45세 발병**
+  - 60+: juvenile HD (<20세)
+- 발병 연령은 CAG 길이와 강한 역상관 (R² ~70%)
+- 메커니즘: 확장된 polyQ → 응집·toxic gain-of-function → 신경세포 (특히 striatum의 medium spiny neuron) 사멸. wild-type HTT 기능 자체도 일부 손실
+- **Anticipation**: 부계 유전 시 더 확장 (정자 생성 시 mismatch repair 실패) — 같은 가족 내에서 세대마다 발병 빨라짐
+- 치료 시도: **Tominersen** (HTT 표적 ASO, Roche·Ionis) — phase 3 실패 (2021), 후속 분석 중. **AMT-130** (AAV-RNAi) 임상
+
+**Achondroplasia — FGFR3 c.1138G>A (p.Gly380Arg)**:
+- FGFR3 transmembrane domain 점돌연변이 (CpG site의 G>A) — **가장 흔한 단일 점돌연변이 질환**, 인간 단일 nucleotide 중 가장 높은 mutation rate site
+- ~80%가 de novo (father의 정자에서, 부계 나이 의존)
+- GOF: 활성 정지 안 됨 → 연골세포 분화 차단 → 사지 짧음
+- **Vosoritide** (CNP analog, 2021 FDA) — FGFR3 신호 길항
+
+**Marfan syndrome — FBN1 (>1800 변이)**:
+- Fibrillin-1 미세섬유 → ECM 구조 + TGF-β sequester
+- LOF → TGF-β 과활성 → 대동맥 dilation, aortic dissection
+- **Losartan** (AT1R blocker) — 임상시험에서 TGF-β 감소
+
+**BRCA1/BRCA2 — DSB repair 매개자**:
+- Knudson two-hit: germline LOF (heterozygous 출생) + somatic LOH → tumor
+- BRCA1 lifetime risk: 유방암 ~72%, 난소암 ~44%
+- BRCA2: 유방암 ~69%, 난소암 ~17%, 췌장암·전립선암 증가
+- **PARP inhibitor** (olaparib, talazoparib) 합성치사 — 정상세포는 BRCA wild-type 한 카피로 살아남고 종양은 둘 다 없어 사멸
+- 한국인 흔한 founder variant: BRCA1 c.5470_5471del, BRCA2 c.7480C>T (홍은희·서울대 연구)
 
 #### X-linked Recessive (X 연관 열성)
 
@@ -310,7 +374,28 @@ DNA methylation·histone modification로 한쪽 allele만 발현 (parent-of-orig
 
 같은 결실, 부모만 다르면 표현형이 다름 — Mendel의 가정 (allele은 부모 유래와 무관) 완전히 깨짐.
 
-알려진 imprinted 유전자: ~100~200개 (대부분 발생·성장 관련).
+#### 주요 imprinted cluster의 분자 구조
+
+**11p15.5 cluster (IGF2/H19)**:
+- 부성: IGF2 (성장인자) 발현, H19 (lncRNA) 침묵
+- 모성: IGF2 침묵, H19 발현
+- ICR1 (imprinting control region) 의 CpG island: 부성은 methylated → CTCF 결합 못 함 → enhancer가 IGF2 도달. 모성은 unmethylated → CTCF 결합 → insulator → IGF2 차단
+- **Beckwith-Wiedemann syndrome (BWS)**: 모성 ICR1 hypermethylation 또는 부성 UPD → IGF2 과발현. 거대증, Wilms tumor 위험. 1/13,700
+- **Silver-Russell syndrome (SRS)**: 반대로 부성 ICR1 hypomethylation → IGF2 발현 감소 → 성장 지연
+
+**15q11-q13 cluster (Prader-Willi / Angelman)**:
+- **부성 발현 유전자**: SNRPN, NDN, MAGEL2, MKRN3, snoRNA (SNORD116)
+- **모성 발현 유전자**: UBE3A (E3 ubiquitin ligase, 뇌에서만 imprinted)
+- PWS-IC, AS-IC (각각 differentially methylated region)
+- 4가지 발병 메커니즘 (PWS): (1) 부성 결실 ~70%, (2) 모성 UPD ~25%, (3) imprinting defect ~3%, (4) translocation 1%
+- **Topotecan, artesunate** 시도 — UBE3A paternal silenced copy 재활성 (AS 치료)
+
+**14q32 cluster (DLK1-DIO3)**, **7q32 (MEST)**, **6q24 (PLAGL1)**, **20q13 (GNAS)** 등 ~100 imprinted 유전자. 대부분 lncRNA 또는 발생·성장 인자.
+
+**임상 의의**:
+- **ART (assisted reproductive technology) → imprinting disorder 위험 약간 증가** (BWS, AS) — IVF의 epigenetic reprogramming 영향 가능성
+- Brain-specific imprinting (UBE3A in neurons only)
+- **Conflict theory** (David Haig): 부성 allele은 자원 더 빼내려는 방향 (IGF2 ↑), 모성 allele은 후속 자식과 균형 (H19, IGF2 ↓) → imprinting 진화 동력
 
 ### 5.3 Anticipation (선행)
 
@@ -321,6 +406,31 @@ DNA methylation·histone modification로 한쪽 allele만 발현 (parent-of-orig
 - Fragile X: CGG (5~44 정상, 200+ 발병)
 - Myotonic dystrophy: CTG (50+ 발병)
 
+#### 반복 서열 확장 질환의 분류 — 메커니즘별
+
+| 카테고리 | 위치 | 질환·반복 |
+|---|---|---|
+| **PolyQ (CAG in CDS)** | exon, 단백질 polyQ tract | **Huntington's (HTT)**, SCA1 (ATXN1), SCA2 (ATXN2), SCA3 (ATXN3), SCA6 (CACNA1A), SCA7 (ATXN7), SCA17 (TBP), SBMA (AR), DRPLA — 모두 단백질 응집 |
+| **PolyA (GCN expansion)** | exon | OPMD (PABPN1), SPD |
+| **5' UTR (CGG)** | 전사 후 hairpin, methylation·silencing | **Fragile X (FMR1)** — CGG > 200, FMR1 침묵, FMRP 없음, 지적장애 |
+| **3' UTR (CTG)** | nuclear RNA foci, splicing regulator sequester | **Myotonic dystrophy 1 (DM1, DMPK)** — CUG repeat이 MBNL1 sequester |
+| **Intronic (CCTG, GGGGCC)** | RNA foci + RAN translation | **DM2 (CNBP)**, **C9orf72 (ALS/FTD)** — GGGGCC, 가장 흔한 가족성 ALS 원인 |
+| **Promoter/non-coding** | gene silencing | **Friedreich's ataxia (FXN)** — GAA, 110~1700 repeat |
+
+**확장 메커니즘**:
+- DNA replication slippage (especially in lagging strand)
+- MMR이 역설적으로 확장 촉진 (OGG1·MSH2/3)
+- Hairpin·G-quadruplex·triplex 형성 → polymerase stall → 확장
+
+**RAN translation (Repeat-Associated Non-AUG)**:
+- start codon 없이 모든 frame에서 번역
+- C9orf72 GGGGCC: poly-GA, GP, GR, PR, PA — 모두 toxic dipeptide
+- 신생 분야, 거의 모든 repeat expansion 질환에 적용
+
+**진단**: Southern blot (long repeats), repeat-primed PCR (large CGG·CTG·GAA), long-read seq (PacBio·ONT) — Nanopore가 표준이 되는 추세.
+
+**FMR1 premutation**: 50-200 CGG — 정신지체 아님, 그러나 **FXTAS (Fragile X-associated tremor/ataxia syndrome)** 위험 (남성 노년) + **POI (premature ovarian insufficiency)** 위험 (여성). RNA gain-of-function 메커니즘.
+
 ### 5.4 Mosaicism (모자이크)
 
 한 개체 안에 **유전적으로 다른 세포 집단** 공존.
@@ -329,6 +439,31 @@ DNA methylation·histone modification로 한쪽 allele만 발현 (parent-of-orig
 - **Chimerism**: 두 수정란이 융합 → 두 zygote의 세포가 한 개체 안에
 
 암은 본질적으로 somatic mosaicism (clonal expansion).
+
+#### X-inactivation — 여성의 모자이크
+
+여성 (XX) 의 두 X 중 하나가 **무작위로** 침묵 → 한 X allele만 발현 (dosage compensation).
+
+- **XIST** lncRNA (Xq13) 가 자기 chromosome 전체를 코팅 → Polycomb 동원 → H3K27me3 + H2AK119ub → heterochromatin → **Barr body** 형성
+- 발생 초기 (~배아 100세포 단계)에 결정, 이후 그 세포 후손은 같은 X 침묵 유지
+- **Tortoiseshell cat**: 한 X에 orange allele, 다른 X에 black allele — X-inactivation으로 patch pattern. 거의 모두 암컷 (XX), 가끔 XXY 수컷
+- **여성 X-linked recessive carrier**의 모자이크 발현:
+  - Hemophilia A carrier: 일부 세포만 정상 F8 → 출혈 위험 변동
+  - DMD carrier: 일부 근육 섬유 dystrophin 결손 → mild myopathy 가능
+- **Escape genes**: X 비활성에서 벗어나는 ~15% 유전자 (XIST, KDM6A, USP9X 등) — Turner 증후군에서 haploinsufficient
+- **Skewed inactivation**: 무작위가 아닌 한쪽 편향 → X-linked 질환 carrier가 환자처럼 발현
+
+#### De novo mutation의 분포·속도
+
+- 한 인간 zygote 당 평균 ~70-80개 새 점돌연변이 (Kong et al. 2012, Jonsson 2017)
+- ~75-80%가 부계 유래 (정자 줄기세포의 평생 분열)
+- 아버지 1년 나이 → +1.5 mutations
+- de novo CNV: ~0.01-0.02 / zygote
+- de novo SV: 매우 드물지만 큰 영향 (Williams syndrome 등)
+- **자폐 (ASD)**: de novo LGD (likely gene disrupting) 변이가 ~30% 기여, 평균 ~1-2/sample (SFARI)
+- **정신분열병**: de novo CNV (22q11.2 deletion 등), de novo missense 일부 기여
+- **지적장애 (severe ID)**: de novo가 가장 큰 원인 (~50%)
+- 부계 나이 효과 (Paternal Age Effect, PAE) 질환: achondroplasia (FGFR3), Apert (FGFR2), MEN2 (RET) — 정자줄기세포 PAE 변이의 positive selection
 
 ### 5.5 Uniparental Disomy (UPD)
 
@@ -448,6 +583,18 @@ Prophase I of meiosis 에서:
 
 **Recombination hotspot**: PRDM9 (zinc finger TF) 가 결합하는 부위가 hotspot 형성 — 인간 hotspot 위치는 PRDM9 allele 따라 달라짐 (개인차).
 
+#### PRDM9 — 인간 meiotic hotspot의 master
+
+- PRDM9 = SET domain (H3K4me3, H3K36me3 추가) + KRAB + SSXRD + C-terminal zinc finger array
+- **Zinc finger array가 매우 다형성**: 13-fold tandem repeat, 각 finger 가 3 bp 인식 → ~39 bp DNA 모티프
+- 인간 PRDM9 A allele 표적 motif: `CCNCCNTNNCCNC` (consensus, Baudat et al. 2010 *Science*)
+- 인구·개인마다 PRDM9 allele 다름 → hotspot 위치 다름 (~40% 일치, ~60% 개인 특이)
+- **Hotspot 분포**: 인간 genome의 ~1% 영역에 60%의 recombination 집중 — non-uniform
+- 평균 25-50 hotspot가 한 chromosome에 사용됨 per meiosis
+- **Hotspot의 진화**: erosion paradox — hotspot motif 자체가 더 빠르게 mutate되어 사라짐. PRDM9가 빠르게 진화해 새 hotspot 찾아감 (Red Queen)
+- *Mus musculus* — PRDM9 KO → meiotic arrest, 불임. 인간에서는 일부 oligozoospermia와 연관
+- **PRDM9 종 분기 역할**: 마우스 hybrid sterility의 첫 "speciation gene" — 다른 종 PRDM9 조합이 meiotic catastrophe 유발
+
 ### 7.6 Linkage Analysis — 질환 유전자 찾기
 
 가계도에서 질환 형질과 marker 의 co-segregation 분석.
@@ -549,6 +696,38 @@ x_ij: 개인 i 의 SNP j genotype (0, 1, 2)
 - GWAS 대부분 유럽계 → 다른 인종에서 **transferability 떨어짐**
 - PRS의 정확도는 유럽 < 동아시아 < 아프리카계 순으로 떨어짐 (놀랄 정도)
 - 윤리적·사회적 함의
+
+#### Cross-ancestry PRS 정확도 — 한국인 적용 현실
+
+Martin et al. 2019 *Nat Genet*: UK Biobank 유럽계 학습 PRS의 R²를 1.0으로 했을 때,
+- East Asian: ~0.5 (절반)
+- South Asian: ~0.6
+- African: ~0.2-0.4 (1/5 ~ 1/3)
+
+원인:
+- **Allele frequency 차이**: 유럽계에서 흔한 SNP가 동아시아에서 드물거나 반대
+- **LD 패턴 차이**: tag SNP가 다른 causal variant와 연관 — recombination 역사 차이
+- **Effect size 차이**: GxE 또는 GxG로 인해 같은 변이도 다른 효과
+- **Untyped variants**: 인구별 특이 변이가 array에 포함 안 됨
+
+#### 한국인 인구 유전 자원
+
+| 자원 | 내용 | 운영 |
+|---|---|---|
+| **KoGES (Korean Genome and Epidemiology Study)** | ~21만 코호트, SNP array + 일부 WES | 질병관리청 KDCA |
+| **KBA (Korea Biobank Array, Affymetrix Axiom)** | 833k SNP, 한국인 특이 변이 보강 | KDCA·국립보건연구원 |
+| **KOREF / KPGP (Korean Personal Genome Project)** | 한국인 reference assembly (Seo et al. 2016 *Nature*), 30+ WGS | 마크로젠·UNIST·이화여대 |
+| **KRGDB (Korean Reference Genome Database)** | 한국인 1,722 WGS allele frequency | KDCA |
+| **KCDC genome epidemiology** | 한국인 GWAS 결과 (수십 형질) | KDCA |
+| **CMC (Catholic MC) Healthcare biobank** | 임상 데이터 + 유전체 | 가톨릭의대 |
+| **K-MASTER, SCAN-B** | 정밀의료·암 유전체 | 보건복지부 |
+
+**한국인 특이 변이 / 한국 GWAS 발견**:
+- *ALDH2* rs671 (Glu504Lys): 동아시아 ~30% allele frequency — 알코올 flushing, 식도암 위험. 유럽계 거의 0
+- *NAT2* slow acetylator: TB 약 INH 대사
+- *HLA-B*15:02*: SJS/TEN 위험 (carbamazepine) — 동아시아에서 흔함, FDA pre-test 권고
+- *UGT1A1*28: irinotecan 독성
+- *DPYD*: fluoropyrimidine 독성
 
 ---
 
@@ -750,6 +929,35 @@ F_IT = F_IS + (1 - F_IS) × F_ST
 - **Drug target validation**: GWAS hit이 약물 표적인 경우 임상 성공률 ~2배 (Nelson 2015)
 - **Mendelian randomization**: 변이를 "natural experiment" 로 사용해 인과 추론
 
+#### GWAS → causal gene → 신약: 성공 사례
+
+| GWAS hit | causal gene | 표현형 | 신약 |
+|---|---|---|---|
+| 1p13 | **SORT1** | LDL cholesterol | PCSK9 신약 검증의 모델 |
+| 1p32 | **PCSK9** | LDL cholesterol, CVD | **Evolocumab, alirocumab** (mAb), **inclisiran** (siRNA) — GWAS + family LOF 양쪽으로 도달 |
+| 9p21 | **CDKN2A/B** | CVD, T2D, glioma | CDK4/6 inhibitor (별도 경로) |
+| 16q12 | **FTO** → IRX3/5 | obesity, BMI | enhancer가 IRX3/5 조절 (Smemo 2014) — 가장 잘 추적된 GWAS hit의 거리 효과 |
+| 8q24 | **MYC enhancer** | colorectal, prostate, breast cancer | enhancer-target 다중 connection |
+| 17q12 | **GSDMB** | asthma | gasdermin pyroptosis |
+| 6p21 | **HLA** | autoimmune, infectious | 항암 면역치료 반응 예측 |
+| 19q13 | **APOE** | Alzheimer's, lipid | ε4 표적 치료 시도 |
+| 1q41 | **DENND1B** | asthma | airway smooth muscle |
+| 3p21 | **ABO + 부근** | COVID-19 중증화 | COVID host genetics initiative |
+
+#### Fine-mapping의 어려움 — credible set
+
+GWAS hit 위치의 LD block 안에는 수십~수백 SNP가 거의 같은 association statistics를 보임. 어느 게 진짜 causal?
+
+도구:
+- **CAVIAR**, **SuSiE**, **FINEMAP**: Bayesian fine-mapping, "credible set" (95% posterior가 causal 포함)
+- **MPRA (Massively Parallel Reporter Assay)**: 수천 변이를 reporter에 일렬 → 활성 측정
+- **STARR-seq, lentiMPRA**: 더 큰 규모
+- **CRISPR base editing screen**: 후보 변이 직접 도입 → 표현형 측정
+- **eQTL colocalization** (coloc, eCAVIAR): GWAS hit과 eQTL이 같은 causal variant 공유?
+- **PoPS, MAGMA**: gene-level prioritization
+
+→ "PCSK9 → LDL → CVD" 같은 깔끔한 사례보다 *non-coding GWAS hit → distant target gene → cell type-specific* 같이 복잡한 경로가 다수.
+
 ---
 
 ## 12. 모델생물 유전학 — Forward vs Reverse
@@ -821,12 +1029,47 @@ F_IT = F_IS + (1 - F_IS) × F_ST
 | **Hypermorphic** | 기능 증가 | GOF |
 | **Neomorphic** | 새 기능 | dominant negative, GOF 특수 |
 
-ACMG variant classification (clinical):
+ACMG variant classification (clinical, Richards et al. 2015):
 - **Pathogenic** (P)
-- **Likely Pathogenic** (LP)
+- **Likely Pathogenic** (LP, 90% 확률)
 - **Variant of Uncertain Significance** (VUS)
 - **Likely Benign** (LB)
 - **Benign** (B)
+
+#### ACMG criteria — 증거 카테고리
+
+**Pathogenic 증거**:
+- **PVS1** (very strong): null variant (nonsense, frameshift, canonical splice ±1,2, initiation codon, single exon del) in 알려진 LOF mechanism 유전자
+- **PS1**: 이미 pathogenic으로 알려진 같은 amino acid change
+- **PS2**: 부모 확인된 de novo
+- **PS3**: 잘 확립된 functional study에서 deleterious
+- **PS4**: case >> control prevalence
+- **PM1**: 알려진 hotspot 또는 functional domain
+- **PM2**: gnomAD 등 population DB에 부재 (rare disease)
+- **PM3**: in trans with pathogenic variant (recessive)
+- **PM4**: protein length 변화 (repeat 영역 아닌)
+- **PM5**: 같은 위치 다른 amino acid가 pathogenic
+- **PM6**: de novo (부모 미확인)
+- **PP1**: 가계 내 co-segregation
+- **PP2**: missense in LOF-tolerant 영역 (constraint)
+- **PP3**: 다수 computational tool에서 deleterious (REVEL > 0.7, CADD > 20 등)
+- **PP4**: phenotype 매우 특이
+
+**Benign 증거**:
+- **BA1** (stand-alone): MAF > 5% in population DB
+- **BS1-4**, **BP1-7**: 여러 약한 benign 증거
+
+조합 규칙:
+- 1 Very Strong + ≥1 Strong/Moderate → Pathogenic
+- 1 Strong + ≥3 Moderate → Pathogenic
+- 1 Strong + 1 Moderate + 2 Supporting → Likely Pathogenic
+- 등 (Bayesian framework로 정량화: Tavtigian 2018)
+
+**한국인 임상해석 자료**:
+- KOVA (Korean Variome): KDCA 한국인 변이 빈도
+- Korean RefSeq (KOREF, ETRI)
+- ClinVar에 한국 임상 검사실 (Macrogen, 3billion, SNU, Asan) submission 증가
+- **3billion**: 한국 rare disease WES/WGS 진단 서비스
 
 ---
 
@@ -983,11 +1226,56 @@ ACMG variant classification (clinical):
 - AAV·LNP·CRISPR 전달
 - 비용 (수억~수십억원) 문제
 
+#### 승인된 유전자 치료제 — 분자 수준 작동
+
+| 약물 (연도) | 표적 | 메커니즘 | 가격 (USD) |
+|---|---|---|---|
+| **Glybera** (2012, 이후 철수) | LPL deficiency | AAV1-LPL S447X | $1M |
+| **Strimvelis** (2016) | ADA-SCID | ex vivo retroviral ADA | $665k |
+| **Luxturna** (2017) | RPE65 retinal dystrophy | AAV2-RPE65, 망막하 주입 | $850k |
+| **Zolgensma** (2019) | SMA (SMN1) | AAV9-SMN1, 정맥 (혈뇌장벽 통과) — 2세 미만 영아 | $2.1M |
+| **Casgevy / Lyfgenia** (2023) | sickle cell, β-thal | ex vivo CRISPR (BCL11A erythroid enhancer) — HbF 재활성 / Lyfgenia: lentivirus-βA-T87Q | $2.2M / $3.1M |
+| **Hemgenix** (2022) | hemophilia B | AAV5-F9 Padua (high-activity variant) | $3.5M |
+| **Roctavian** (2022) | hemophilia A | AAV5-F8 | $2.9M |
+| **Elevidys** (2023) | DMD | AAV-micro-dystrophin | $3.2M |
+| **Casgevy의 분자 detail**: Cas9 + gRNA → BCL11A erythroid-specific enhancer GATA1 motif 절단 → NHEJ indel → BCL11A erythroid 발현 감소 → fetal hemoglobin (HbF) 침묵 해제 → 성인 적혈구에 HbF 재활성 → HbS polymerization 차단 |
+
+**전달 시스템**:
+- **AAV (Adeno-Associated Virus)**: 4.7 kb cargo 한계. 9+ serotype, 조직 친화성 (AAV9 → CNS·근육·심장, AAV2 → eye, AAV5 → 간). 면역원성·재투여 어려움 (anti-AAV neutralizing antibody)
+- **Lentivirus**: 대용량, integration 가능 (긴 효과). insertional mutagenesis 위험 (X-SCID gene therapy 1999 백혈병 사례)
+- **LNP (Lipid Nanoparticle)**: mRNA·siRNA 전달. COVID 백신, patisiran, **Onpattro/inclisiran**, in vivo CRISPR (NTLA-2001 TTR amyloidosis)
+- **Electroporation, hydrodynamic injection**: 실험·일부 임상
+
+#### 한국의 유전자 치료 현황
+
+- **올리패스, 툴젠, 진코어, 큐로셀, 강스템바이오텍** 등 국내 회사 다수
+- 식약처 첨단재생의료법 (2020 시행) — 줄기세포·유전자 치료 허가 가속화
+- **인보사** (코오롱티슈진, 2017 골관절염, 2019 허가 취소) — 세포 표지 misidentification 사건
+- **킴리아 (CAR-T)** 2021 국내 도입, 의료보험 일부 적용
+
 ### 17.6 Pharmacogenomics
 
 - CYP2D6, CYP2C19, HLA 등 변이 따라 약물 반응 다름
 - PGx panel 임상 도입 증가
 - AI 기반 약물 반응 예측
+
+#### 한국 임상에서 자주 확인하는 PGx 변이
+
+| 유전자 | 변이 | 약물 | 임상 의미 |
+|---|---|---|---|
+| **CYP2C19** | *2 (rs4244285), *3 (rs4986893) | 클로피도그렐 | poor metabolizer (~14% 한국인) → prodrug 활성화 실패 → stent thrombosis. 한국 PCI 환자 PGx 검사 권고 |
+| **CYP2C19** | *17 (rs12248560) | omeprazole, escitalopram | rapid metabolizer → 효과 감소 |
+| **CYP2D6** | *4, *5, *10 | tamoxifen → endoxifen | poor metabolizer → 유방암 재발 ↑. 한국인 *10 빈도 ~50% (intermediate metabolizer) |
+| **CYP3A5** | *3 (rs776746) | tacrolimus (이식 면역억제) | nonexpressor (한국 60%) → 용량 낮춰야 |
+| **HLA-B*15:02** | | carbamazepine | SJS/TEN 위험 1000배 ↑. 동아시아 빈도 ~5-10% — 한국 식약처 약 처방 전 검사 권고 |
+| **HLA-B*58:01** | | allopurinol | SJS/TEN. 한국 빈도 ~7% |
+| **HLA-B*57:01** | | abacavir (HIV) | hypersensitivity. 한국 빈도 ~0.3%, 유럽 ~6% |
+| **UGT1A1*28** | | irinotecan | neutropenia·설사 위험. 한국 빈도 ~10% |
+| **TPMT** *2, *3A, *3C | | thiopurine (azathioprine, mercaptopurine) | bone marrow suppression. 동아시아는 TPMT보다 NUDT15 변이가 더 중요 |
+| **NUDT15** | rs116855232 | thiopurine | 동아시아 빈도 ~10% — 한국 IBD 환자 사전 검사 표준 |
+| **DPYD** | *2A 등 | 5-FU, capecitabine | severe toxicity. 한국 빈도 낮음 |
+| **G6PD** | A-, Med 등 | 항말라리아 (primaquine), sulfa | hemolytic anemia |
+| **CYP2B6** | *6 (rs3745274) | efavirenz | 한국 빈도 ~50% — CNS 부작용 ↑
 
 ---
 

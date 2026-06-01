@@ -155,6 +155,19 @@ RNA
 - 한 miRNA가 수백 mRNA 표적, 한 mRNA가 여러 miRNA 표적 — *조밀한 네트워크*.
 - 데이터베이스: miRBase, TargetScan, miRDB.
 
+##### 주요 miRNA family
+
+| miRNA | 표적·기능 | 임상 |
+|---|---|---|
+| **let-7 family** (let-7a-i) | *HMGA2, LIN28, MYC, RAS* 억제. 분화 마커. | LIN28-let-7 axis: 줄기세포·종양 dedifferentiation에서 LIN28이 let-7 성숙 차단 → onco-fetal program 활성. |
+| **miR-17~92 cluster** ("oncomir-1") | *PTEN, BIM, p21* 억제. 6개 miRNA (17, 18a, 19a, 20a, 19b-1, 92a-1). | B-cell 림프종 amplified locus (13q31). |
+| **miR-21** | *PTEN, PDCD4, TPM1* 억제. | 거의 모든 고형암에서 *up-regulated*. |
+| **miR-34a** | p53 target, *BCL2, MYCN, CDK4* 억제. | p53 종양억제 회로 일원. |
+| **miR-122** | 간 특이, 전체 간 miRNA의 ~70%. *HCV* 복제에 필요 → miravirsen (anti-miR ASO) HCV 임상. |
+| **miR-155** | 면역세포 분화, B세포 림프종 매개. |
+
+seed match 종류: 6mer (nt 2-7), 7mer-A1, 7mer-m8, 8mer — 결합 강도와 conservation 모두 다름.
+
 #### siRNA
 
 - 외부 또는 인공 dsRNA에서 유래.
@@ -186,12 +199,46 @@ RNA
 - 보존성 낮음, 발현량 낮음 → *기능* vs *transcriptional noise* 논쟁.
 - 대표: **XIST** (X 비활성화), **HOTAIR** (HOX cluster trans 조절), **NEAT1** (paraspeckle scaffold), **MALAT1** (splicing 조절).
 
+##### 대표 lncRNA 자세히
+
+- **XIST** (X-inactive specific transcript, 17 kb, Xq13.2): 발현된 X 한 쪽을 *코팅* (cis-acting) → PRC2 모집 → H3K27me3 도배 → DNA 메틸화 → Barr body. *Repeat A* (5' 8.5 repeat) 가 침묵 활성에 핵심. **TSIX** (반대 strand) 가 활성 X에서 XIST 억제.
+- **HOTAIR** (HOX Antisense Intergenic RNA, 2.2 kb, HOXC locus): trans-acting. 5' end가 *PRC2* (SUZ12) 결합, 3' end가 *LSD1/CoREST* 결합 → 두 침묵 기계를 *HOXD locus*·다른 표적으로 운반. 유방암 전이에서 prognostic biomarker (Gupta 2010 *Nature*).
+- **NEAT1** (Nuclear Enriched Abundant Transcript 1, 3.7/22 kb 두 isoform): paraspeckle의 *architectural* lncRNA. SFPQ·NONO·PSPC1 등 RBP scaffold. p53 stress response에 유도.
+- **MALAT1** (Metastasis-associated lung adenocarcinoma transcript 1, ~8 kb): nuclear speckle에 풍부. splicing factor SR family 조절. KO 마우스는 *생존* — 보존성 vs 기능 강도 논쟁.
+- **H19** (2.3 kb, imprinted, 모계 발현): 처음 발견된 lncRNA 중 하나 (1990). IGF2/H19 imprinting cluster. Beckwith-Wiedemann syndrome 관련.
+- **LINC-PINT, NORAD, FIRRE** — 보다 최근 분자 메커니즘 규명된 사례.
+
 #### circRNA
 
 - 환형 RNA, 5'-3' 결합 (back-splicing).
 - exonuclease 저항 → 매우 안정.
 - 기능: miRNA sponge (예: CDR1as가 miR-7 70개 binding site), 단백질 binding.
 - 검출: linear-resistant, 또는 RNase R 처리 후 RNA-seq.
+
+##### 대표 circRNA
+
+- **CDR1as / ciRS-7** (~1.5 kb, X 염색체): **miR-7** sponge — 70개 binding site 클러스터. AGO2와 함께. KO 마우스는 *흥분/감정 조절 결함*. Piwecka 2017 *Science*.
+- **circHIPK3**: miR-124 sponge. 종양 progression.
+- **circFOXO3**: cell cycle regulator. p21·CDK2 단백질 결합 → senescence 유도.
+- **ciRNA (intronic circular RNA)**: lariat-derived, 핵 잔존, parent gene 전사 활성화.
+
+#### m6A 메커니즘 자세히
+
+가장 많이 연구된 mRNA 변형. mRNA 1개에 평균 3-5 m6A site, DRACH (D=A/G/U, R=A/G, H=A/C/U) 컨센서스에서 *stop codon 근처·last exon·3' UTR* 에 풍부.
+
+| 분류 | 단백질 | 기능 |
+|---|---|---|
+| **Writer** | **METTL3 (catalytic) – METTL14 (RNA binding) – WTAP – VIRMA – ZC3H13** complex | SAM을 donor로 m6A 부착 |
+| | METTL16 | U6 snRNA·일부 mRNA |
+| **Eraser** | **FTO** (지방 관련 obesity GWAS hit) | m6A → m6A-hydroxylated → A |
+| | **ALKBH5** | testis enriched |
+| **Reader (cytoplasmic)** | **YTHDF1** | 번역 활성 |
+| | **YTHDF2** | mRNA 분해 (CCR4-NOT 모집) |
+| | **YTHDF3** | YTHDF1/2 협조 |
+| **Reader (nuclear)** | **YTHDC1** | splicing, nuclear export |
+| | **YTHDC2** | meiosis (testis) |
+
+임상: **METTL3 inhibitor STM2457** — AML 표적 (Yankova 2021 *Nature*). FTO inhibitor FB23-2 — AML.
 
 #### eRNA
 
@@ -239,6 +286,23 @@ intron 제거 + exon 연결. 인간 mRNA의 평균 exon 수 ~ 9개.
 
 인간 multi-exon 유전자의 **>95%** 가 alternative splicing 적용. 종양에서 흔히 *misregulated*.
 
+##### Alternative splicing 실제 사례
+
+- **Dscam (Drosophila)**: 24 exons에서 alternative cassette 95개 — 최대 **38,016 isoform** 가능. 신경 wiring 자기-인식의 분자 기반.
+- **CD45 (PTPRC)**: T cell의 활성화 상태에 따라 exon 4/5/6 (RA, RB, RC) 조합 — naive (CD45RA), memory (CD45RO).
+- **BCL-X**: 5' splice site 선택으로 *BCL-XL* (anti-apoptotic) vs *BCL-XS* (pro-apoptotic) 결정 — 종양 sensitivity 결정.
+- **TPM1, TPM2** — 근육 vs 비근육 isoform.
+- **SMN1/SMN2 exon 7 skipping** → SMN 단백질 부족 → spinal muscular atrophy. **Nusinersen** (ASO, exon 7 inclusion 유도) FDA 승인 (2016).
+- **MAPT exon 10 inclusion** — 3R/4R tau 비율 — frontotemporal dementia (FTD-MAPT).
+- **U2AF1 S34F / SRSF2 P95H / SF3B1 K700E** mutation → MDS·AML 60% 환자에서 splicing factor 변이 → aberrant splicing landscape.
+
+##### Splicing 조절 인자
+
+- **SR family** (SRSF1-12): ESE (Exonic Splicing Enhancer) 인식, U1·U2AF 모집 → exon inclusion.
+- **hnRNP family** (hnRNPA1, PTB/PTBP1, hnRNPK): ESS/ISS 인식 → exon skipping.
+- **Branch point sequence**: 인간 평균 YNYURAC, A가 branch nucleophile.
+- **GC content·exon length**: 인간 exon 평균 ~150 nt — *exon definition* model (intron이 길수록 두드러짐).
+
 #### 3' polyadenylation
 
 cleavage and polyadenylation specificity factor (CPSF), CstF, CPA factor가 *AAUAAA + downstream U-rich* signal 인식.
@@ -253,6 +317,25 @@ cleavage and polyadenylation specificity factor (CPSF), CstF, CPA factor가 *AAU
 - **C-to-U editing (by APOBEC1)** — 작은 단백질 그룹.
 - 면역 회피, 신경계 다양성에 기여.
 
+##### A-to-I editing 자세히
+
+- **ADAR1 (p110 nuclear, p150 IFN-induced cytoplasmic)** — 면역, dsRNA 자가 인식 차단.
+- **ADAR2 (ADARB1)** — 신경 중심. GluR2 (GRIA2) Q/R site editing >99% (미편집 시 Ca2+ 투과성 ↑ → 흥분독성·발작).
+- **인간 게놈 A-to-I site**: ~100 million Alu 내, 코딩에는 ~수백.
+- **임상**: ADAR1 mutation → Aicardi-Goutières syndrome (자가면역, type-I IFN signature). ADAR1 KO 마우스는 배아 치사.
+- **치료적 RNA editing**: ADAR-recruiting guide RNA (RESTORE, LEAPER) — endogenous ADAR로 A→I → G로 읽혀 *targeted protein recoding*. Wave Life Sciences·Korro Bio 임상 진입.
+
+##### Splicing factor mutation in cancer
+
+MDS·AML 환자 ~60%에서 spliceosome 단백질 변이 — *상호 배타* 양상.
+
+| 유전자 | 변이 핫스팟 | 결과 |
+|---|---|---|
+| **SF3B1** | K700E, K666N | aberrant 3' SS — short downstream cryptic. MDS-RS, CLL. **Eltrombopag, H3B-8800 (modulator)** 임상. |
+| **SRSF2** | P95H/L/R | ESE 인식 변경 → exon inclusion 변화. CMML, AML. |
+| **U2AF1** | S34F, Q157P/R | 3' SS recognition 변화. MDS, AML, lung adeno. |
+| **ZRSR2** | LoF (X-linked) | minor (U12) spliceosome 결손. MDS 남성. |
+
 ### 3.4 mRNA 안정성과 분해
 
 #### NMD — Nonsense-Mediated Decay
@@ -261,6 +344,14 @@ PTC (premature termination codon) — 정상 stop보다 *50 nt 이상 앞* 의 s
 
 - 효과: LoF 유전자의 mRNA 대부분이 분해되어 protein이 안 생김.
 - *치료적 활용*: NMD inhibitor → readthrough 약물 + 본래 단백질 일부 복구.
+
+##### NMD 분자 기전 — "50 nt rule"
+
+1. Splicing 중 spliceosome이 각 exon-exon 경계 ~20-24 nt upstream에 **EJC (eIF4A3·MAGOH·Y14·MLN51)** 도장.
+2. 정상 mRNA: 마지막 EJC가 stop codon *3'* 에 위치 → 첫 ribosome이 EJC를 *밀어내며* 번역 → 깨끗.
+3. PTC mRNA: stop codon이 마지막 EJC보다 *50+ nt upstream* → ribosome stop 후 EJC가 *여전히 남음* → SURF complex (SMG1·UPF1·eRF1·eRF3) 형성 → UPF1 phospho → SMG6 endonuclease 절단 또는 deadenylation.
+
+치료제: **ataluren (Translarna)** — DMD nonsense mutation readthrough (EMA 허가); **eteplirsen** — exon 51 skipping ASO (DMD).
 
 #### Decay 경로
 
@@ -282,6 +373,19 @@ PTC (premature termination codon) — 정상 stop보다 *50 nt 이상 앞* 의 s
 - **IRES (Internal Ribosome Entry Site)** — cap-independent 번역 시작 위치. picornavirus, 일부 stress 조건 인간 mRNA.
 - **G-quadruplex** — 4본쇄 구조, 번역 억제.
 
+##### uORF의 분자 기전과 GCN2 stress response
+
+main ORF 앞의 uORF에서 ribosome이 번역·해리 → main ORF reinitiation 효율 *감소*. 인간 *>50%* mRNA에 적어도 하나 uORF. 대표 사례:
+
+- **ATF4**: 5' UTR에 2개 uORF. 정상 조건에서 uORF1 → uORF2 (overlap with main ATF4 ORF) → main 번역 억제. **eIF2α 인산화** (PERK, GCN2, PKR, HRI 등 stress kinase) → ternary complex 감소 → uORF2 skip → ATF4 번역 ↑ → ISR (Integrated Stress Response).
+- **GADD34, CHOP, BiP**: ISR target.
+
+##### IRES 자세히
+
+- **Type I/II IRES** — picornavirus (poliovirus, EMCV), L1 의존, eIF4G binding.
+- **Type III** — HCV, ribosome subunit 직접 모집.
+- **Cellular IRES**: BAG1, p53, MYC, VEGF, FGF2 등 약 100여 개 후보 — apoptosis·hypoxia·G2/M에서 cap-independent 번역.
+
 #### Codon usage
 
 서로 다른 코돈이 같은 amino acid를 부호화하지만 *번역 속도* 다름.
@@ -296,6 +400,21 @@ translating ribosome이 *덮고 있는* mRNA 조각(~28-30 nt)을 RNase digest �
 - 위치 해상도: codon 단위.
 - 응용: *번역 효율(translation efficiency)* 측정, *uORF* 검출, *neoORF* (작은 ORF, 비코딩 RNA에서 잠재 펩티드).
 - 변형: TI-seq (initiation), QTI-seq, Disome-seq (ribosome collision).
+
+##### Ribo-seq의 분자생물학적 발견
+
+- 인간 ORF 카탈로그 *재확장*: 기존 ~20k 코딩 + Ribo-seq 기반 **smORF (small ORF, <100 aa)** 약 7,000개 추가 후보 — *microprotein, SEP (sORF-encoded peptide)*. **MOTS-c, Humanin** (미토콘드리아 유래 펩티드).
+- **lncRNA 일부가 번역**: LINC00961 → SPAR (m-TORC1 조절 펩티드), LINC00908 → ASRPS (TNBC 억제).
+- **3-codon periodicity**: ribosome P/A site가 codon 단위로 이동 → Ribo-seq read 시작이 codon 1, 2, 3 위치에서 *3-주기성*. 진짜 translated ORF 식별 통계 기준.
+
+#### Codon optimality와 mRNA 안정성
+
+각 코돈은 *해당 tRNA의 abundance* 에 따라 번역 속도 차이. **Codon Adaptation Index (CAI)** 0-1.
+
+- "최적 codon"이 많은 mRNA → ribosome 빠른 진행 → 안정 (Coller, Friedrich 2015 *Cell*).
+- "비최적 codon" 풍부 mRNA → 정체 → CCR4-NOT deadenylation → 분해.
+- 인간에서 codon optimality와 mRNA 반감기 r ~ 0.4-0.6 (Wu 2019).
+- 응용: *mRNA 치료제 (BNT162b2, mRNA-1273) 의 codon optimization* — pseudouridine + GC-rich codon으로 안정성·번역 효율 모두 향상.
 
 ---
 
@@ -346,6 +465,12 @@ PacBio Iso-Seq, ONT direct RNA — *isoform 수준 직접 측정*.
 - **ONT direct RNA** — cDNA 단계 *없이* RNA 직접 → modification (m6A, m5C, Ψ) 동시 검출.
 - 도구: FLAIR, IsoQuant, IsoTools, TALON.
 
+##### Long-read RNA-seq 발견 사례
+
+- **Glinos 2022 *Nature*** (ENCODE4 Iso-Seq): 88 human tissue × Iso-Seq → 700,000+ unique isoform, 그중 약 *반* 이 기존 어노테이션에 없음.
+- **PacBio MAS-seq** (Al'Khafaji 2023): 단일세포 + 전체 isoform — 한 cell당 ~7,000 isoform 회수.
+- **ONT direct RNA + nanopolish**: poly(A) tail 길이 측정 (mRNA 안정성 indicator), m6A·Ψ 통합.
+
 ### 4.5 Epitranscriptomics — RNA 변형
 
 RNA에 약 170 종 화학적 변형이 알려짐 (MODOMICS DB). 주요:
@@ -378,11 +503,33 @@ RNA에 약 170 종 화학적 변형이 알려짐 (MODOMICS DB). 주요:
 - **Enrichr** (web): 200+ DB.
 - **MSigDB**: Hallmark (50 set), C2 curated, C5 GO, C7 immune 등.
 
+##### MSigDB Hallmark — 핵심 50 set 분류
+
+- **Cell cycle/proliferation**: E2F_TARGETS, G2M_CHECKPOINT, MITOTIC_SPINDLE, MYC_TARGETS_V1/V2.
+- **Apoptosis/p53**: APOPTOSIS, P53_PATHWAY.
+- **Metabolism**: OXIDATIVE_PHOSPHORYLATION, GLYCOLYSIS, FATTY_ACID_METABOLISM, HEME_METABOLISM.
+- **DNA damage**: DNA_REPAIR, UV_RESPONSE_UP/DN.
+- **Immune**: INFLAMMATORY_RESPONSE, INTERFERON_ALPHA/GAMMA_RESPONSE, COMPLEMENT, ALLOGRAFT_REJECTION.
+- **Signaling**: TNFA_SIGNALING_VIA_NFKB, IL6_JAK_STAT3, PI3K_AKT_MTOR, NOTCH, WNT, TGF_BETA, HEDGEHOG.
+- **Development**: EPITHELIAL_MESENCHYMAL_TRANSITION, ANGIOGENESIS, MYOGENESIS, ADIPOGENESIS.
+
+암 분석에서 *EMT signature*, *MYC targets*, *IFN-γ response* 는 가장 자주 enriched되는 hallmark.
+
 ### 4.8 임상 전사체학 (Clinical Transcriptomics)
 
 #### 유방암 — PAM50
 
 50개 유전자 발현으로 4-5개 분자 아형 분류 (Luminal A, Luminal B, HER2-enriched, Basal-like, Normal-like). 예후·치료 결정.
+
+| Subtype | 대표 marker | 치료 |
+|---|---|---|
+| **Luminal A** | ESR1↑, PGR↑, MKI67↓, ERBB2− | 호르몬요법 (tamoxifen, AI) |
+| **Luminal B** | ESR1↑, MKI67↑ | 호르몬 + 화학요법 |
+| **HER2-enriched** | ERBB2↑, GRB7↑ | trastuzumab, pertuzumab, T-DXd |
+| **Basal-like (TNBC 다수)** | KRT5/6↑, KRT17↑, EGFR↑, ER−PR−HER2− | 화학요법, PARPi (BRCA1/2 mut), pembrolizumab |
+| **Normal-like** | 정상 유방조직 닮음 — artifact 의심 | |
+
+PAM50 50개 유전자에는 *MKI67, ESR1, PGR, ERBB2, FOXA1, GATA3, MYC, BIRC5, CCNB1, CDC20, MELK, CEP55, UBE2C, KIF2C* 등 cell-cycle·hormone receptor 마커가 포함된다.
 
 #### MammaPrint (70-gene), Oncotype DX (21-gene)
 
@@ -401,6 +548,27 @@ PD-L1 단독은 한계. *IFN-γ 발현 시그니처*, *exhausted T cell signatur
 - **단일세포 trajectory** — Monocle, Slingshot, RNA velocity (La Manno 2018).
 - **RNA velocity**: spliced vs unspliced ratio로 미래 상태 예측.
 - **Embryo atlas**: Mouse Organogenesis Atlas (MOCA), Human Cell Atlas (HCA).
+
+##### RNA velocity의 직관
+
+scRNA-seq read에서 *intronic read* 비율이 보이면 — 그 mRNA는 *최근 전사된* 분자. unspliced(u) → spliced(s) 변환 속도 γ가 알려져 있다고 가정:
+
+```
+ds/dt = β·u − γ·s
+```
+
+steady-state 가정 시 *β = 1*. 한 세포에서 (u, s) 점이 *steady-state 선* 위에 있으면 induction (β·u > γ·s, 미래에 s ↑), 아래면 repression. 이로써 미래 transcriptional state 추정.
+
+- **scVelo** (Bergen 2020) — dynamical model, transient state도 포착.
+- 한계: 짧은 시간 스케일 (1-2h), low-throughput 종에서 dropout 영향 큼.
+
+##### Human Cell Atlas / Tabula Sapiens
+
+- HCA Phase 1 — *50 million* cell 목표 (현재 ~80M 게재). 25 ethnic groups.
+- **Tabula Sapiens v1** (Tabula Sapiens Consortium 2022 *Science*) — 24 tissue, 15 donor, 480k cell.
+- **Tabula Muris** + **Tabula Muris Senis** — 마우스, 노화 시계.
+- **Human Lung Cell Atlas (HLCA)** — 2.4M cell, 486 donor (Sikkema 2023 *Nat Med*).
+- **DISCO, CELLxGENE** — 공개 portal.
 
 ---
 
@@ -543,6 +711,28 @@ PacBio MAS-seq, ONT scNanoRanger — single-cell + isoform.
 - ASO (antisense oligonucleotide): nusinersen (SMA), inotersen (TTR).
 - mRNA vaccine: COVID-19 (Pfizer-BioNTech, Moderna) → 암 백신.
 - RNA editing: ADAR-recruiting guide RNA.
+
+##### 승인 RNA 치료제 상세
+
+| 약물 | 종류 | 표적 | 적응증 | 승인 |
+|---|---|---|---|---|
+| **fomivirsen** | ASO | CMV IE2 | CMV 망막염 | 1998 (시장 철수) |
+| **mipomersen** | ASO | APOB | familial hypercholesterolemia | 2013 |
+| **nusinersen (Spinraza)** | ASO (steric block) | SMN2 intron 7 ISS-N1 | SMA | 2016 |
+| **eteplirsen** | PMO ASO | DMD exon 51 skip | DMD | 2016 |
+| **patisiran (Onpattro)** | siRNA + LNP | TTR (hepatocyte) | hATTR amyloidosis | 2018 |
+| **givosiran (Givlaari)** | siRNA + GalNAc | ALAS1 | acute hepatic porphyria | 2019 |
+| **inclisiran (Leqvio)** | siRNA + GalNAc | PCSK9 | hypercholesterolemia | 2021 (2회/년 주사) |
+| **vutrisiran** | siRNA + GalNAc | TTR | hATTR | 2022 |
+| **BNT162b2, mRNA-1273** | mRNA + LNP | SARS-CoV-2 spike | COVID-19 백신 | 2020 |
+| **Casgevy (exa-cel)** | CRISPR + sgRNA | BCL11A enhancer | sickle cell, β-thal | 2023 |
+
+LNP 구성: ionizable lipid (MC3, SM-102, ALC-0315) + PEG-lipid + cholesterol + helper lipid. GalNAc 결합체는 hepatocyte ASGPR 수용체로 *간 특이* delivery.
+
+##### Cancer mRNA vaccine
+
+- **BNT122 (autogene cevumeran)** — pancreatic ductal adenocarcinoma personalized neoantigen mRNA (Rojas 2023 *Nature*; vs adjuvant chemo, 8/16 환자에서 T cell 반응 + 재발 지연).
+- **mRNA-4157 (Moderna) + pembrolizumab** — 흑색종, KEYNOTE-942 (재발 ↓ 44%).
 
 ### 7.5 Foundation model
 

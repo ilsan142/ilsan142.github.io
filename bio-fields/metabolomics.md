@@ -149,6 +149,10 @@ fructose, ...), 아미노산(20+ 비-단백질 아미노산), 지방산(수백 �
 
 대사체는 기능·기원으로 다음과 같이 나뉜다.
 
+> 인간 metabolome의 전체 크기는 HMDB 5.0 기준 **~250,000 entry** (이 중 절반 이상은
+> microbial·식이·약물 유래). "core" endogenous metabolite는 **~3,000–5,000**으로 추정.
+> 비교: 인간 단백질은 ~20,000 유전자 × 평균 50 proteoform, RNA는 ~80,000 transcript.
+
 ```
 Metabolite
    │
@@ -259,9 +263,159 @@ Level 4: 미상 (Unknown)
 **InChIKey** 는 metabolomics 데이터베이스를 join할 때 표준 key. HMDB, KEGG, PubChem,
 ChEBI 모두 InChIKey로 연결 가능.
 
+### 3-5. 핵심 대사 경로 — 외워두면 평생 쓰는 회로
+
+#### 3-5-1. 해당과정(Glycolysis) — Embden-Meyerhof-Parnas 경로, 10 단계
+
+glucose (6C) → 2 pyruvate (3C) + 2 ATP + 2 NADH. 세포질에서 일어나며, 모든 생명의
+가장 보편적 에너지 회로. Embden·Meyerhof·Parnas가 1930년대 단계별로 규명.
+
+```
+Glucose (C₆H₁₂O₆, 180 Da)
+   │ ① hexokinase (HK) / glucokinase, ATP 소모  ← 비가역
+   ▼
+Glucose-6-P
+   │ ② phosphoglucose isomerase (PGI)
+   ▼
+Fructose-6-P
+   │ ③ phosphofructokinase-1 (PFK-1), ATP 소모  ← 비가역, rate-limiting,
+   ▼                                              AMP↑로 활성화/ATP·citrate로 억제
+Fructose-1,6-BP
+   │ ④ aldolase (cleavage)
+   ▼
+DHAP ⇌ Glyceraldehyde-3-P (G3P)  (triose phosphate isomerase, TPI)
+   │ ⑥ GAPDH, NAD⁺ → NADH
+   ▼
+1,3-Bisphosphoglycerate
+   │ ⑦ phosphoglycerate kinase (PGK), ATP 생산 (substrate-level)
+   ▼
+3-Phosphoglycerate
+   │ ⑧ phosphoglycerate mutase (PGM)
+   ▼
+2-Phosphoglycerate
+   │ ⑨ enolase (Mg²⁺ 필요, fluoride 억제)
+   ▼
+Phosphoenolpyruvate (PEP)
+   │ ⑩ pyruvate kinase (PK), ATP 생산                ← 비가역
+   ▼
+Pyruvate (C₃H₄O₃, 88 Da)
+```
+
+세 비가역 단계 (HK, PFK-1, PK)가 **조절점**. 적혈구에선 미토콘드리아가 없어 해당과정만으로
+ATP 공급. **유전성 효소 결핍**: PFK-1 결핍 → Tarui disease (당원병 VII), PK 결핍 →
+유전성 용혈빈혈.
+
+#### 3-5-2. TCA cycle (citric acid / Krebs cycle) — 8 효소, 8 중간체
+
+미토콘드리아 matrix. acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C) → ... → OAA
+재생. 1회전당 **3 NADH + 1 FADH₂ + 1 GTP + 2 CO₂**.
+
+```
+Acetyl-CoA + OAA ──① citrate synthase──> Citrate
+         │
+         ② aconitase (Fe-S cluster) ↓
+         │
+       Isocitrate
+         │ ③ isocitrate dehydrogenase (IDH), NAD⁺→NADH, CO₂ 방출   ← rate-limiting
+         ▼                                                         IDH1/2 R132H 돌연변이
+       α-ketoglutarate (α-KG)                                       → 2-HG 축적, glioma·AML
+         │ ④ α-KG dehydrogenase complex (E1·E2·E3), NADH, CO₂
+         ▼
+       Succinyl-CoA
+         │ ⑤ succinyl-CoA synthetase, GTP 생산 (substrate-level)
+         ▼
+       Succinate ── ⑥ succinate dehydrogenase (SDH, 동시에 complex II), FAD→FADH₂ ──>
+                                                                  Fumarate
+         │ ⑦ fumarase                       SDH 변이 → paraganglioma
+         ▼                                  fumarase 변이 → HLRCC (유전성 평활근종-신세포암)
+       Malate
+         │ ⑧ malate dehydrogenase (MDH), NAD⁺→NADH
+         ▼
+       OAA (재생)
+```
+
+**암 생물학과의 연결**: IDH1 R132H (glioma 90%, AML 일부)는 α-KG 대신 **D-2-hydroxyglutarate
+(D-2HG)** 생산 — TET, KDM 등 α-KG 의존 dioxygenase를 억제 → DNA·histone hypermethylation.
+2HG는 임상 진단 metabolite biomarker로 사용 (NMR로 측정 가능).
+
+#### 3-5-3. 산화적 인산화 (Electron Transport Chain + ATP synthase)
+
+내막의 4개 복합체(I-IV) + ATP synthase(complex V).
+
+- Complex I (NADH dehydrogenase, 45 subunit, ~1 MDa): NADH → ubiquinone, 4 H⁺ pump
+- Complex II (SDH, TCA와 공유): FADH₂ → ubiquinone
+- Complex III (cytochrome bc₁, Q-cycle): ubiquinol → cytochrome c, 4 H⁺ pump
+- Complex IV (cytochrome c oxidase): O₂ → 2 H₂O, 2 H⁺ pump
+- Complex V (F₁F₀ ATP synthase): proton flow → ATP. **c-ring rotation** (효모 10, 박테리아 c10–c15,
+  미토콘드리아 c8) → γ subunit 회전 → α₃β₃ catalytic site의 ADP+Pi → ATP
+
+**ATP 회전수**: 인간 한 명이 하루 ~50 kg ATP 회전 (체중에 가까운 양). 한 분자 ATP는
+평균 ~1500회 재활용. cycle 1회당 ~30–32 ATP / glucose.
+
+#### 3-5-4. 요소회로 (Urea cycle) — 5 효소, 간세포
+
+NH₃ 독성 제거 (포유류). 미토콘드리아 + 세포질 걸친 회로.
+
+```
+NH₃ + CO₂ + 2 ATP → carbamoyl-P (CPS1, 미토)
+   │
+   + ornithine → citrulline → (세포질로) → argininosuccinate → arginine → urea + ornithine
+```
+
+효소 결핍: OTC deficiency (X-linked, hyperammonemia) — 신생아 선별검사 대상.
+
+#### 3-5-5. β-oxidation — 지방산 분해
+
+acyl-CoA가 미토콘드리아에서 carnitine shuttle을 통과 → 2C씩 짧아지며 acetyl-CoA 생산.
+한 회전: FADH₂ + NADH + acetyl-CoA. **MCAD deficiency** (medium-chain acyl-CoA
+dehydrogenase, ACADM) — 신생아 선별검사의 대표 표적. 영유아 hypoketotic hypoglycemia로
+사망 가능, 진단 후 식이 관리로 정상 생활.
+
+#### 3-5-6. Pentose phosphate pathway (PPP)
+
+해당과정의 분기. **NADPH** (지방산 합성·항산화 glutathione 환원) + **ribose-5-P** (핵산
+합성) 생산. G6PD 결핍이 가장 흔한 효소병 — favism, malaria 저항성.
+
+#### 3-5-7. Cori cycle (Cori, 1947 노벨상)
+
+근육 anaerobic glycolysis 산물 **lactate** → 혈액 → 간 → gluconeogenesis로 glucose 재생
+→ 근육으로 환원. 운동·shock 시 핵심.
+
+#### 3-5-8. Warburg effect — 암세포의 대사
+
+Otto Warburg 1924: 암세포는 산소가 있어도 lactate 생산을 선호 (aerobic glycolysis).
+ATP 효율은 낮지만(2 vs 32) biosynthetic intermediate (ribose, amino acid, lipid 전구체)
+공급에 유리. PET-CT의 **¹⁸F-FDG**가 이 원리로 작동 — 암 조직의 glucose 흡수 증가를 시각화.
+
 ---
 
 ## 4. 세부 영역
+
+### 4-0. 정량 감각 — 인간 대사체의 풍부도 스펙트럼
+
+| 분자 | 농도 (혈장) | 비고 |
+|---|---|---|
+| Glucose (정상) | ~5 mM (90 mg/dL) | NMR로 손쉽게 측정 |
+| Glucose (당뇨) | >7 mM (>126 mg/dL) | 공복혈당 기준 |
+| Lactate (안정) | ~1 mM | 운동·shock 시 10 mM 까지 |
+| Urea | ~5 mM | 신기능 marker BUN |
+| Creatinine | ~0.1 mM | 신기능 |
+| Cholesterol total | ~5 mM (200 mg/dL) | statin 표적 |
+| Triglyceride | ~1 mM (90 mg/dL) | 식후 ↑ |
+| Albumin (단백질이지만) | 0.6 mM | 가장 풍부 |
+| Free fatty acid | ~0.5 mM | insulin 억제 |
+| Bicarbonate | ~25 mM | 산-염기 |
+| Bilirubin | ~10 µM | 간기능 |
+| Cortisol | ~0.3 µM (아침), ~0.1 µM (저녁) | 일주기 |
+| Vitamin D (25-OH) | ~50–125 nM | 결핍 < 50 nM |
+| Estradiol (여성) | ~0.2–1 nM (cycle 따라) | |
+| Testosterone (남성) | ~10–30 nM | |
+| Vitamin B12 | ~200–900 pM | 결핍 < 150 pM |
+| TSH | ~1–4 mIU/L (~10⁻¹¹ M) | 갑상선 |
+
+가장 풍부한 glucose (~5 mM)와 가장 희박한 호르몬 (TSH ~10⁻¹¹ M) 사이 **9 orders of
+magnitude** — 이게 metabolomics dynamic range의 본질. LC-MS 단일 run으로 다 잡을 수 없어
+class별 분리·농축이 필요.
 
 ### 4-1. NMR-based metabolomics
 
@@ -347,22 +501,47 @@ GC(기체크로마토그래피)는 휘발성 분자만 분리. 비휘발성 meta
 > 지질은 metabolite 분류 안에 있지만, **양·다양성·생리학적 중요도**가 워낙 커서
 > "lipidomics" 라는 별도 분야로 부상.
 
-#### 4-4-1. LIPID MAPS 분류
+#### 4-4-1. LIPID MAPS 분류 (8 카테고리, ~47,000 entry)
 
 ```
 Lipid (8 카테고리)
    │
-   ├── Fatty acyl (FA)            — palmitic acid, oleic acid, EPA, DHA
-   ├── Glycerolipid (GL)          — DAG, TAG (triglyceride)
-   ├── Glycerophospholipid (GP)   — PC, PE, PI, PS, PA, PG, CL
-   │     │                          ── 세포막의 주성분
-   │     └── phosphatidyl + 머리(choline/ethanolamine/inositol/...)
-   ├── Sphingolipid (SP)          — ceramide, sphingomyelin (SM), glycosphingolipid
-   ├── Sterol (ST)                — cholesterol, bile acid, steroid hormone
-   ├── Prenol (PR)                — ubiquinone(CoQ), vitamin K
-   ├── Saccharolipid (SL)         — lipid A (LPS의 lipid 부)
-   └── Polyketide (PK)            — 항생제 일부, ...
+   ├── Fatty acyl (FA)            — palmitic acid (16:0), stearic (18:0), oleic (18:1n-9),
+   │                                linoleic (18:2n-6), α-linolenic (18:3n-3),
+   │                                arachidonic (20:4n-6), EPA (20:5n-3), DHA (22:6n-3)
+   ├── Glycerolipid (GL)          — MAG, DAG (signaling), TAG (지방 저장)
+   ├── Glycerophospholipid (GP)   — PC, PE, PS, PI, PA, PG, CL (cardiolipin, 미토 내막)
+   │     │                          ── 세포막 주성분 (인지질 이중층)
+   │     │                          ── 적혈구 막 인지질의 ~95%
+   │     └── phosphatidyl + 머리(choline/ethanolamine/inositol/serine/glycerol)
+   │           PI3K가 PIP₂ → PIP₃ 인산화 (Akt 신호)
+   │           PIP₂ → IP₃ + DAG (PLC, 칼슘 신호)
+   ├── Sphingolipid (SP)          — ceramide (Cer), sphingomyelin (SM, 세포막 외엽),
+   │                                glucosylceramide (Gaucher disease 축적),
+   │                                ganglioside (GM1, GM2, GM3 — 신경막)
+   ├── Sterol (ST)                — cholesterol (270 mg/dL 혈청, 막 유동성),
+   │                                cholesteryl ester (LDL 핵), bile acid (CA, CDCA, DCA, LCA),
+   │                                steroid hormone (cortisol, testosterone, estradiol),
+   │                                vitamin D, ergosterol (효모·진균)
+   ├── Prenol (PR)                — ubiquinone (CoQ10, ETC), vitamin K, dolichol (당단백 합성),
+   │                                farnesyl-PP (Ras prenylation)
+   ├── Saccharolipid (SL)         — lipid A (LPS의 endotoxin core, TLR4 ligand)
+   └── Polyketide (PK)            — erythromycin, rapamycin, lovastatin, aflatoxin
 ```
+
+**대표 lipid의 임상적 의미**:
+
+- **Cholesterol 200 mg/dL** = 5.2 mM. LDL > 190 mg/dL은 statin 대상 (HMG-CoA reductase
+  inhibitor — rosuvastatin·atorvastatin).
+- **TAG**: 지방조직 한 사람 ~15 kg, 영양 저장. **CETP**, **APOC3** 변이가 혈중 농도 결정.
+- **Arachidonic acid (AA, 20:4 ω-6)**: COX → prostaglandin (PGE₂ 등 염증, 분만), LOX →
+  leukotriene (천식). aspirin·NSAID가 COX 억제.
+- **EPA·DHA (ω-3)**: 항염, 어유 보충제, 망막·뇌 발달 (DHA가 뇌 인지질의 ~30%).
+- **Ceramide**: 세포자살 신호분자, 당뇨·심혈관 위험 marker (Cer 18:1/16:0 등 species
+  specific).
+- **Sphingomyelin**: myelin 구조 — 그 결핍이 Niemann-Pick disease (SMPD1 결핍).
+- **Cardiolipin** (4-acyl, 미토 내막): 미토콘드리아 막 융합·ATP synthase 활성. Barth
+  syndrome (TAZ 결핍, X-linked).
 
 #### 4-4-2. Lipidomics 의 어려움
 
@@ -430,14 +609,21 @@ max  c · v     (목적 함수, 예: biomass production)
 
 #### 4-7-2. 질병 biomarker discovery
 
-| 질환 | 대표 metabolite biomarker |
-|---|---|
-| 당뇨 (T2D) | branched-chain amino acid (BCAA), 2-aminoadipate, ceramide |
-| 심혈관 | TMAO, ceramide |
-| 신질환 | uremic toxin (indoxyl sulfate, p-cresyl sulfate) |
-| 암 (다양) | 2-hydroxyglutarate (IDH mutant glioma), sarcosine (전립선), kynurenine |
-| 알츠하이머 | plasma lipid signature, kynurenine pathway |
-| COVID-19 | tryptophan-kynurenine 변화 |
+| 질환 | 대표 metabolite biomarker | 분자·기제 |
+|---|---|---|
+| 당뇨 (T2D) | **BCAA** (leucine, isoleucine, valine), 2-aminoadipate, ceramide | BCAA catabolism 저하, β-cell stress; Wang et al. 2011 *Nat Med* |
+| 당뇨 (혈당 통합 지표) | **HbA1c** (glycated hemoglobin β-Val1, 비효소 Amadori 반응) | 적혈구 수명(~120일) 평균 혈당 |
+| 심혈관 | **TMAO**, ceramide (Cer 18:1/16:0, 18:1/18:0, 18:1/24:1), LDL/HDL | TMAO: 장내 미생물이 carnitine·choline·phosphatidylcholine 분해 → TMA → 간 FMO3가 N-산화 |
+| 신질환(CKD) | indoxyl sulfate, p-cresyl sulfate, creatinine, cystatin C | tryptophan/tyrosine의 미생물 대사물, 신장으로만 배설 |
+| Glioma·AML | **2-hydroxyglutarate (D-2HG)** | IDH1 R132H / IDH2 R140Q·R172K — α-KG → 2HG (oncometabolite) |
+| 전립선암 | sarcosine (N-methyl-glycine) | Sreekumar 2009 *Nature* |
+| 신경정신 (우울·염증) | **kynurenine / tryptophan ratio**, quinolinic acid, kynurenic acid | IDO1·TDO 효소가 serotonin precursor를 우회시키며 NMDA modulator 생산 |
+| 알츠하이머 | plasma p-tau217 (단백질), lipid signature (PE plasmalogen ↓), bile acid 변화 | Mapstone 2014 *Nat Med* |
+| 당원병 type I | lactic acidosis, uric acid ↑ | G6Pase deficiency |
+| 페닐케톤뇨증 (PKU) | **phenylalanine ↑↑** (>1200 µM), phenylketone | PAH 효소 결핍 (Phe → Tyr 못 함) |
+| MSUD (단풍시럽뇨증) | leucine·isoleucine·valine ↑↑, branched α-ketoacid | BCKDH complex 결핍 |
+| COVID-19 | tryptophan-kynurenine ↑, citrulline ↓, lysoPC ↓ | 면역·내피 손상 |
+| 호모시스틴뇨증 | homocysteine ↑↑ | CBS 결핍, B6·B12·folate 의존 |
 
 #### 4-7-3. Pharmacometabolomics
 
@@ -457,11 +643,52 @@ ratio가 simvastatin 의 LDL-감소 반응 예측.
 
 | Metabolite class | 예시 | 효과 |
 |---|---|---|
-| **SCFA** (short-chain fatty acid) | acetate, propionate, butyrate | 결장 상피 영양, 면역 조절 |
+| **SCFA** (short-chain fatty acid) | acetate (C2), propionate (C3), butyrate (C4) | 결장 상피 영양, 면역 조절 |
 | **2차 담즙산** | DCA, LCA (Clostridium 등에 의해) | 신호분자, 일부 발암성 |
 | **TMAO** | trimethylamine N-oxide (간에서) | 동맥경화 위험 ↑ |
 | **Indole 유도체** | indole-3-propionic acid | barrier function |
 | **B vitamin** | 미생물 합성 | host 흡수 |
+
+#### 4-8-1. SCFA 자세히
+
+장내 anaerobe (*Faecalibacterium prausnitzii*, *Roseburia*, *Eubacterium rectale* 등)가
+식이 fiber 발효로 생산. 대장 내 농도: 총 SCFA ~100 mM (acetate : propionate : butyrate
+= 60 : 20 : 20).
+
+- **Acetate (C2, 60 Da)**: 가장 풍부, 혈류로 흡수되어 간·근육의 에너지원.
+- **Propionate (C3, 74 Da)**: 간에서 gluconeogenesis 기질, GPR43 작용제로 식욕 억제.
+- **Butyrate (C4, 88 Da)**: 결장 상피세포의 **주 에너지원** (colonocyte ATP의 ~70%).
+  HDAC (histone deacetylase) inhibitor — 표적 유전자 발현 epigenetic 조절. 대장암
+  보호 효과. Treg 분화 유도 (Arpaia 2013 *Nature*).
+
+#### 4-8-2. 담즙산 (bile acid) 회로 상세
+
+```
+콜레스테롤
+   │ CYP7A1 (rate-limiting), CYP8B1
+   ▼
+1차 담즙산 (간에서 합성, glycine·taurine 접합)
+   │
+   ├── cholic acid (CA, 3α,7α,12α-OH)
+   └── chenodeoxycholic acid (CDCA, 3α,7α-OH)
+        │
+        ▼  소장 분비 → 회장 재흡수 (enterohepatic circulation)
+        │  탈락분 → 대장 → 미생물 (Clostridium scindens 등, bile salt hydrolase + 7α-dehydroxylase)
+        ▼
+2차 담즙산
+   ├── deoxycholic acid (DCA, CA에서)        ← 일부 발암성
+   └── lithocholic acid (LCA, CDCA에서)      ← 강한 hydrophobicity
+        │
+        ▼  FXR (NR1H4), TGR5 (GPCR) 신호 — lipid 대사·당대사·면역 조절
+```
+
+FXR agonist **obeticholic acid** (PBC 치료) — 담즙산 신호의 약물화.
+
+#### 4-8-3. TMAO 회로
+
+식이 phosphatidylcholine·carnitine (붉은 고기·계란) → 미생물 (CutC/D 등 enzyme)에서 TMA
+생성 → 간 FMO3가 N-산화 → TMAO. 동맥경화·심부전 위험과 상관 (Wang 2011 *Nature*,
+Tang 2013 *NEJM*).
 
 이 영역은 [미생물체학(Microbiomics)](microbiomics) + metabolomics의 교차점.
 
@@ -733,6 +960,17 @@ microbe + flux analysis + design loop.
 - **MetaboAnalyst tutorial** (xialab.ca) — 통계 분석 표준.
 - **Fiehn Lab** (UC Davis) — GC-MS training.
 - **EMBL-EBI** training — Metabolomics 모듈.
+
+### 8-6. 한국 대사체학 자원
+
+- **KARP** (Korea Advanced Research Platform for metabolomics) — 한국기초과학지원
+  연구원(KBSI) 중심.
+- **강북삼성병원 코호트(KSHS, Kangbuk Samsung Health Study)** — 정기 건강검진 기반
+  종단 코호트, NMR/LC-MS 대사체 측정.
+- **KoGES** (Korean Genome and Epidemiology Study), **HEXA** — 한국인 대규모 코호트
+  + 대사체 데이터.
+- **한국대사체학회(KMS)** — 연간 학회.
+- KAIST, 서울대, 연세대, KIST, KRIBB의 대사체 시설.
 
 ---
 

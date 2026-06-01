@@ -86,9 +86,18 @@ metabolomics, 단일세포, structural biology, AI/ML 모두에 걸쳐 있다.
 - **1948** — Norbert Wiener: *Cybernetics: Or Control and Communication in the
   Animal and the Machine*. 시스템·feedback·정보의 학문으로서 cybernetics.
 - **1952** — Hodgkin & Huxley: 신경세포 활동전위의 ODE 모델 (1963 노벨생리의학상).
-  최초의 정량 신경 시스템 모델.
-- **1965** — Jacob & Monod: lac operon — 첫 유전자 조절 회로(genetic circuit) 가설.
-  feedback의 분자생물학적 실체화.
+  최초의 정량 신경 시스템 모델. 오징어 거대 축삭(*Loligo*) voltage clamp 실험으로
+  Na⁺ / K⁺ conductance를 시간·전압의 함수로 측정 → 4개 ODE 시스템 (m, h, n + V) 로
+  활동전위 재현. 시스템생물학적 모델링의 원형.
+- **1961** — Jacob & Monod: **lac operon** — 첫 유전자 조절 회로(genetic circuit) 가설
+  (1965 노벨생리의학상). *E. coli* lactose 대사 유전자 lacZ (β-galactosidase) - lacY
+  (permease) - lacA의 polycistronic operon. lac repressor (LacI, homotetramer)가 평소
+  promoter 하류 operator (lacO) 결합 → 전사 억제. **lactose → allolactose**가 LacI에
+  결합 → conformational change → DNA 해리 → 전사 활성. **glucose가 함께 있으면**
+  cAMP 낮음 → CRP (catabolite activator protein) 비활성 → 전사 약함 (catabolite
+  repression, 우선순위 결정). 분자 수준 feedback과 logic의 모범 사례. IPTG (isopropyl
+  β-D-1-thiogalactopyranoside)가 allolactose mimic, 비대사 inducer로 분자생물학 표준
+  도구.
 
 ### 2-2. 분자 시스템 모델 (1960–1990)
 
@@ -217,6 +226,15 @@ extracellular signal → receptor → kinase cascade → effector → response
 예: EGF → EGFR → Ras → Raf → MEK → ERK → 전사인자
 ```
 
+**구체 cascade**: 표피성장인자 (EGF)가 EGFR (170 kDa receptor tyrosine kinase) 결합 →
+dimerization → autophosphorylation (Y1068, Y1173 등) → Grb2 SH2가 pY1068 결합 → SOS (Ras
+GEF) → Ras-GTP → Raf (Ser/Thr kinase) → MEK1/2 (dual specificity) → ERK1/2 (T-E-Y motif
+인산화) → 핵 진입 → Elk-1, c-Fos, c-Myc 등 전사.
+
+**암 변이의 위치**: EGFR (폐암 L858R, exon 19 del — gefitinib·erlotinib·osimertinib),
+KRAS (G12C, G12D, G13D — sotorasib, adagrasib), BRAF (V600E — vemurafenib·dabrafenib),
+MEK (trametinib·cobimetinib). 한 cascade에서 여러 결절점이 약물 표적.
+
 **DB**: SIGNOR, OmniPath, Reactome signaling.
 
 #### 3-2-5. Co-expression Network
@@ -252,7 +270,9 @@ undirected, 인과 X — "관련 있다"만 알려줌
 
 #### 3-3-3. Network Motif (Uri Alon, 2002)
 
-랜덤 네트워크 대비 통계적으로 풍부한 작은 패턴.
+랜덤 네트워크 대비 통계적으로 풍부한 작은 패턴. Shen-Orr·Alon (2002 *Nat Genet*)이
+*E. coli* 전사 네트워크 (424 TF, 519 regulation)에서 발견 — random 대비 FFL이 ~40배,
+**single-input module (SIM)**이 ~10배, **dense overlapping regulon (DOR)**이 ~5배 enrich.
 
 ```
 Feed-Forward Loop (FFL):
@@ -287,6 +307,28 @@ Biology* 가 표준 교과서.
 | **Louvain / Leiden** | modularity maximization | 큰 graph |
 | **Infomap** | random walk based | flow-aware |
 
+#### 3-3-5. FFL의 두 유형 — 구체 회로 예시
+
+**Coherent FFL (C1-FFL, AND logic)** — 박테리아 arabinose operon:
+```
+AraC → AraBAD            (직접 활성)
+   ↘
+    cAMP-CRP → AraBAD     (간접 활성, 둘 다 있어야 ON)
+```
+"지속 입력 필터" — 짧은 arabinose 펄스에서는 cAMP-CRP가 미처 안 모이므로 무반응, 긴
+펄스에서만 켜진다.
+
+**Incoherent FFL (I1-FFL)** — Galactose 시스템:
+```
+GalR → GalETK     (활성)
+   ↘
+    GalR → GalS → GalETK  (억제)
+```
+"펄스 발생기" — 입력 시작 시 빠른 활성, 후에 억제 도착으로 감쇠 → 일시적 응답.
+
+이 회로들이 *E. coli*에서 ~30개 (전사 네트워크의 5% 차지), 효모에서도 마찬가지로 풍부.
+**즉 Alon의 motif는 진화가 반복적으로 재발견한 회로 디자인**이다.
+
 ### 3-4. 강건성(Robustness)과 진화
 
 시스템은 **변이에 강건**해야 살아남는다. Kitano의 핵심 주장: 생물 시스템의 가장 두드러진
@@ -305,6 +347,22 @@ robustness의 메커니즘:
 ---
 
 ## 4. 세부 영역
+
+### 4-0. 미생물 군집 모델 — generalized Lotka-Volterra (gLV)
+
+미생물 (장내, 해양, 토양)의 군집 동역학을 정량 모델로 다루는 표준.
+
+```
+dx_i/dt = x_i ( r_i + Σ_j a_ij · x_j )
+
+  r_i: i 종의 단독 증식률
+  a_ij: i가 j로부터 받는 영향 (양: 보조, 음: 경쟁)
+```
+
+응용: *Clostridium difficile* 감염 (CDI) 후 microbiome 회복 추적, FMT (fecal microbiota
+transplant) 효과 예측. Stein et al. 2013 *PLoS Comput Biol*, Bucci·Gerber 2016
+*Genome Biol* 등이 Bayesian inference로 a_ij 추정. 인간 장내 미생물 군집 (~1000 종,
+total mass 1.5 kg, ~10¹⁴ cell)의 시스템 모델링 표준.
 
 ### 4-1. 수학 모델링
 
@@ -359,6 +417,18 @@ Gillespie algorithm:
 응용: tumor growth, immune response, microbial community.
 
 도구: **CompuCell3D**, **PhysiCell**, **NetLogo**.
+
+#### 4-1-5. 정량 감각 — 한 *E. coli* 세포 안의 분자 수
+
+- 게놈: 4.6 Mb dsDNA, 1 copy (replication 시 2 copy)
+- mRNA: ~1,500 분자 (~2000 species), 평균 반감기 ~5 분
+- 단백질: ~3×10⁶ 분자 (~4000 species). gene별 발현 dynamic range ~10⁴
+- ATP: ~10⁹ 분자, 매초 약 ~10⁹회 재합성
+- 세포 부피: ~1 µm³, 단백질 농도 ~200 mg/mL (cell crowding 매우 높음)
+- ribosome: ~20,000 / cell (단백질의 ~25% 차지)
+- 분열 주기: 풍부한 조건에서 ~20 분
+
+이 정량 감각이 ODE 모델의 상수 (k_max, K_m, copy number)에 직결.
 
 ### 4-2. Flux Balance Analysis (FBA)
 
@@ -512,10 +582,31 @@ representation을 학습한다는 가설.
 
 #### 클래식 회로
 
-- **Toggle switch** (Gardner, Cantor, Collins 2000) — 두 repressor의 상호 억제로
-  bistable switch. 처음으로 designed gene circuit.
-- **Repressilator** (Elowitz, Leibler 2000) — 세 repressor의 cycle. 자가 진동.
-- **Synthetic feedback** — 인공 NFB로 noise 감소.
+- **Toggle switch** (Gardner, Cantor, Collins 2000 *Nature*) — 두 repressor (LacI ↔
+  TetR or λcI ↔ LacI)의 상호 억제. **bistable switch** (두 안정상태) — IPTG / aTc 펄스로
+  상태 flip. 처음으로 designed gene circuit. *E. coli*에서 시연.
+- **Repressilator** (Elowitz, Leibler 2000 *Nature*) — 세 repressor의 cycle:
+  LacI ─┤ TetR ─┤ λcI ─┤ LacI ─→ ...
+  → 자가 진동 (oscillation), 주기 ~150 분. GFP reporter로 단일세포 진동 관찰.
+- **Synthetic feedback** — 인공 NFB로 noise 감소 (Becskei·Serrano 2000 *Nature*).
+
+#### 자연계의 oscillator·switch 사례
+
+- **p53–MDM2 negative feedback oscillation**: DNA damage 후 p53 상승 → MDM2 전사 ↑
+  → MDM2가 p53을 ubiquitinate → 분해 → 다시 상승. 주기 ~5h, 단일세포 추적으로 확인
+  (Lahav 2004 *Nat Genet*). 진동 횟수가 세포 운명 결정 (반복적 진동 → 생존, 지속 상승 →
+  apoptosis).
+- **Circadian clock** (Konopka, Hall, Rosbash, Young — 2017 노벨생리의학상): 초파리·포유류
+  의 PER/CRY 단백질 negative feedback. 약 24시간 주기. 포유류는 BMAL1·CLOCK
+  heterodimer가 E-box에서 *Per1/2*, *Cry1/2* 전사 → PER·CRY 단백질이 핵 진입 후
+  BMAL1·CLOCK 억제 → 자기 발현 차단.
+- **E. coli chemotaxis** (Berg, Bourret, Stock): **CheY–CheY-P** 시스템. ligand
+  (aspartate 등) → MCP receptor → CheA kinase → CheY 인산화 → CheY-P가 flagellar motor
+  의 FliM에 결합 → **CW (clockwise) rotation → tumble**. CheZ가 CheY-P 탈인산화 →
+  CCW → smooth swim. **adaptation**은 receptor methylation (CheR/CheB)으로 — 자극이
+  지속되면 baseline 재설정. 분자 수준 음성 피드백 정밀 적응의 표준 사례.
+- **Cdc/cyclin oscillator** (Hartwell, Hunt, Nurse — 2001 노벨생리의학상): 세포주기
+  CDK1-cyclin B의 진동. 비가역적 cyclin 분해 (APC/C 매개 ubiquitin) → mitotic exit.
 
 이 회로들은 자연 회로의 분석 → 설계로의 전환을 보여줌. 시스템생물학적 사고의 검증.
 
@@ -533,19 +624,56 @@ design tool들.
 
 #### Karr et al. 2012 — Mycoplasma genitalium
 
-525 유전자의 가장 작은 자유 생활 세균 *Mycoplasma genitalium*의 전체 세포 모델
-(*Cell* 2012). 28 sub-model (transcription, translation, replication, metabolism,
-...) 의 통합 시뮬레이션. 한 세포 주기를 ~10시간 컴퓨터 시간으로 시뮬레이션.
+525 유전자의 가장 작은 자유 생활 세균 *Mycoplasma genitalium* (게놈 580 kb)의 전체 세포
+모델 (*Cell* 2012, Covert lab). 28 sub-model (transcription, translation, replication,
+metabolism, ...) 의 통합 시뮬레이션. 한 세포 주기를 ~10시간 컴퓨터 시간으로 시뮬레이션.
+새 phenotype 예측 (예: DNA polymerase 결손의 시점별 영향) 및 실험 검증.
 
 #### E. coli 시도
 
+- **iJO1366** (Orth, Conrad, Palsson 2011 *MSB*): *E. coli* K-12 MG1655의 genome-scale
+  metabolic model — **1366 gene, 2251 reaction, 1136 metabolite**. COBRApy의 표준
+  교재. 후속 **iML1515** (Monk 2017): 1515 gene, 2719 reaction.
 - **EcoCyc**의 metabolic + regulatory model.
 - **WCM E. coli** (Covert lab) — 진행 중.
 
+#### Yeast cell cycle Boolean model — 고전 사례
+
+Li et al. 2004 *PNAS*: *S. cerevisiae* 세포주기 11-node Boolean network (Cln1/2, Clb1/2,
+Clb5/6, Sic1, Cdc20, Cdh1, Mcm1/SFF, SBF, MBF, Cln3, cell size). 2^11 = 2048 가능
+상태 중 86%가 동일한 stationary attractor (G1)로 수렴 → **시스템의 robustness가 회로
+topology에 내재**됨을 증명. 한 노드 knockout 시 70% 이상이 여전히 G1 도달.
+
+#### Cancer signaling: PI3K-AKT-mTOR
+
+- 입력: insulin, growth factor → IRS1 phosphorylation
+- PI3K가 PIP₂ → PIP₃ (PTEN이 역반응 — 종양억제 유전자)
+- PIP₃에 PH 도메인을 통해 AKT 결합 → PDK1·mTORC2가 인산화
+- AKT가 TSC1/2 억제 → Rheb-GTP → mTORC1 활성 → S6K1, 4E-BP1 인산화 → 단백질 합성↑
+- **negative feedback**: S6K1이 IRS1을 인산화 분해 → 신호 감쇠. 이 feedback이 mTOR 억제
+  약물 (rapamycin·everolimus)의 paradoxical AKT activation의 분자 기제.
+
 #### Human cell — 야심차고 아직 멀다
 
-- **Allen Cell** (Allen Institute) — single-cell imaging + modeling.
-- **Recursion**, **Cellarity** — AI 기반 cell digital twin.
+- **Allen Cell** (Allen Institute) — single-cell imaging + modeling, 30+ endogenous
+  GFP-tag cell line (Allen Cell Collection).
+- **Human-GEM**: human genome-scale metabolic model (community-maintained).
+- **Recon3D**: 13543 reaction, 8399 metabolite, 4140 protein.
+- **Recursion**, **Cellarity**, **NewLimit** — AI 기반 cell digital twin.
+
+#### Waddington landscape의 수학적 표현
+
+Conrad Waddington (1957)이 epigenetic landscape를 비유적으로 그린 이래, 현대 시스템
+생물학은 이를 정량적으로 다룬다. 세포 상태를 high-dim gene expression vector로 두고,
+가능한 상태 공간의 quasi-potential landscape U(x) 추정:
+
+```
+dx/dt = -∇U(x) + noise        (Langevin equation)
+```
+
+골짜기 = attractor (세포 type), 능선 = unstable state (transition). Saez-Rodriguez,
+Klein, Wagner 등이 single-cell RNA-seq에서 추정 알고리즘 개발. **RNA velocity + CellRank**
+가 흐름을 시각화.
 
 ### 4-8. AI / ML 응용
 
@@ -758,6 +886,16 @@ UK Biobank·All of Us·CPTAC 같은 대규모 코호트가 기반.
 - **EMBL-EBI training** — multi-omics 모듈.
 - **iGEM** — 학생 합성생물학 대회, 시스템적 사고 훈련.
 - **NewLimit · Recursion · Cellarity** 블로그 — AI × systems의 frontier.
+
+### 8-6. 한국 시스템생물학
+
+- **KAIST 시스템생물학 연구실** — 조광현 lab (cancer systems biology, attractor
+  landscape), 김유식 lab.
+- **POSTECH** — Hyun-Seok Park 시스템생물학.
+- **KBSI**, **KRIBB** — 미생물 시스템생물학 (Sang-Yup Lee, KAIST + 한국 산업화).
+- **KAIST Sang Yup Lee lab** — 미생물 metabolic engineering의 세계적 그룹, *E. coli*
+  기반 1,4-butanediol·putrescine·putrescine·인공 amino acid 생산.
+- **KMS** (한국대사체학회), **KSBN** (한국시스템생물학회) — 연간 학회.
 
 ---
 

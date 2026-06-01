@@ -197,11 +197,83 @@ nav_order: 16
 | 예 | KRAS, EGFR, MYC, BRAF | TP53, RB1, APC, PTEN, BRCA1/2 |
 | Therapeutic | 직접 표적 (inhibitor) | 어려움 — 복원 약물 부재 |
 
+#### 3.3.1 주요 driver의 분자 기능
+
+**TP53 ("guardian of the genome")**:
+- 393 aa, 4-domain: N-term TAD - DBD (DNA-binding domain, residues 94-312) - tetramerization - C-term reg.
+- DBD에 변이 집중. **Hotspot codon: 175, 245, 248, 249, 273, 282** (모두 DBD). 248과 273은 DNA 직접 접촉 residue, 175와 245는 구조 안정성 residue.
+- 정상 기능: DNA damage → ATM/ATR → p53 phosphorylation/stabilization → *CDKN1A* (p21), *BAX*, *PUMA*, *GADD45* 전사 → cell cycle arrest 또는 apoptosis.
+- ~50% 전체 cancer에서 LOF — 단일 missense가 dominant-negative + gain-of-function (mutant aggregation).
+- 약물: MDM2 inhibitor (idasanutlin, AMG-232), p53 reactivator (APR-246/eprenetapopt) 임상 진행.
+
+**KRAS — small GTPase**:
+- 189 aa, switch I·II + P-loop. GTP-bound = active (RAF-MEK-ERK·PI3K-AKT 활성), GDP-bound = inactive.
+- **Hotspot: G12 (~80%), G13, Q61**. G12D > G12V > G12C > G12R 순으로 빈도. 모두 GTPase 활성 ↓ → 영구 GTP-bound → constitutive downstream signaling.
+- **G12C** (lung)에만 **sotorasib (Lumakras, 2021)**, **adagrasib (Krazati, 2022)** — covalent cysteine binder. G12D, Q61는 아직 약물 부족(MRTX1133 임상 진행).
+
+**EGFR — receptor tyrosine kinase**:
+- Exon 18-21이 kinase domain. **Hotspot: L858R (exon 21, ~40%) + exon 19 deletion (~45%, del E746-A750 등)** = "sensitizing mutation" — gefitinib·erlotinib·osimertinib에 반응.
+- **T790M (exon 20)** = "gatekeeper resistance" — 1st gen TKI에 저항, 3rd gen osimertinib에 감수.
+- **Exon 20 insertion** — 별도 저항 그룹, mobocertinib·amivantamab.
+- 한국 폐선암에서 EGFR mutation 빈도 ~50% (서양 15-20%) — 한국·일본·중국 동아시아 비흡연 여성에서 특히 높음.
+
+**PIK3CA — PI3K catalytic subunit p110α**:
+- 1068 aa, helical + kinase domain.
+- **Hotspot: E542K, E545K** (helical domain) + **H1047R** (kinase domain). 모두 kinase activity ↑ → PIP2 → PIP3 → AKT 활성.
+- Breast cancer ~30%, HR+/HER2−에서 가장 흔함. **Alpelisib (Piqray, 2019)** — PI3Kα selective inhibitor.
+
+**BRCA1/BRCA2 — HR repair**:
+- BRCA1 (1863 aa) — BRCT domain, E3 ligase. BRCA2 (3418 aa) — RAD51 binding (BRC repeats), ssDNA binding.
+- 두 단백질 모두 **homologous recombination** 의 RAD51 nucleofilament 형성에 필수.
+- Germline LOF (PTV) → 50-65% lifetime breast cancer risk (BRCA1), 40-55% (BRCA2). Ovarian 10-40%.
+- HR deficient → NHEJ·MMEJ 의존 → mutational signature SBS3, indel signature ID6/ID8.
+- **PARPi sensitivity (synthetic lethality)** — PARP1이 BER 차단되면 single-strand break → replication 시 DSB → BRCA-결손 세포는 HR 못 함 → cell death. **Olaparib (Lynparza, 2014), Niraparib, Rucaparib, Talazoparib**.
+
+**BRAF — RAF kinase**:
+- **V600E (kinase domain)** — 90% 이상 hotspot. melanoma ~50%, papillary thyroid 50%+, hairy-cell leukemia 100%, colorectal 10%.
+- **Vemurafenib (2011), Dabrafenib** + MEK inhibitor (trametinib) — combination 표준.
+
+**APC — Wnt pathway negative regulator**:
+- 2843 aa. β-catenin destruction complex 구성요소 (with Axin, GSK3β, CK1).
+- LOF → β-catenin 축적 → 핵 진입 → TCF/LEF 전사 → c-MYC, cyclin D1 induction.
+- *APC* germline truncating → **FAP (Familial Adenomatous Polyposis)** — 어린 나이부터 수백~수천 폴립, ~100% 대장암.
+- Sporadic colon cancer 80%+에서 somatic *APC* mutation.
+
 ### 3.4 Two-hit hypothesis — Knudson 1971
 
-Retinoblastoma 관찰: familial type은 어린 나이에 양쪽 눈에 발생, sporadic은 늦은 나이에 한쪽. Knudson은 — **2번의 hit (mutation events)이 모두 일어나야 한다**고 추론. Familial은 germline에서 first hit 보유 → second hit만 필요 → 일찍 발병. Sporadic은 두 hit 모두 somatic → 늦게, 한쪽만.
+**Alfred Knudson (1971, *PNAS*)** — Retinoblastoma 환자 48명의 발병 연령 분포를 통계 분석.
 
-이 logic이 **모든 tumor suppressor의 model**이 되었다. BRCA1, APC, PTEN 모두 같은 패턴.
+**관찰**:
+- **Familial RB**: 양안성(bilateral), 평균 발병 ~14개월, 다발성.
+- **Sporadic RB**: 단안성(unilateral), 평균 ~30개월, 한 종양.
+
+**추론**: RB이 한 세포에서 발생하려면 — **2번의 mutation event ("hit")이 같은 *RB1* locus의 양쪽 allele에 모두**. Familial은 모든 세포가 germline first hit 보유 → 한쪽 망막 세포에서 second somatic hit만 일어나도 RB → 양쪽 눈, 여러 병소, 빠른 발병. Sporadic은 두 hit 모두 somatic → 통계적으로 한쪽 눈에 한 종양.
+
+**검증**: 1986년 *RB1* gene cloning (Friend, Bookstein, Lee) → 양쪽 allele LOF 직접 확인.
+
+이 logic이 **모든 tumor suppressor의 model**이 되었다. *BRCA1/2*, *APC*, *PTEN*, *VHL*, *NF1*, *NF2* 모두 같은 패턴.
+
+> **Loss of Heterozygosity (LOH)**: second hit이 종종 — point mutation이 아니라 — heterozygous loss (whole chromosome loss + reduplication, mitotic recombination, focal deletion). 그래서 hereditary cancer patient의 종양은 germline mutation allele이 LOH로 homozygous 되는 경우가 흔하다.
+
+### 3.4.1 Vogelgram (1988-1990) — colorectal cancer adenoma-carcinoma sequence
+
+Bert Vogelstein이 **Fearon & Vogelstein 1990 *Cell*** ("A genetic model for colorectal tumorigenesis")에서 정리한 다단계 모델:
+
+```
+Normal epithelium
+  ↓ ( APC LOF — gatekeeper, Wnt 활성 )
+Hyperplastic → Early adenoma
+  ↓ ( KRAS G12D/G13D — proliferation 자극 )
+Intermediate adenoma
+  ↓ ( SMAD4/DCC loss — TGF-β 회피 )
+Late adenoma
+  ↓ ( TP53 LOF — apoptosis 회피 )
+Carcinoma in situ → Invasive carcinoma
+  ↓ ( additional genomic instability )
+Metastasis
+```
+
+각 단계가 — 환자의 식이·시간(~10-15년)에 따라 진행. 이 모델이 **screening colonoscopy의 분자적 정당화** — 가장 흔히 인용되는 cancer progression model.
 
 ### 3.5 변이의 종류
 
@@ -229,21 +301,24 @@ Retinoblastoma 관찰: familial type은 어린 나이에 양쪽 눈에 발생, s
 - **CN (Copy Number)** — 24+ signature (v3.3에서 추가)
 - **SV** — chromosomal signature
 
-**주요 SBS signature**:
+**주요 SBS signature — 분자 메커니즘별**:
 
-| Signature | 원인 | 종양 |
-|---|---|---|
-| **SBS1** | 5mC → T deamination, aging | 모든 cancer, age 비례 |
-| SBS2 | APOBEC (C → T) | bladder, breast, cervical |
-| **SBS3** | HRD (Homologous Recombination Deficiency), BRCA1/2 loss | breast, ovarian, pancreatic |
-| **SBS4** | tobacco smoking | lung, head/neck |
-| **SBS5** | clock-like, unknown | all |
-| **SBS6, 15, 26** | MMR deficiency | MSI-H tumors |
-| **SBS7a/b** | UV light | melanoma, skin |
-| SBS9 | POL η (SHM) | lymphoma |
-| **SBS13** | APOBEC (C → G) | bladder, breast |
-| SBS18 | ROS, MUTYH | colorectal |
-| SBS22 | aristolochic acid | urothelial (Asia) |
+| Signature | 분자 메커니즘 | 특징 trinucleotide | 종양 |
+|---|---|---|---|
+| **SBS1** | **5-methylcytosine spontaneous deamination → T at CpG**. 자발 deamination 속도가 일생 누적 → age-clock. | NCG → NTG | 모든 cancer, age 비례 (Alexandrov 2015 *Nat Genet*) |
+| SBS2 | **APOBEC3A/3B cytidine deaminase** — C → U → U-G mismatch repair에서 C → T. TpC motif. | TCW (W=A/T) | bladder, breast, cervical, head/neck |
+| **SBS3** | **HRD (BRCA1/2 loss)** — homologous recombination 결함 → NHEJ·MMEJ 의존 → 흩어진 C>G/T transversion + indel. PARPi sensitivity의 marker. | 전반적 dispersed | breast, ovarian, pancreatic, prostate (HBOC) |
+| **SBS4** | **Tobacco smoking** — **benzo[a]pyrene** (BaP) → BPDE → guanine N7 alkylation → G:C → T:A transversion. CpG context 약화. | C>A at GpG/GpC | lung adenocarcinoma, head/neck (흡연자) |
+| **SBS5** | Clock-like, mechanism 불명. 모든 조직 background. | 분산 | all |
+| **SBS6, 15, 21, 26** | **MMR deficiency** — *MLH1*, *MSH2*, *MSH6*, *PMS2* 결손. replication slippage 보정 실패. **Lynch syndrome**. | C>T at NpCpN | colorectal MSI-H, endometrial, gastric |
+| **SBS7a/b/c/d** | **UV light** — **cyclobutane pyrimidine dimer (CPD)** + 6-4 photoproduct at TT/CC. 잘못 복제 → C → T at TpC. | TT, TC | melanoma, BCC, SCC (피부) |
+| SBS9 | **POL η (TLS polymerase)** — SHM 중 hypermutation. | 가변 | lymphoma (B-cell) |
+| **SBS13** | **APOBEC3A/3B → C → G** (REV1 매개). SBS2와 짝. | TCW | bladder, breast |
+| SBS18 | **ROS·oxidative damage** (8-oxo-G → T). *MUTYH* 결손에서 강함. | C>A at GG | colorectal (MAP syndrome), neuroblastoma |
+| **SBS22** | **Aristolochic acid** (Asian herbal medicine) — N6-purine adduct → A>T. | T>A at CTG | urothelial, hepatocellular (대만·중국 herbal exposure) |
+| SBS24 | Aflatoxin B1 → G>T at TGG | TGG context | HCC (sub-Saharan Africa, 동남아) |
+| SBS35 | Platinum (cisplatin) | DNA adduct | post-chemo tumor |
+| SBS84/85 | **AID (Activation-Induced cytidine Deaminase)** — B cell SHM의 게놈 외 활성. | WRC | B-cell lymphoma |
 
 **분석 도구**:
 - **SigProfiler** (Alexandrov) — gold standard, COSMIC 표준
@@ -321,24 +396,73 @@ WES/WGS 분석에서 핵심 보정 변수:
 
 진화 분석은 **multi-region sequencing** 이 필요. **TRACERx (Swanton)** — 한 환자 NSCLC의 여러 부위 sequencing → spatial heterogeneity, parallel evolution 발견.
 
+#### 4.1.1 Clonal evolution의 대표 임상 사례
+
+- **AML — Ding et al. 2012 *Nature***: 8명의 AML 환자 진단 시 + 재발 시 WGS. 모든 환자가 진단 시 종양과 재발 시 종양이 **다른 dominant subclone**. Founding clone은 같지만 — chemotherapy가 minor subclone을 선택, 그것이 재발 시 majority가 되거나 / 진화 분기.
+- **CLL — Landau et al. 2013 *Cell***: 149 CLL 환자. *TP53*, *SF3B1*, *ATM*, *NOTCH1* subclonal driver가 시간 따라 dominant로 부상. Subclonal driver 존재 자체가 — clinical outcome 악화 예측.
+- **NSCLC — TRACERx (Jamal-Hanjani et al. 2017 *NEJM*)**: 100명, multi-region. *EGFR*은 clonal trunk, *PIK3CA·NF1·NFE2L2* 는 자주 subclonal. WGD가 trunk evolution의 핵심 사건. Parallel evolution (같은 gene에 다른 mutation이 다른 region에서) 흔함.
+- **Glioma — GLASS consortium (2019 *Nature*)**: 222명 primary + recurrence. IDH-mutant glioma의 재발이 *TP53*, *RB1*, *MYC* 등의 secondary driver 획득.
+- **Renal cell carcinoma — TRACERx Renal (Turajlic et al. 2018 *Cell*)**: 100명. ccRCC는 single founding event(*VHL* loss + 3p deletion) 후 punctuated SCNA → 진화 패턴이 metastasis potential 예측.
+
+#### 4.1.2 Liquid biopsy의 분자 정밀도
+
+| 응용 | 검출 한계 (VAF) | 기술 |
+|---|---|---|
+| Established tumor known mutation | 0.1-1% | standard NGS panel, ddPCR |
+| MRD (post-surgery) | 0.01-0.05% | **MAESTRO** (Parsons 2024), **Signatera** (tumor-informed personalized panel) |
+| MCED (asymptomatic) | <0.01% | methylation 기반 — **GRAIL Galleri**, **DELFI** (fragmentomics) |
+| CHIP discrimination | — | tumor-informed panel로만 가능 — clonal hematopoiesis 변이 제외 |
+
+**Methylation-based MCED 분자기전**: ctDNA fragment 끝의 짧은 sequence + **CpG methylation pattern**이 — tissue-of-origin signature를 보존. CCGA study (Liu et al. 2020 *Annals Oncol*)에서 GRAIL Galleri는 50+ cancer type에 대해 sensitivity ~52% (stage I-IV combined), specificity 99.5%, tissue-of-origin 정확도 ~89%.
+
+**Fragmentomics**: 정상 cfDNA는 nucleosome 위치를 반영한 ~167 bp + 다배수 fragment 분포. ctDNA는 chromatin이 종양에서 다르므로 — 짧은(<150 bp) fragment 비율 증가. DELFI (Cristiano 2019 *Nature*)가 이 패턴으로 cancer detection.
+
 ### 4.2 Chromothripsis와 Kataegis
 
-**Chromothripsis** (Stephens 2011) — 한 번의 catastrophic event에서 한 chromosome이 산산조각 → 재조립. 게놈에서 10-100+ 재배열, copy number alternation 특이 패턴(2-3 state oscillating).
+**Chromothripsis (Stephens et al. 2011 *Cell*)** — 한 번의 catastrophic event에서 한 chromosome (또는 chromosome 일부)이 수십~수백 조각으로 산산조각 → 무작위 재조립. **분자 트리거 가설**: micronucleus 형성 → mitosis 진행 중 micronucleus 안 DNA가 lagging → premature condensation → pulverization → reincorporation. Hatch & Hetzer 2015, Zhang 2015 *Nature*에서 직접 확인.
 
-**Kataegis** — 한 region에 APOBEC-매개 hypermutation cluster.
+**Genomic signature**:
+- 한 chromosome region에 10-수백 개 cluster된 재배열 (translocation, inversion, deletion).
+- Copy number가 **2-3 state로 oscillating** (정상 + 한 단계 deletion만 — 산산조각 후 일부만 재조립).
+- 결합 시 join 위치가 random — non-homologous end joining.
+- 전체 cancer ~2-3%에서 보임, **SHH-medulloblastoma·neuroblastoma의 ~30%**, **acral melanoma 25%**.
 
-이런 punctuated event들이 — 종양 진화의 "갑작스러운 비약"을 설명.
+**임상 사례**: chromothripsis가 *TP53* 결손과 동반 시 — *MDM2* + *CDK4* + *FRS2* amplification (12q region cluster) — sarcoma의 흔한 사건.
+
+**Kataegis (Nik-Zainal et al. 2012 *Cell*)** — "thunderstorm" — 한 작은 region (수십 kb~수 Mb)에 APOBEC-매개 hypermutation cluster. 대부분 TpCpW context, C→T or C→G. 종종 SV breakpoint 근처에서 발생 — APOBEC의 ssDNA 활성과 일치.
+
+**APOBEC family 분자기전**:
+- *APOBEC3A* (APOBEC3A), *APOBEC3B* — cytidine deaminase.
+- ssDNA에서 C → U deamination.
+- Replication fork stall, DSB end resection, R-loop에서 ssDNA 노출 → APOBEC 활성.
+- *APOBEC3B*는 nuclear, *APOBEC3A*는 nuclear+cytoplasm. 발현 자체가 일부 종양에서 dysregulated.
+
+이런 punctuated event들이 — 종양 진화의 "갑작스러운 비약"을 설명. Gradualism이 아니라 — 한 세대에 큰 변화.
 
 ### 4.3 Copy Number 변화
 
-- **Focal amplification** — small region 고배수 (HER2, MYC, CCND1, EGFR, MDM2)
-- **Broad amplification** — 한 chromosome arm
-- **Focal deletion** — CDKN2A, PTEN, RB1
-- **Loss of heterozygosity (LOH)** — copy-neutral loss 포함
-- **Chromosome-arm level** — 1q gain, 17p loss (TP53 위치)
-- **Whole-genome doubling (WGD)** — solid tumor의 ~30%
+- **Focal amplification** — small region 고배수:
+  - **HER2/ERBB2** (17q12) — breast (15-20%), gastric (20%). Amplicon 10-100 copy. Trastuzumab·pertuzumab·T-DM1·T-DXd 표적.
+  - **MYC** (8q24) — Burkitt lymphoma t(8;14), neuroblastoma (NMYC, 1p32, ~30%), prostate (~30% castration-resistant).
+  - **CCND1** (11q13) — mantle cell lymphoma t(11;14), breast 15%.
+  - **EGFR** (7p11) — GBM 50%+, NSCLC 일부.
+  - **MDM2** (12q15) — sarcoma (well-differentiated liposarcoma 95%), GBM, melanoma.
+  - **CDK4** (12q14) — sarcoma, melanoma. MDM2와 같은 amplicon 종종.
+- **Broad amplification** — 한 chromosome arm gain (예: trisomy 8 in AML).
+- **Focal deletion**:
+  - **CDKN2A/B** (9p21) — homozygous deletion in 30%+ GBM, melanoma 25%, urothelial.
+  - **PTEN** (10q23) — GBM, prostate, endometrial.
+  - **RB1** (13q14) — retinoblastoma, SCLC, sarcoma.
+  - **SMAD4** (18q21) — pancreatic 50%.
+- **Loss of heterozygosity (LOH)** — copy-neutral loss 포함 (uniparental disomy). BRCA1, MMR gene의 second hit.
+- **Chromosome-arm level** — 1q gain·17p loss (TP53 위치, 50%+ solid tumor)·8q gain (MYC)·10q loss (PTEN, GBM 90%+)·1p/19q codeletion (oligodendroglioma, 거의 100% diagnostic).
+- **Whole-genome doubling (WGD)** — solid tumor의 ~30%. Bielski 2018 *Nat Genet* — WGD 후 LOH 패턴 → punctuated event. **Cyclin E / CDK2 hyperactivation, cytokinesis failure, slippage** 가 분자 trigger.
 
-**도구**: GISTIC2 (cohort 수준 amp/del 발견), ASCAT, Battenberg, Facets (sample 수준 allele-specific).
+**도구**: 
+- **GISTIC2** — cohort 수준 amp/del 발견, recurrent peak 통계.
+- **ASCAT, Battenberg, FACETS, Sequenza, ASCETS** — sample 수준 allele-specific CN — BAF (B-allele frequency)와 LRR (log R ratio) 모두 사용.
+- **CNVkit, CONTRA** — exome 기반 CN.
+- **PURPLE** (Hartwig) — purity + ploidy + CN 통합.
 
 ### 4.4 Structural variant detection
 
@@ -346,13 +470,22 @@ WES/WGS 분석에서 핵심 보정 변수:
 - **Long-read (PacBio, ONT)** — SV 직접 sequencing
 - 도구: **Manta**, **DELLY**, **GRIDSS**, **SvABA**, **SVision** (deep learning)
 
-**임상 fusion gene 발견**:
-- BCR-ABL (CML)
-- EML4-ALK (NSCLC, ~5%) → crizotinib, alectinib
-- TMPRSS2-ERG (prostate, ~50%)
-- ETV6-NTRK3, others (NTRK fusion) → larotrectinib
-- FGFR fusion (cholangio, urothelial)
-- RET fusion → selpercatinib
+**임상 fusion gene — 분자 메커니즘**:
+
+| Fusion | 종양 | 분자 mechanism | 표적 약물 |
+|---|---|---|---|
+| **BCR-ABL** t(9;22) "Philadelphia chromosome" | CML 95%, 일부 ALL | BCR의 oligomerization domain + ABL kinase의 dimerization → constitutive kinase 활성 (p210 또는 p190 isoform) | Imatinib (1st), Dasatinib·Nilotinib (2nd), Ponatinib (3rd, T315I 극복) |
+| **EML4-ALK** inv(2)(p21p23) | NSCLC ~5% | EML4 coiled-coil → ALK kinase dimerization → constitutive activation | Crizotinib (1st), Alectinib·Brigatinib (2nd), Lorlatinib (3rd) |
+| **ROS1 fusion** | NSCLC ~1-2% | ROS1 RTK dimerization | Crizotinib, Entrectinib, Repotrectinib |
+| **TMPRSS2-ERG** del(21)(q22.2q22.3) | Prostate ~50% | AR-responsive TMPRSS2 promoter가 ERG (ETS TF) 발현 driver — androgen 자극 시 ERG ↑ | — (직접 약물 부재, AR axis 표적) |
+| **PML-RARA** t(15;17) | APL (acute promyelocytic leukemia) | PML의 RING domain + RARA → 비정상 retinoid signaling, granulocytic 분화 정지 | ATRA (all-trans retinoic acid) + ATO (arsenic trioxide) — APL은 90%+ cure |
+| **NPM1-ALK** t(2;5) | ALCL (anaplastic large cell lymphoma) | NPM1 oligomerization + ALK | Crizotinib |
+| **ETV6-NTRK3, TPM3-NTRK1, others (NTRK fusion)** | tumor-agnostic ~1% (infantile fibrosarcoma 90%+) | NTRK kinase dimerization | **Larotrectinib (2018, first tumor-agnostic)** , Entrectinib |
+| **FGFR fusion** (FGFR3-TACC3, FGFR2-BICC1) | Cholangiocarcinoma 10-15%, urothelial | FGFR kinase dimerization | Pemigatinib, Infigratinib, Erdafitinib |
+| **RET fusion** (KIF5B-RET, CCDC6-RET) | NSCLC 1-2%, papillary thyroid 10-20% | RET kinase dimerization | Selpercatinib (Retevmo, 2020), Pralsetinib |
+| **MYC translocation** (IGH-MYC) t(8;14) | Burkitt lymphoma | IGH enhancer가 MYC 발현 driver — Ig class switch 사고 | — (직접 표적 부재) |
+| **BCL2 translocation** (IGH-BCL2) t(14;18) | Follicular lymphoma | IGH가 anti-apoptotic BCL2 발현 driver | Venetoclax (BCL2 inhibitor) |
+| **MLL/KMT2A rearrangement** | infant AML, t-AML | MLL N-term + various partner → 발달 gene 비정상 활성 | Menin inhibitor (revumenib, 2024 승인) |
 
 ### 4.5 Mutation calling — somatic variant 검출
 
@@ -447,12 +580,42 @@ clinical interpretation (OncoKB, CIViC)
 
 ### 4.9 Tumor Microenvironment (TME) — 게놈 외 layer
 
-- **Immune contexture** — CD8+ T cell density, exhaustion state, Treg
-- **CAF (Cancer-Associated Fibroblast)** — heterogeneous, supportive vs antagonistic
-- **Endothelial cells, vasculature** — angiogenesis
-- **ECM** — stiffness, hyaluronic acid (pancreatic 특히)
-- **Spatial 분석** — Visium, Xenium으로 immune-tumor interface 직접 시각화
-- **Tertiary lymphoid structure (TLS)** — favorable prognostic marker
+**1. Immune contexture**:
+- **CD8+ T cell density·distribution** — Galon et al. 2006 *Science* "Immunoscore" — center of tumor + invasive margin의 CD3+/CD8+ density가 stage·grade보다 강한 colorectal 예후 인자.
+- **Exhaustion state** — *PDCD1*+ *HAVCR2*+ *LAG3*+ TOX+ → 활성 회복 어려움 (앞서 single-cell 페이지).
+- **Treg infiltration** — FOXP3+ density. tumor antigen tolerance 유지. Treg high → 면역치료 반응 ↓.
+- **TIL clonality (TCR-seq)** — 종양 내 expanded clone이 antigen-specific 가능성. Bystander vs reactive 구분.
+- **MAIT, γδ T, ILC** — 새로 주목.
+
+**2. CAF (Cancer-Associated Fibroblast) — heterogeneous spectrum**:
+- **myCAF** (myofibroblastic, *ACTA2*+ *POSTN*+ *MMP11*+) — collagen·ECM 생산, TGF-β 신호.
+- **iCAF** (inflammatory, *IL6*+ *CXCL1*+ *CXCL12*+) — cytokine 분비, immune recruit.
+- **apCAF** (antigen-presenting, *CD74*+ *MHC-II*+) — Treg induction 가능성 (췌장암).
+- Elyada et al. 2019 *Cancer Discov*, Dominguez et al. 2020 *Cancer Discov* — pancreatic CAF heterogeneity 정립.
+
+**3. Endothelial cells, vasculature — angiogenesis**:
+- VEGF-A·B·C (gene *VEGFA*) → VEGFR2 (KDR) → tumor neovascularization. **Bevacizumab (Avastin, 2004)** — first anti-angiogenic.
+- Tip cell vs stalk cell, lymphangiogenesis VEGF-C → VEGFR3.
+
+**4. ECM (Extracellular Matrix)**:
+- **Hyaluronic acid (HA)** — pancreatic ductal adenocarcinoma (PDAC)에 매우 풍부 → high interstitial pressure → drug delivery 방해. PEGPH20 (hyaluronidase) 임상 시도.
+- **Collagen crosslinking** (LOX, LOXL2) — tissue stiffness ↑ → mechano-signaling → invasion 촉진.
+- **Integrin signaling** — α5β1, αvβ3 등.
+
+**5. MDSC (Myeloid-Derived Suppressor Cell)**:
+- Granulocytic (G-MDSC: *CD11B*+ *LY6G*+ in mouse, *CD15*+ *CD33*+ in human) vs Monocytic (M-MDSC: *LY6C*+ in mouse, *CD14*+ *HLA-DR*low in human).
+- ARG1 (arginine 고갈), iNOS (NO 생성), ROS — T cell 억제.
+
+**6. TAM (Tumor-Associated Macrophage)**:
+- M1-like (proinflammatory) vs M2-like (immunosuppressive, *MRC1*/CD206+, *CD163*+, *ARG1*+) — 종양에서 M2-skewed 우세.
+- CSF1R inhibitor (pexidartinib, 2019 TGCT 승인) — TAM 표적.
+
+**7. Spatial 분석** — Visium, Xenium, CosMx로 immune-tumor interface 직접 시각화. **Cell2location, RCTD** 로 spot-level deconvolution.
+
+**8. Tertiary Lymphoid Structure (TLS)** — favorable prognostic:
+- B cell follicle (CD20+, CXCR5+) + T cell zone (CD3+) + HEV (high endothelial venule, MECA-79+) 구성.
+- DC-LAMP+ mature DC.
+- TLS 존재 → anti-PD-1 반응 강력 예측 (Helmink 2020 *Nature*, Cabrita 2020 *Nature*, Petitprez 2020 *Nature* — melanoma, sarcoma, RCC).
 
 ### 4.10 Treatment context — 게놈 정보의 임상 적용
 
@@ -476,27 +639,79 @@ clinical interpretation (OncoKB, CIViC)
 
 두 유전자가 동시에 결손되었을 때만 lethal — **PARP1/2 inhibitor + BRCA mutation** 이 paradigm.
 
-원리: BRCA loss → HR deficient → 다른 repair 경로(BER, NHEJ) 의존. PARPi가 BER 차단 → cell death.
+**분자 원리**:
+```
+정상 세포:
+  Replication 중 single-strand break (SSB) 발생 (매일 ~10,000 SSB/cell)
+    ↓ PARP1이 SSB 감지 → PAR (poly-ADP-ribose) 부착 → BER (base excision repair) 활성
+  SSB 미수복 시 → replication fork 충돌 → DSB (double-strand break)
+    ↓ HR (homologous recombination) — BRCA1/RAD51 mediated → 정확 복구
 
-**PARP inhibitor**:
-- Olaparib (Lynparza, 2014)
-- Rucaparib, Niraparib, Talazoparib
-- 적응증 확대: ovarian → breast → prostate → pancreatic
-- HRD score (genome-wide HR deficiency) — BRCA 외 환자도 식별
+BRCA1/2 결손 세포 + PARPi:
+  SSB 발생 → PARPi가 PARP1 trap (PARP1이 DNA에 잡힌 채로 stuck)
+    ↓ Replication fork 충돌 → DSB
+    ↓ HR 결손 → DSB 복구 못 → genomic catastrophe → cell death
+```
+PARP1은 PARP catalytic activity 차단 + DNA trapping의 두 mechanism. **Talazoparib** > olaparib > niraparib > rucaparib 순으로 trapping potency 높음.
 
-기타 synthetic lethal:
-- WEE1 inhibitor + TP53 mutation
-- ATR inhibitor + ATM loss
-- SMARCA2 + SMARCA4 loss (SWI/SNF)
+**PARP inhibitor 임상 데이터**:
 
-#### 4.10.3 Resistance mechanism
+| Drug | 승인 | 적응증 | 핵심 trial |
+|---|---|---|---|
+| **Olaparib** (Lynparza, AstraZeneca) | 2014 | germline BRCA-mut ovarian | SOLO-1, SOLO-2 |
+| | 2018 | germline BRCA-mut breast (HER2−) | OlympiAD |
+| | 2019 | germline BRCA-mut pancreatic | POLO |
+| | 2020 | HRR-mut metastatic CRPC | PROfound |
+| **Rucaparib** (Rubraca) | 2016 | BRCA-mut ovarian | ARIEL3 |
+| **Niraparib** (Zejula) | 2017 | ovarian maintenance | NOVA |
+| **Talazoparib** (Talzenna) | 2018 | germline BRCA-mut breast | EMBRACA |
 
-- **Secondary mutation** — EGFR T790M (gefitinib resistance) → osimertinib
-- **MET amplification** — bypass signaling
-- **Lineage switching** — NSCLC adeno → small cell (RB1 + TP53 loss)
-- **Phenotypic plasticity** — EMT, drug-tolerant persister
-- **Pharmacokinetic** — efflux pump
-- **Microenvironment-mediated**
+**HRD score** — genome-wide HR deficiency proxy. 3 component:
+- **LOH (Loss of Heterozygosity)** — telomeric LOH ≥ 15Mb 수
+- **TAI (Telomeric Allelic Imbalance)** — chromosome end imbalance
+- **LST (Large-scale State Transition)** — chromosome arm boundary CN 변화
+3 score sum ≥ 42가 HRD-positive (Myriad myChoice). BRCA-mut 외 환자에서도 PARPi sensitivity 예측.
+
+**기타 synthetic lethal**:
+- **WEE1 inhibitor (adavosertib) + TP53 mutation** — G1 checkpoint loss → G2 checkpoint(WEE1 매개) 의존성 ↑.
+- **ATR inhibitor (ceralasertib, elimusertib) + ATM loss** — replication stress checkpoint 양손 차단.
+- **SMARCA2 + SMARCA4 loss (SWI/SNF complex)** — paralog redundancy. SMARCA4-null cancer에서 SMARCA2 inhibitor 임상 (rhabdoid tumor).
+- **PRMT5 + MTAP deletion** — methylthioadenosine 누적 → PRMT5 dependency ↑. 9p21 deletion 환자.
+- **WRN helicase + MSI-H** — MSI tumor가 WRN에 의존. WRN inhibitor 임상 진행.
+- **KRAS G12C + SHP2 inhibitor** — RAS reactivation cycle 차단.
+- **EZH2 inhibitor + ARID1A loss** (ovarian clear cell) — SWI/SNF·polycomb antagonism.
+
+#### 4.10.3 Resistance mechanism — 분자 사례
+
+**1. Secondary mutation (gatekeeper)**:
+- **EGFR T790M** — 1st gen TKI (gefitinib, erlotinib) 사용 환자 60% 재발 시 검출. 790 threonine → methionine으로 large side chain → ATP-binding pocket의 affinity 회복 → drug 무력화. **Osimertinib** (3rd gen) covalent C797 binding으로 극복.
+- **EGFR C797S** — osimertinib 저항. C797이 covalent binding site이므로 — Ser 치환 시 약물 결합 불가. 차세대 약물 개발 중.
+- **ABL T315I** (imatinib resistance in CML) — gatekeeper threonine → isoleucine. **Ponatinib** (3rd gen)로 극복.
+
+**2. Bypass signaling**:
+- **MET amplification** (EGFR-TKI 저항의 ~20%) — MET-RTK가 ERBB3 dimerization 통해 downstream PI3K-AKT signaling 회복. Osimertinib + savolitinib combination.
+- **HER2 amplification** — EGFR pathway bypass.
+- **KRAS amplification or new mutation** — downstream bypass.
+
+**3. Lineage switching (phenotypic plasticity)**:
+- **NSCLC adenocarcinoma → small cell transformation**: EGFR-TKI 또는 osimertinib 치료 중 ~5-15%에서 — adenocarcinoma가 neuroendocrine small cell 표현형으로 전환. *RB1* + *TP53* double loss가 필요조건. EGFR mutation은 유지하지만 — small cell phenotype은 EGFR 의존성 잃음 → TKI 무효. Chemotherapy(etoposide + platinum)로 변경.
+- **AR-driven prostate cancer → AR-null neuroendocrine prostate cancer (NEPC)** — enzalutamide·abiraterone 저항. *RB1*/*TP53* loss + chromatin reprogramming.
+
+**4. Drug-tolerant persister (DTP)** — 변이 없이 약물 견디는 cell state. KDM6A/B histone demethylase 활성, GPX4 dependency (ferroptosis-sensitive). 일부 약물 중단 시 회복 → DTP는 reservoir.
+
+**5. EMT (Epithelial-Mesenchymal Transition)**:
+- E-cadherin loss + Vimentin gain + ZEB1/2, SNAI1/2, TWIST1 induction.
+- Stem-like 표현형, drug efflux pump 증가, invasion·metastasis.
+
+**6. Pharmacokinetic resistance**:
+- **MDR1 (*ABCB1*) P-glycoprotein** — multi-drug efflux pump.
+- **BCRP (*ABCG2*), MRP (*ABCC1*)** — 다른 ABC family.
+- Cytochrome P450 (CYP3A4 등) induction.
+
+**7. TME-mediated**:
+- CAF (cancer-associated fibroblast)이 분비하는 HGF·FGF로 RTK 활성 회복.
+- ECM-mediated integrin signaling으로 anoikis 회피.
+- Hypoxia + HIF1α → resistance gene 발현.
 
 #### 4.10.4 면역치료 게놈 biomarker
 
@@ -512,14 +727,27 @@ clinical interpretation (OncoKB, CIViC)
 
 ### 4.11 Pan-cancer 분석
 
-**PCAWG (2020, Nature 27편 묶음)** 의 발견:
-- WGS에서 평균 4-5개 driver per tumor — exome에서 보다 많이
-- non-coding driver (TERT promoter 등) 확인
-- 47 distinct mutational signature
-- WGD가 종양 진화의 주요 event
-- chromothripsis 흔함 (전체의 22%, 일부 type에서 50%+)
+**TCGA (The Cancer Genome Atlas, 2005-2018, NCI + NHGRI)**:
+- **11,000+ 환자, 33 cancer type** (BRCA breast, LUAD lung adeno, COAD colon, GBM glioblastoma, ...)
+- 측정: WES + RNA-seq + miRNA + methylation 450K array + RPPA (protein) + copy number array + 일부 WGS
+- 총 **2.5 PB 데이터** 공개 (GDC, Genomic Data Commons)
+- Pan-Cancer Atlas (2018) — 27편 *Cell* 묶음 — cancer type 횡단 통합 분석
 
-**Pan-cancer atlas**: TCGA Pan-Cancer Initiative (33 cancer type 통합 분석), cBioPortal에서 인터랙티브 탐색.
+**PCAWG (Pan-Cancer Analysis of Whole Genomes, 2020 *Nature* 27편 묶음)**:
+- **2,658 환자 WGS** + matched normal — TCGA + ICGC 통합.
+- WGS에서 평균 4-5개 driver per tumor (exome에서 보던 것보다 많이) — non-coding driver 발견 덕분.
+- **Non-coding driver**: *TERT* promoter (chr5 1,295,228-1,295,250) C→T mutation in 71% melanoma, 50%+ glioblastoma — 두 hotspot C228T·C250T가 ETS family transcription factor binding 생성 → TERT 전사 ↑ → replicative immortality.
+- **47 distinct mutational signature** (SBS, DBS, ID, SV) catalogued in COSMIC v3.
+- **WGD (Whole Genome Doubling)** — 전체 solid tumor의 ~30%에서 검출, 종양 진화의 주요 punctuated event. Bielski et al. 2018 *Nat Genet* — WGD 후 LOH 패턴이 unique mutational footprint 남김.
+- **Chromothripsis** 흔함 (전체의 22%, SHH-medulloblastoma·neuroblastoma 50%+, acral melanoma 25%).
+- **Kataegis** 13% 전체.
+- 평균 종양 게놈에 ~4-5 fusion event, ~1 large SV.
+
+**Pan-cancer atlas**: TCGA Pan-Cancer Initiative (33 cancer type 통합), cBioPortal (MSKCC + Dana-Farber 운영)에서 인터랙티브 탐색 — clinician 친화적 UI로 변이 시각화.
+
+**MSK-IMPACT (Memorial Sloan Kettering)**: 50,000+ 환자 임상 panel (505 cancer gene). 임상 결정에 routine 사용 — clinical actionability의 real-world reference.
+
+**AACR Project GENIE**: 100,000+ 환자 multi-institution panel data — clinical outcome 연계 RWE (real-world evidence).
 
 ### 4.12 AI in cancer genomics
 
@@ -533,6 +761,8 @@ clinical interpretation (OncoKB, CIViC)
 | **PrimateAI-3D** (Gao 2023) | primate-trained | missense |
 | **CADD, REVEL** | 전통 score combiners | 다양 |
 | **SpliceAI** (Jaganathan 2019) | DL splice prediction | splicing |
+
+> **AlphaMissense** (Cheng et al. 2023 *Science*) — Google DeepMind. AlphaFold backbone에 weak supervision (human + primate variant frequency) + protein language model (MSA + structural context) 결합. **71M missense variant (전체 19,233 human gene의 가능한 모든 missense)** 에 대해 pathogenicity score 출력. ClinVar benchmark에서 AUC ~0.94. 32% likely pathogenic, 57% likely benign 분류. 발표와 동시 — public release로 임상 variant interpretation에 빠르게 적용.
 
 #### 4.12.2 Histology AI
 
@@ -551,10 +781,21 @@ clinical interpretation (OncoKB, CIViC)
 
 ### 4.13 한국 암유전체
 
-- **K-MASTER** — 한국형 cancer precision medicine cohort
-- **KOGES** — Korean Genome Epidemiology Study (배경)
-- 한국인 cancer panel — Onconext, Selumetinib panel 등
-- 한국인 특이 발암 요인 — 위암 H. pylori, B형 간염, 한국 폐선암 EGFR mutation 빈도 높음 (~50% vs 서양 15%)
+- **K-MASTER** — 한국형 cancer precision medicine cohort, ~1만 환자 panel sequencing + 매칭 trial
+- **KOGES** — Korean Genome Epidemiology Study (germline 배경, 21만명)
+- **KCDB (Korea Cancer Big Data Platform)** — 임상-유전체 통합
+- **KOMERI** — 한국임상의학연구소 분자진단 panel
+- **OncoPro / OncoSeq** — 한국형 다중 driver panel
+- **한국인 cancer cell line atlas** — KCLB (한국세포주은행) + 분석
+- 한국인 cancer panel — Onconext, Caris(국내 배포), FoundationOne(국내 보험 일부) 등
+- **Severance 종양 cohort**, **삼성서울 cancer genome cohort**, **서울대병원 K-MASTER 코어**
+
+> **한국인 특이 발암 요인 & 변이 spectrum**:
+> - 위암: *H. pylori* CagA+ 균주가 chronic inflammation 유도, ~80% 한국 위암과 연관. **EBV-associated gastric cancer**도 ~10% — *PIK3CA* mutation, PD-L1 amplification, methylator phenotype.
+> - 폐선암 EGFR mutation 빈도 ~50% (서양 15-20%) — 비흡연 여성에서 80% 이상. *EGFR* exon 19 deletion, L858R이 dominant.
+> - 간암(HCC): B형 간염 (HBV) integration 후 chronic inflammation — *TERT promoter*, *TP53*, *CTNNB1* mutation 패턴. 한국 HCC의 70%는 HBV 연관(서양은 HCV 또는 NASH 우세).
+> - **Aristolochic acid signature (SBS22)**: 한방 약재(*Aristolochia*) 노출 → urothelial·HCC mutation. 대만·중국에서 강하고, 한국도 일부 관찰.
+> - 자궁경부암 HPV 연관 — 한국 women 자궁경부암 dramatic 감소(HPV 백신 + screening) — 게놈학적으로 HPV integration 위치·copy number 분석.
 
 ### 4.14 임상 자원
 

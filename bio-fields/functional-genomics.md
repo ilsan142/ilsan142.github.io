@@ -90,6 +90,19 @@ DNA 서열만으로는 *대부분의 영역* 이 무엇을 하는지 알 수 없
 - **Phase 3 (2017-2020)**: cCRE (candidate Cis-Regulatory Element) 카탈로그 — 약 100만 개 식별. SCREEN portal.
 - **Phase 4 (2020-)**: 단일세포 차원, perturbation 통합.
 
+##### ENCODE Phase 3 (2020) 핵심 수치
+
+- 1,635개 cell type/tissue 실험, 4 organism (인간·생쥐·웜·파리).
+- **926,535 인간 cCRE**, **339,815 마우스 cCRE**.
+- cCRE 분류: PLS (promoter-like, ~34k), pELS (proximal enhancer-like), dELS (distal enhancer-like, ~720k), CTCF-only, DNase-only.
+- ChIP-seq: 1,810 TF / histone target × 다양 세포 = ~14,000 experiments.
+
+##### Roadmap Epigenomics
+
+- 111 *reference epigenome* (정상 1차 조직·세포 위주).
+- 각 reference에 6+ core mark (H3K4me1/3, H3K27me3, H3K36me3, H3K9me3, H3K27ac) + DNase + WGBS + RNA-seq.
+- chromHMM 18-state segmentation 전체 제공.
+
 핵심 가치 (논쟁과 별개로):
 
 - 모든 데이터·도구 *공개*.
@@ -120,6 +133,18 @@ DNA 자체에 있는 *조절 시그널* — *cis* 는 "같은 분자 위에 (= �
 
 TATA-box를 가진 promoter는 ~10-20%. CpG island promoter (인간 ~70%)는 TATA가 없는 대신 *broad initiation* 패턴.
 
+##### Pol II 전사 시작의 분자 단계
+
+1. **Pre-initiation complex (PIC) 조립** — TFIID (TBP + TAF1-13)가 TATA-box 또는 INR (Initiator)에 결합 → TFIIA, TFIIB, RNA Pol II + TFIIF 모집 → TFIIE, TFIIH (XPB·XPD helicase + CDK7 kinase) 가입.
+2. **Promoter melting** — TFIIH의 XPB가 ATP 가수분해로 DNA 11-15 bp 풀기 (transcription bubble).
+3. **Abortive initiation** — 처음 ~10 nt RNA를 *반복* 제작 후 폐기 (~10-15회).
+4. **Promoter escape** — TFIIH CDK7이 Pol II CTD의 Ser5를 인산화 → general factor 해리 → elongation 시작.
+5. **Promoter-proximal pausing** — Pol II가 TSS +30~+60 bp에서 *멈춤* (DSIF, NELF). 인간 *대부분* 유전자가 이 단계에서 paused 상태로 대기.
+6. **Pause release** — P-TEFb (CDK9-CyclinT)이 DSIF·NELF·Pol II Ser2 인산화 → productive elongation.
+
+{: .note }
+> **MYC oncogene과 P-TEFb** — MYC가 promoter에 결합한 Pol II의 pause release를 *직접* 가속한다 (Rahl 2010 *Cell*). 이것이 MYC의 광범위한 transcriptional amplifier 역할의 분자 기반.
+
 #### Enhancer (인핸서)
 
 거리에 상관 없이 (수십 kb ~ 1 Mb), 방향에 상관 없이 표적 유전자 발현을 *증가* 시키는 cis-element.
@@ -147,6 +172,21 @@ TATA-box를 가진 promoter는 ~10-20%. CpG island promoter (인간 ~70%)는 TAT
 - *세포 정체성(cell identity)* 결정 유전자에서 풍부.
 - 암세포는 oncogene 위에 SE를 가짐 → **BRD4 inhibitor (JQ1)** 가 표적.
 
+##### Pluripotency super-enhancer — 구체 예
+
+배아줄기세포(ESC)의 SE는 **OCT4 (POU5F1)·SOX2·NANOG·KLF4** 가 cluster로 결합. 핵심 표적: *NANOG*, *ESRRB*, *MYC*, *PRDM14*. OCT4-SOX2 heterodimer는 *CATTTGCATAACAATGG* (composite motif) 에 결합 — 단독 모티프보다 ~100배 강한 affinity. Whyte 2013 *Cell* 에서 인간 ESC SE 카탈로그 발표.
+
+##### BRD4·MED1·LLPS
+
+SE에 BRD4 (acetyl-lysine reader, BD1·BD2 bromodomain), MED1 (Mediator subunit), Pol II가 *liquid condensate* 형성 (Sabari 2018 *Science*; Cho 2018 *Science*). JQ1 (BET inhibitor, +1 µM)이 BRD4-acetyl 결합 차단 → condensate 와해 → SE 의존 유전자 발현 급락. MYC-driven 림프종(BL, MM, DLBCL)에서 효과.
+
+#### 인핸서-프로모터 통신의 분자 메커니즘
+
+- **TF cluster + Mediator (26 subunit)** 가 enhancer에 결합 → Mediator의 tail module이 Pol II CTD에 직접 contact.
+- **Cohesin (SMC1A/SMC3/STAG1/2/RAD21)** 가 enhancer-promoter loop 안정화. CTCF가 boundary.
+- **eRNA**: enhancer가 양방향 짧은 RNA 전사 (CAGE로 검출). NELF·negative elongation 인자 해제에 기여 (Schaukowitch 2014). 대표 사례: *NRIP1* enhancer에서 ERα-dependent eRNA가 PRR loading 가속.
+- **Promoter-proximal pause release** 가 enhancer 효과의 주요 출력 — *발현량* 보다 *pause 해제 속도* 의 차이가 본질.
+
 ### 3.2 전사인자 (Transcription Factor, TF)
 
 DNA *특정 서열* 에 결합해 전사를 조절하는 단백질.
@@ -161,6 +201,24 @@ DNA *특정 서열* 에 결합해 전사를 조절하는 단백질.
 | **Forkhead** | winged helix | FOXP3, FOXA1 |
 | **T-box** | T-domain | TBX5, EOMES |
 | **ETS** | ETS domain | ELK1, ERG |
+
+#### 대표 TF의 motif와 발생학적 역할
+
+| TF | Motif (consensus) | 핵심 역할 |
+|---|---|---|
+| **OCT4 (POU5F1)** | ATGCAAAT (POU) / 합성 OCT-SOX (CATTTGCATAACAATGG) | pluripotency — Yamanaka factor |
+| **SOX2** | (A/T)(A/T)CAA(A/T)G | NSC·pluripotency |
+| **NANOG** | TAAT(G/T)(G/T) | pluripotency 유지 |
+| **MYC / MAX** | CACGTG (E-box) | 세포 증식·대사 |
+| **p53 (TP53)** | RRRCWWGYYY (×2 half-site) | DNA damage response |
+| **NF-κB (RELA·p50)** | GGGRNNYYCC | 염증·면역 |
+| **GATA1/2/3** | (A/T)GATA(A/G) | 조혈·림프계 |
+| **PAX6** | TCACGCWTSA | eye·신경 발달 |
+| **HOXA9·HOXB4** | TAATTA core | hematopoietic stem cell, AML |
+| **FOXA1/2** ("pioneer") | TGTTTAC | liver·전립선, 닫힌 chromatin 진입 |
+| **CTCF** | CCGCGNGGNGGCAG (19 bp) | insulator·TAD boundary |
+| **AR (Androgen receptor)** | AGAACA(N)3TGTTCT (palindrome) | 전립선암 driver |
+| **ER (Estrogen receptor)** | AGGTCAnnnTGACCT (ERE) | 유방암 |
 
 #### Binding motif
 
@@ -204,6 +262,20 @@ Manhattan plot: x = 게놈 위치, y = -log10(p)
 - **Genome-wide significance threshold**: p < 5×10⁻⁸ (Bonferroni, 약 1M independent tests).
 - **Suggestive threshold**: p < 1×10⁻⁵.
 
+##### GWAS Power 직관
+
+표본 크기 N, allele frequency p, effect size β 에서 power ≈ Φ((Z_α/2 + |β|√(2p(1-p)N)) / √var). 실용 근사:
+
+| N (case+control) | MAF | OR | Power (p < 5×10⁻⁸) |
+|---|---|---|---|
+| 5,000 | 0.20 | 1.5 | ~50% |
+| 20,000 | 0.20 | 1.2 | ~90% |
+| 100,000 | 0.05 | 1.1 | ~80% |
+| 500,000 | 0.01 | 1.1 | ~95% |
+| 500,000 | 0.001 | 2.0 | ~40% (rare variant — burden test 권장) |
+
+따라서 *흔한 변이 작은 효과* 는 큰 N (UK Biobank, FinnGen 단위), *드문 변이* 는 WES + burden test (REGENIE, SAIGE-GENE+).
+
 #### 시각화
 
 - **Manhattan plot**: 각 chromosome 색깔 다르게, 점 = SNP. 봉우리 = 연관 hit.
@@ -216,6 +288,24 @@ Manhattan plot: x = 게놈 위치, y = -log10(p)
 - **Population stratification**: 인종이 cases·controls에 불균등 분포면 *가짜 양성*. PC 보정 필수.
 - **Winner's curse**: 처음 발견 시 효과 크기 과대 추정. replication 코호트에서 보통 작아진다.
 - **Polygenicity**: 한 형질에 *수천 개* SNP가 작은 효과씩 기여. *Omnigenic model* (Boyle et al. 2017) — 모든 발현 유전자가 영향.
+
+#### 대표 GWAS 발견 — 분자 메커니즘까지
+
+| 형질 | 대표 hit | 메커니즘 |
+|---|---|---|
+| **T2D** | *TCF7L2* intron rs7903146 | 췌장 β cell의 Wnt 신호. risk allele → 인슐린 분비 ↓. 가장 강한 비-드문 T2D risk variant (OR ~1.4). |
+| **신장 (height)** | *HMGA2* rs1042725, *GDF5* | 폴리제닉. GIANT consortium (n>700k) — ~12,000 SNP가 신장 분산의 ~40% 설명. |
+| **LDL-c / 심혈관** | *PCSK9* LoF (R46L, Y142X 등) | PCSK9이 LDLR 분해 촉진 → LoF → LDLR ↑ → LDL ↓ → MI 위험 ↓ 88% (Cohen 2006 *NEJM*). evolocumab·alirocumab·inclisiran 표적. |
+| **조현병** | MHC region (chr6p21), *C4A* | C4A copy/expression ↑ → synaptic pruning 과다 (Sekar 2016 *Nature*). |
+| **알츠하이머** | *APOE* ε4 (Cys112Arg, Cys158Arg) | β-amyloid clearance ↓. ε4/ε4 동형접합 시 위험 ~12배. |
+| **크론병 / IBD** | *NOD2* (R702W, G908R, 3020insC) | 세포내 박테리아 펩티도글리칸 인식 결손 → 점막 면역 이상. |
+| **AMD (황반변성)** | *CFH* Y402H | 보체 H factor 기능 변화 → 망막 면역 조절. 최초 GWAS hit (2005). |
+| **루푸스 (SLE)** | *STAT4*, *IRF5* | type I IFN signaling. |
+| **유방암** | *FGFR2* intron rs2981582 | enhancer 변이가 *FGFR2* 발현 ↑. |
+
+#### COJO·conditional analysis
+
+GWAS hit locus 안에 *독립적인 신호가 여러 개* 있는지 확인. **GCTA-COJO** (Yang 2012) — summary stats만으로 다중 신호 분리. *APOC1-APOE* locus는 알츠하이머에서 *최소 3개* 독립 신호.
 
 #### Fine-mapping
 
@@ -245,6 +335,18 @@ GWAS hit 영역에서 *진짜 causal* 변이를 좁히는 단계.
 - **trans-QTL**: 다른 chromosome 또는 멀리. *간접* — 보통 TF나 신호전달을 통해.
 
 GTEx (49 tissue), eQTLGen (혈액 전사체 메타분석 32k), CommonMind (뇌) — 주요 자원.
+
+##### GTEx v8 수치
+
+- 838 donors, 17,382 RNA-seq sample, 49 tissue (skin·blood·brain 13 subregion 등).
+- *cis-eQTL* (TSS ± 1 Mb) — protein-coding 유전자의 약 95%가 적어도 한 조직에서 cis-eQTL 보유.
+- *sQTL* — 약 9-10k 유전자에서 splicing-affecting variant 발견.
+- 조직 특이성: 약 50%의 eQTL은 한 조직에서만 *유의*; 나머지는 *광범위*.
+
+##### 한국인 eQTL 자원
+
+- **KOREA1K WGS + RNA-seq** (Han et al. 2020) — 한국인 혈액 cis-eQTL 카탈로그.
+- **KoGES-derived expression**: 일부 서브샘플 RNA-seq.
 
 ### 3.5 Colocalization
 
@@ -280,6 +382,18 @@ H4 posterior > 0.8 이면 colocalized로 본다.
 
 MR이 *RCT* 의 데이터 기반 근사라고 부르는 이유. 단, *exclusion restriction* 위반 (수평 pleiotropy)이 진짜 문제.
 
+##### MR 성공 사례 — drug target validation
+
+- **PCSK9 LoF → LDL → MI 위험 ↓**: Cohen 2006, Kathiresan 2008 MR. *Evolocumab·alirocumab·inclisiran* 표적 정당화. 임상에서 동일 effect size 확인.
+- **IL6R Asp358Ala → CRP·IL-6 신호 ↓ → CAD 위험 ↓**: tocilizumab (anti-IL6R) 표적 정당화.
+- **LPA → Lp(a) → CAD**: pelacarsen (anti-LPA ASO) 임상.
+- **HMGCR → LDL → CAD**: statin 표적의 *유전적 evidence*.
+
+##### MR 실패 사례 — pleiotropy
+
+- **HDL → CAD**: 관찰적으로는 강한 inverse, MR에서는 *null*. CETP inhibitor (torcetrapib, dalcetrapib) 임상 실패. *Voight 2012 Lancet*.
+- **CRP**: MR에서 CAD에 인과 효과 *없음* — CRP는 marker일 뿐.
+
 ### 3.7 CRISPR Screen — Functional perturbation
 
 게놈 전체 또는 특정 영역의 *기능* 을 *손상시키며* 확인.
@@ -312,6 +426,32 @@ NGS로 남은 세포의 guide 빈도 측정
 - **Regulatory element library**: cCRE library — 인핸서·프로모터 타깃.
 - **Sub-pool**: pathway, druggable genome, kinome.
 
+##### 주요 라이브러리의 설계 원칙
+
+| 라이브러리 | 가이드 수 | 특징 |
+|---|---|---|
+| **GeCKO v2** (Sanjana 2014) | 인간 122,411 (6 guide/gene + 1000 control) | 1세대, 일부 off-target 높음 |
+| **Brunello** (Doench 2016) | 인간 76,441 (4 guide/gene) | Rule Set 2 score 기반, 활성·specificity 균형 |
+| **Brie** | 생쥐 78,637 | Brunello 자매 |
+| **TKOv3** (Hart 2017) | 인간 70,948 | DepMap 표준 |
+| **Dolcetto / Calabrese** | CRISPRi/a (~57k, dCas9-KRAB / -VPR) | 발현 조절용 |
+
+##### MAGeCK 분석 흐름
+
+```
+fastq → guide count → median normalization → α-RRA test
+       → gene-level β·FDR → essentiality / dropout 점수
+```
+
+DepMap (Broad, Sanger consortium): 1,100+ cancer cell line × ~18,000 유전자 essentiality score. *Pan-essential* (~1,500), *context-essential* (cancer 의존성, 신약 표적 후보).
+
+##### 대표 CRISPR screen 발견
+
+- **Wang/Sabatini 2015 Science**: KBM7·HCT116에서 1,800개 *fitness gene* 카탈로그.
+- **Shalem 2014 Science**: melanoma vemurafenib 저항 → *NF1, NF2, MED12, CUL3, TADA1, TADA2B* hit.
+- **Adamson 2016 Cell (Perturb-seq UPR)**: 91 perturbation × scRNA-seq, UPR 경로 fine-grain.
+- **Dixit 2016 Cell**: BMDC에서 TF perturbation × LPS 반응, regulatory wiring 재구성.
+
 #### Readout
 
 - **Survival / proliferation**: drug 반응 등.
@@ -325,6 +465,28 @@ NGS로 남은 세포의 guide 빈도 측정
 - 임상 응용: 암세포가 한 유전자 변이가 있다면, *합성치사 파트너* 를 약물로 막으면 암만 죽는다.
 - 가장 성공한 사례: **BRCA1/2 mutation** + **PARP inhibitor** (olaparib, talazoparib). HRD (Homologous Recombination Deficiency)가 있는 종양에서.
 - CRISPR screen으로 새 합성치사 쌍 발굴 활발.
+
+##### PARPi 작용의 분자 메커니즘
+
+PARP1이 single-strand break (SSB) 인식 → PAR chain 합성 → repair factor 모집. PARPi (olaparib, niraparib, rucaparib, talazoparib): 
+1. 촉매 차단으로 SSB 미수복 → replication fork 만남 → **double-strand break (DSB)**.
+2. *Trapping*: PARP1이 DNA에 갇혀 *toxic intermediate*.
+
+정상 cell: HRR(BRCA1·BRCA2·RAD51·PALB2)로 DSB 수복 → 생존. *BRCA-deficient* tumor: HRR 결손 → NHEJ로 강제 수복 → genome instability → 사멸.
+
+확장: ATR inhibitor + ATM-deficient, WEE1 inhibitor + p53-deficient, USP1 inhibitor + BRCA-deficient.
+
+##### 다른 합성치사 사례
+
+| 변이 | 합성치사 표적 | 약물 / 단계 |
+|---|---|---|
+| **BRCA1/2 LoF** | PARP1 | olaparib (2014), talazoparib, niraparib, rucaparib |
+| **MTAP deletion** (CDKN2A 인접 deletion 60% 동반) | PRMT5, MAT2A | MRTX1719 (PRMT5·MTA cooperative), AG-270 |
+| **VHL LoF (ccRCC)** | GLS, HIF2α | belzutifan (PT2977, 2021 FDA) |
+| **STAG2 LoF** | STAG1 | preclinical |
+| **SMARCA4 LoF** | SMARCA2 | preclinical |
+| **TP53 LoF** | WEE1, ATR | adavosertib, ceralasertib |
+| **MLL-r** | DOT1L, Menin | revumenib (2024) |
 
 ### 3.9 Perturb-seq, CROP-seq
 
@@ -394,6 +556,20 @@ PRS_i = Σ_j β_j × dosage_ij
 - **인종 편향**: 대부분 GWAS가 유럽계. 동아시아·아프리카계에서 정확도 *반토막*.
 - **임상 효용**: 위험 *층화* 는 가능하나, *개인 결정* 으로 옮기기엔 effect size가 작음.
 - **윤리**: PGT-P (배아 PRS 선택) 논쟁.
+
+##### PRS 임상 성적 예
+
+| 형질 | PRS 도구 | 효과 (top 5% vs 평균) |
+|---|---|---|
+| **관상동맥질환 (CAD)** | Khera 2018 (6.6M SNP) | OR ~3-5 (가족력 단일 mutation에 비견) |
+| **T2D** | Mahajan 2022 (multi-ancestry) | OR ~2.5, BMI·HbA1c 통합 시 ↑ |
+| **유방암** | BCAC PRS 313 SNP + BRCA1/2 | lifetime risk 12% → ~30% (top decile) |
+| **AF (심방세동)** | Choi 2020 | OR ~3 |
+| **알츠하이머** | Stocker 2018 (APOE 포함) | OR ~5 |
+
+##### 다인종 PRS — PRS-CSx
+
+PRS-CSx (Ruan 2022) — Bayesian continuous shrinkage, *여러 인구 GWAS 동시 통합*. 한국인 임상 적용 시 BBJ + KoGES + UKB 통합 PRS가 *유럽-only* 보다 정확도 ~30-50% 향상.
 
 ### 4.4 비교 기능유전체학 (Comparative Functional Genomics)
 
@@ -475,6 +651,18 @@ DNA pool (각 변이체) → barcode 부착 → reporter vector
 
 - RNA / DNA ratio = 활성도.
 - 변이 효과를 직접 측정 가능.
+
+##### MPRA 변형
+
+| 방법 | 특징 |
+|---|---|
+| **lentiMPRA** (Inoue 2017) | lentivirus genome integration → endogenous-like context |
+| **STARR-seq** (Arnold 2013) | self-transcribing — enhancer 자체가 reporter, barcode 불필요 |
+| **CRE-seq** | promoter activity |
+| **SuRE** (van Arensbergen 2017) | genomic shotgun → genome-wide promoter atlas |
+| **saturation mutagenesis MPRA** | 한 enhancer의 *모든* single-nt variant → variant effect map |
+
+대표 결과: Tewhey 2016 — 32,373 GWAS-hit + LD SNP의 MPRA → ~3% 변이가 *유의한 expression-modulating activity*. fine-mapping의 직접 검증 도구.
 
 ### 5.6 GWAS workflow
 

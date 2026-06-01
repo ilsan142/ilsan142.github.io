@@ -44,12 +44,17 @@ nav_order: 11
 | 분화·전이 trajectory는? | 시간점 평균만 | pseudotime 재구성 |
 | 한 세포 안에서 RNA와 protein이 얼마나 일치? | 불가능 | CITE-seq, SCoPE-MS 직접 측정 |
 
+> **생물학적 사례 — Lung ionocyte 발견 (2018)**: Plasschaert·Montoro 등이 mouse 기도 상피를 scRNA-seq 했더니, 전체의 ~1%인 새 cell type이 발견됐다. *FOXI1*+ marker, 그리고 — cystic fibrosis 원인 유전자 *CFTR* mRNA의 절반 이상을 이 0.5-1% 세포가 발현. 그 전까지 50년간 club cell·ciliated cell이 주체로 여겨졌던 패러다임이 깨졌다. Bulk RNA-seq에서는 — 다른 세포의 평균에 묻혀 보이지 않던 신호.
+
 ### 1.3 단일세포가 바꿔 놓은 것
 
-- **세포 분류학(cell taxonomy) 자체의 재정의** — 한 시기에 "B cell"이라 불리던 것이 single-cell 시대에는 12개 이상의 subset으로 쪼개졌다. Naive, transitional, marginal zone, GC dark zone, GC light zone, memory, plasmablast, long-lived plasma cell, IgM/IgG/IgA isotype별 ...
-- **희귀 세포 발견** — 폐 alveolar에 0.5% 존재하는 ionocyte의 발견(2018)이 CFTR 발현의 ~50%를 담당함을 밝혀 cystic fibrosis 연구의 패러다임을 바꿨다.
-- **종양 이질성(intra-tumor heterogeneity)** — 같은 환자의 같은 종양 안에도 면역치료에 반응하는 subclone과 저항하는 subclone이 공존함이 직접 보였다.
-- **발달생물학(developmental biology)** — 수정란부터 성체까지 모든 cell lineage가 single-cell trajectory로 재구성 가능해졌다.
+- **세포 분류학(cell taxonomy) 자체의 재정의** — 한 시기에 "B cell"이라 불리던 것이 single-cell 시대에는 12개 이상의 subset으로 쪼개졌다.
+  - Naive B (*IGHD*+ *IGHM*+ *CD27*−), Transitional B (*CD24*hi *CD38*hi), Marginal zone B (*CD27*+ *IGHM*+ *IGHD*+), GC dark zone B (*CXCR4*+ *CD83*low *AICDA*+), GC light zone B (*CXCR4*low *CD83*+), Memory B (*CD27*+), IgG/IgA/IgE class-switched memory, Plasmablast (*XBP1*+ *PRDM1*+ *CD20*−), Long-lived plasma cell (*CD138*+ in bone marrow), Age-associated B (ABC, *TBX21*+ *ITGAX*+), Atypical memory B (chronic infection·malaria) ...
+- **희귀 세포 발견** — Plasschaert 2018 + Montoro 2018 *Nature* 동시 발표: 폐 alveolar/airway epithelium에 0.5-1% 존재하는 **ionocyte** (*FOXI1*+ *ASCL3*+) — CFTR mRNA의 ~50%를 발현 → cystic fibrosis 패러다임 전환.
+- **종양 이질성(intra-tumor heterogeneity)** — 같은 환자의 같은 종양 안에도 면역치료에 반응하는 subclone과 저항하는 subclone 공존. Patel et al. 2014 *Science* — GBM 한 종양 내 *MES*/*PN*/*CL*/*NL* subtype 공존.
+- **발달생물학(developmental biology)** — 수정란부터 성체까지 모든 cell lineage가 single-cell trajectory로 재구성 가능해졌다. Cao et al. 2020 *Science* — human fetal organogenesis 4M cell atlas. Pijuan-Sala 2019 *Nature* — mouse gastrulation E6.5-E8.5의 ~100K cell.
+
+> **C. elegans 발달 lineage tracing의 single-cell 재현**: Packer et al. 2019 *Science* — *C. elegans* embryogenesis 89,701 cell scRNA-seq, lineage가 완전 알려진 1,341 cell 운명을 분자적으로 검증. Sulston의 1983년 cell-by-cell lineage map(Nobel 2002)을 — 40년 뒤 — molecular state로 채움.
 
 ### 1.4 "Omics" 접미사의 단일세포 버전
 
@@ -168,15 +173,16 @@ nav_order: 11
 
 ### 3.3 측정의 기술적 변동성
 
-| 변동성 원천 | 영향 |
-|---|---|
-| Capture efficiency | 한 세포의 mRNA 중 ~10-20%만 cDNA로 |
-| Cell size | 큰 세포는 더 많이 잡힘 — depth bias |
-| Cell cycle | S/G2/M phase는 발현 패턴 자체가 다름 |
-| Dissociation stress | tissue → single-cell 분리 과정의 ribosomal/heat shock gene 유도 |
-| Doublet | 두 세포가 한 droplet → 잘못된 합성 세포 |
-| Ambient RNA | dying cell에서 흘러나온 RNA가 다른 droplet 오염 |
-| Batch effect | 실험 일자·기기·시약 lot에 따른 systematic shift |
+| 변동성 원천 | 영향 | 분자/실험 메커니즘 |
+|---|---|---|
+| Capture efficiency | 한 세포의 mRNA 중 ~10-20%만 cDNA로 | bead 표면 oligo + 세포 lysate의 stochastic encounter; RT efficiency limit |
+| Cell size | 큰 세포는 더 많이 잡힘 — depth bias | mRNA content가 cell volume에 비례 (hepatocyte > lymphocyte 10×) |
+| Cell cycle | S/G2/M phase는 발현 패턴 자체가 다름 | *CCNA*, *CCNB*, *MKI67*, *TOP2A* 등이 cluster 구분 흐림 |
+| Dissociation stress | tissue → single-cell 분리 과정의 ribosomal/heat shock gene 유도 | 37°C collagenase 처리 30-60분 → *FOS*, *JUN*, *HSPA1A/B*, *DUSP1* induction (van den Brink 2017 *Nat Methods*) — cold protease (Adam 2017)로 완화 |
+| Doublet | 두 세포가 한 droplet → 잘못된 합성 세포 | Poisson loading (앞서) |
+| Ambient RNA | dying cell에서 흘러나온 RNA가 다른 droplet 오염 | apoptotic cell의 cytosolic mRNA가 supernatant 풀어짐 → empty droplet도 background reads. CellBender, SoupX, DecontX로 보정 |
+| Batch effect | 실험 일자·기기·시약 lot에 따른 systematic shift | enzyme lot, ambient temperature, reagent age 모두 영향 |
+| mtDNA% | dying cell에서 ↑ | mt-RNA fraction > 10-20% → low-quality cell 필터 — 그러나 cardiomyocyte·골격근은 정상이 30%+ |
 
 이 모든 것을 적절히 처리하지 않으면 — clustering·trajectory·DE 결과가 생물학적 진실이 아니라 기술적 artifact일 수 있다.
 
@@ -223,6 +229,51 @@ Graph-based clustering이 표준:
 
 도메인 전문가의 manual 검증이 여전히 gold standard. 자동 도구는 "잘 모르는 cell state"에 약하다.
 
+#### 3.7.1 조직별 핵심 marker 정리
+
+| 조직 | Cell type | 핵심 marker (gene/protein) |
+|---|---|---|
+| **Blood (PBMC)** | CD4+ T | *CD3D*, *CD3E*, *CD4*, *IL7R* |
+| | CD8+ T | *CD3D*, *CD8A*, *CD8B*, *GZMK* |
+| | NK | *NCAM1* (CD56), *NKG7*, *GNLY*, *KLRD1* |
+| | B cell | *MS4A1* (CD20), *CD79A*, *CD19*, *IGHM* |
+| | Monocyte | *CD14*, *LYZ*, *FCN1*, *S100A8/A9* |
+| | DC | *FCER1A*, *CST3*, *CLEC10A* (cDC2) |
+| | pDC | *IL3RA* (CD123), *LILRA4*, *IRF8* |
+| **Liver** | Hepatocyte | *ALB*, *TTR*, *HNF4A*, *CYP3A4* |
+| | Cholangiocyte | *KRT7*, *KRT19*, *EPCAM*, *SOX9* |
+| | LSEC (sinusoidal) | *PECAM1*, *STAB2*, *LYVE1*, *CLEC4G* |
+| | Kupffer | *CD68*, *MARCO*, *VSIG4*, *CLEC4F* |
+| | Hepatic stellate | *PDGFRB*, *RGS5*, *ACTA2* (activated) |
+| **Heart** | Cardiomyocyte | *TNNT2*, *MYH6*/*MYH7*, *NPPA* |
+| | Fibroblast | *PDGFRA*, *DCN*, *COL1A1* |
+| | Endothelial | *PECAM1* (CD31), *CDH5*, *VWF* |
+| | SMC | *MYH11*, *ACTA2*, *TAGLN* |
+| | Pericyte | *RGS5*, *NOTCH3*, *KCNJ8* |
+| **Brain** | Excitatory neuron | *SLC17A7* (VGLUT1), *SATB2*, *RBFOX3* |
+| | Inhibitory neuron | *GAD1*, *GAD2*, *SLC32A1* (VGAT) |
+| | Astrocyte | *GFAP*, *AQP4*, *S100B*, *SLC1A2* |
+| | Oligodendrocyte | *MBP*, *PLP1*, *MOG*, *OLIG2* |
+| | OPC | *PDGFRA*, *CSPG4* (NG2), *SOX10* |
+| | Microglia | *CX3CR1*, *P2RY12*, *TMEM119*, *AIF1* (Iba1) |
+| | Endothelial (BBB) | *CLDN5*, *FLT1*, *SLC2A1* (GLUT1) |
+| **Gut** | Enterocyte | *VIL1*, *FABP2*, *ALPI*, *KRT20* |
+| | Goblet | *MUC2*, *TFF3*, *AGR2*, *SPDEF* |
+| | Paneth | *DEFA5*, *DEFA6*, *LYZ*, *SOX9* |
+| | Enteroendocrine | *CHGA*, *NEUROD1*, *PYY* |
+| | Tuft | *DCLK1*, *POU2F3*, *TRPM5* |
+| | Stem (LGR5+) | *LGR5*, *ASCL2*, *OLFM4* |
+
+### 3.7.2 대표 cell atlas의 규모
+
+- **Human Cell Atlas (HCA) Data Portal**: 50+ tissue, 누적 ~3,000만 세포 (2024 기준).
+- **Tabula Sapiens** (CZ Biohub, *Science* 2022): 인간 24개 organ, 16명 기증자, **~50만 세포**, 475 unique cell types annotated.
+- **Tabula Muris Senis** (Stanford, *Nature* 2020): mouse 23 organ, 3·18·24개월 age stratum, ~50만 세포.
+- **Allen Brain Cell Atlas** (2023): mouse 전체 뇌 ~520만 세포, ~5,300 cluster.
+- **CZ CELLxGENE Discover**: 1,500+ study 통합, **5,000만+ 세포** (2024년 누적, single source-of-truth).
+- **HuBMAP** (NIH): 인체 거시 atlas + spatial. 2024년 시점 ~5 PB.
+- **Human Developmental Cell Atlas (HDCA)**: 태아 organogenesis, Cao 2020 — 4,000만+ developmental cell.
+
 ### 3.8 Differential Expression (DE)의 함정
 
 Bulk RNA-seq의 DE는 well-defined: 두 sample 그룹 비교. Single-cell은 다르다:
@@ -250,7 +301,13 @@ Bulk RNA-seq의 DE는 well-defined: 두 sample 그룹 비교. Single-cell은 다
 
 ### 3.10 Doublet의 처리
 
-Doublet = 한 droplet에 두 세포가 들어가서 합쳐진 transcriptome. 10x 8000세포 loading 시 ~6% 발생. 그대로 두면 "두 cell type의 중간"으로 보이는 가짜 cluster를 만든다.
+Doublet = 한 droplet에 두 세포가 들어가서 합쳐진 transcriptome. **Poisson loading**으로 계산:
+- 10x 8,000세포 loading → ~0.8% doublet
+- 16,000세포 → ~1.6%
+- Doublet rate ≈ 0.008 × (loaded cell count / 1000)
+- 그대로 두면 "두 cell type의 중간"으로 보이는 가짜 cluster를 만든다.
+
+**구체 예**: PBMC 데이터에서 T cell + B cell doublet → CD3D + MS4A1 동시 발현 cluster → "naive plasmablast"로 잘못 annotation 위험. CD4 T + monocyte doublet → CD3 + CD14 동시 → "double-positive activated cell"로 오해.
 
 | Tool | 원리 |
 |---|---|
@@ -265,6 +322,28 @@ Doublet = 한 droplet에 두 세포가 들어가서 합쳐진 transcriptome. 10x
 ## 4. 세부 영역
 
 ### 4.1 scRNA-seq — 가장 성숙한 modality
+
+#### 4.1.0 분자 메커니즘 — droplet 안에서 일어나는 일
+
+**10x Chromium의 GEM (Gel bead in EMulsion) 형성**:
+1. 세포 현탁액 + barcoded gel bead + RT 시약이 microfluidic chip에서 oil phase와 만나 ~80-100 µm droplet 형성.
+2. Gel bead 표면에 ~10⁵개 동일 oligo: `PCR handle - 16nt cell barcode (~750K diversity) - 12nt UMI - 30nt poly-dT`.
+3. Droplet 안에서 bead가 녹으며 oligo 방출 → poly-dT가 mRNA의 poly-A에 hybridize.
+4. **RT reaction** (MMLV-derived reverse transcriptase) → cDNA 합성. 5' 끝에서 **template switching** — MMLV가 mRNA cap에 도달하면 비주형 3개 C 추가, **TSO (Template Switching Oligo, riboGGG)** 가 결합 → full-length first-strand cDNA.
+5. Droplet break → 모든 cDNA pool → PCR amplification → fragmentation → P5/P7 adapter ligation → Illumina sequencing.
+
+**SMART-seq2 (Picelli 2014) — full-length의 표준**:
+- Plate-based (96/384 well), 각 well에 한 세포 sort.
+- TSO (5' biotin-LNA-rGrGrG) + oligo-dT primer + MMLV (SuperScript II/IV) → full-length cDNA.
+- Tn5 transposase ("tagmentation")로 fragmentation + adapter 동시 부착.
+- **장점**: 세포당 ~10,000 gene detection, isoform·SNV·splicing 정보 보존.
+- **단점**: well당 비용 ~$3-5, throughput 한정.
+
+**Drop-seq (Macosko 2015) — 학술 droplet의 원조**:
+- PEG-acrylate hydrogel bead에 split-pool synthesis로 cell barcode 부착(4 round × 4 base = 6.7×10⁷ diversity 가능).
+- UMI 8nt + poly-dT 30nt.
+- Droplet 안에서 lysis + hybridization → bead 회수 후 bulk RT (in-bulk reverse transcription).
+- 10x보다 capture efficiency 낮지만(~3-5% vs 10-20%) — 비용이 sample당 ~$0.10/cell.
 
 #### 4.1.1 화학(chemistry)의 분기
 
@@ -298,15 +377,26 @@ Doublet = 한 droplet에 두 세포가 들어가서 합쳐진 transcriptome. 10x
 
 ### 4.2 scATAC-seq — chromatin accessibility
 
-ATAC-seq의 single-cell 버전. Tn5 transposase가 열린(open) chromatin에만 끼어들어 sequencing adapter를 삽입.
+ATAC-seq (Buenrostro 2013 *Nat Methods*)의 single-cell 버전.
+
+**분자 메커니즘**:
+- **Tn5 transposase** (수정된 hyperactive variant) + **mosaic-end adapter** (P5 / P7 Illumina-compatible) loaded.
+- Tn5 dimer는 **nucleosome-free DNA (open chromatin)** 에 우선 binding → "tagmentation" — DNA 절단 + adapter 동시 삽입 (cut-and-paste 한 단계).
+- Closed chromatin (nucleosome 포장)에는 접근 못 함.
+- → fragment 크기 분포: ~50 bp (sub-nucleosome free) + ~200 bp (mono-nucleosome) + 400 bp (di-nucleosome) ... → nucleosome position 추정 가능.
+- 한 세포: ~5,000-50,000 fragment, 보통 10⁴-10⁵ peak detect.
 
 | 항목 | 특성 |
 |---|---|
 | 측정 단위 | open chromatin peak (수십~수백 kb 단위 region) |
-| 데이터 sparsity | scRNA-seq보다 더 sparse (~99%) — peak당 0 or 1 or 2 |
-| 표준 도구 | 10x scATAC, signac, ArchR, snapATAC2 |
-| 분석 흐름 | Tile/peak matrix → LSI(latent semantic indexing) → UMAP |
+| 데이터 sparsity | scRNA-seq보다 더 sparse (~99%) — peak당 0 or 1 or 2 fragment |
+| 표준 도구 | 10x scATAC, **Signac** (Seurat ext), **ArchR** (Granja 2021), **snapATAC2** |
+| 분석 흐름 | Tile/peak matrix → **LSI (Latent Semantic Indexing, IDF + SVD)** → UMAP — PCA보다 binary count에 적합 |
 | 활용 | 조절 요소(enhancer) 발견, motif 분석, gene regulatory network |
+
+**Motif 분석 — chromVAR (Schep 2017)**: peak 안의 TF motif (JASPAR DB) 풍부도 → cell당 motif activity score → cell type 특이적 master regulator 발견.
+
+> **분자 사례 — hematopoiesis의 ATAC**: Buenrostro et al. 2018 *Cell* — 35,000 human bone marrow cell의 scATAC. *PU.1* (myeloid), *GATA1* (erythroid), *EBF1*·*PAX5* (B lymphoid) motif가 lineage commitment 시 chromatin accessibility로 먼저 변화 — RNA 변화보다 1-2 step 선행. **"chromatin이 미래 결정을 먼저 코드한다"** 의 직접 증거.
 
 scATAC는 scRNA-seq보다 cell type 해상도가 종종 떨어지지만 — **조절 메커니즘** 에 대한 정보를 직접 준다.
 
@@ -324,6 +414,22 @@ ChIP-seq의 single-cell 버전. H3K4me3 (active promoter), H3K27me3 (repressed),
 ### 4.5 CITE-seq, REAP-seq — RNA + 표면 단백질
 
 DNA-barcoded antibody panel을 세포에 binding → 같은 droplet에서 RNA와 antibody barcode를 동시에 sequencing. RNA로는 surface protein이 잘 측정 안 되는 문제(낮은 mRNA-protein 상관)를 보완.
+
+**Antibody-Derived Tag (ADT) 분자 구조**:
+```
+[ Antibody (anti-CD-X) ]
+       │  (streptavidin-biotin 또는 covalent conjugation)
+       ▼
+[ DNA oligo:  PCR handle - 15nt antibody barcode - poly-A tail ]
+                          └─ TotalSeq™ panel 등의 unique ID
+```
+세포에 binding → fixation 후 droplet → poly-A가 oligo-dT primer로 RT → cDNA 라이브러리 분리 분획에서 시퀀싱.
+
+**mRNA-protein discordance — 생물학적 의미**:
+- CD3D mRNA는 활성 T cell에서 풍부하지만 — CD3 protein은 활성화 시 internalization으로 표면 ↓.
+- CD25 (*IL2RA*)는 mRNA가 늦게 induced, protein은 빠르게 cell surface 출현.
+- CD8 protein은 cell surface에 안정적, mRNA는 dropout 잦음.
+- 이런 discordance가 — translation efficiency, protein half-life, trafficking을 보여주는 신호.
 
 | 기술 | 특징 |
 |---|---|
@@ -366,6 +472,27 @@ Multi-modal 분석의 어려움:
 
 Single-cell의 가장 큰 약점: 세포를 분리(dissociate)하는 순간 — **공간 정보** 가 사라진다. 어느 세포가 어느 세포 옆에 있었는지, tissue architecture가 어떻게 조직되어 있는지 — 모름.
 
+**Visium 분자 구조**:
+- Glass slide 위 ~5,000개 spot (직경 55 µm, 100 µm 간격, 6.5 mm × 6.5 mm capture area).
+- 각 spot에 ~10⁵개 oligo: `Slide ID - Spatial barcode (각 spot 고유, 22nt) - UMI (12nt) - poly-dT (30nt)`.
+- 신선/냉동 조직 절편 (10-20 µm 두께)을 slide에 놓음 → permeabilization → mRNA가 oligo와 hybridize → in-situ RT → cDNA → library → sequencing.
+- 이미지 등록(image registration)으로 H&E 또는 fluorescent stain과 spatial barcode 결합.
+- Spot 하나당 보통 1-10 세포 함유 (조직 밀도 따라).
+
+**Visium HD (2024)**:
+- 2 µm × 2 µm bin → subcellular 근접. 그러나 한 bin이 한 세포 일부 → 분석 시 8 µm 또는 16 µm bin으로 grouping이 보통.
+- 6.5 mm × 6.5 mm slide에 ~11M bin.
+
+**MERFISH 분자 메커니즘 (Chen 2015 *Science*)**:
+- 각 target gene에 24-48개 short encoding probe → 각 probe에 unique combinatorial readout sequence (Hamming-distance code).
+- N round의 sequential hybridization + imaging — round마다 다른 readout probe가 결합·이미지·strip off.
+- N=16 round로 ~140 gene을 1-bit error correction code로 distinguish. N=64 round로 1,000+ gene 가능.
+- Subcellular resolution (확산 가능 범위), 한 cell 안의 mRNA molecule 위치까지 알 수 있음.
+
+**Xenium / CosMx — 상용 imaging-based**:
+- Xenium (10x, 2022): padlock probe + rolling circle amplification + sequential fluorescence imaging. 313-5,000 gene panel.
+- CosMx (NanoString, 2022): SMI (Spatial Molecular Imager), 1,000-6,000 RNA + 64 단백질 동시.
+
 #### 4.9.1 두 가지 접근
 
 **A. Sequencing-based (untargeted, 전체 transcriptome)**
@@ -405,9 +532,27 @@ Single-cell의 가장 큰 약점: 세포를 분리(dissociate)하는 순간 — 
 - Lymph node의 GC(germinal center) 구조 in situ
 - Developmental axis (anterior-posterior, dorsal-ventral)
 
+> **분자 사례 — Liver zonation**: Halpern et al. (2017, *Nature*) — 마우스 hepatocyte를 scRNA-seq + smFISH로 → portal vein 근처와 central vein 근처 hepatocyte가 — 같은 cell type이지만 — 다른 전사 프로필. **Pericentral (CV 근처)**: *Glul* (glutamine synthetase), *Cyp2e1*, *Axin2* — Wnt signaling target. **Periportal (PV 근처)**: *Sds* (serine dehydratase), *Cyp2f2*, gluconeogenesis 효소. 한 조직 내에서 — 산소 농도, oxygen gradient, Wnt gradient에 따라 cell state가 spatially organized. 평균(bulk) RNA-seq에서는 묻혀버리는 zonation.
+
+> **Tumor-immune contexture — TLS (Tertiary Lymphoid Structure)**: melanoma·sarcoma·RCC에서 spatial 분석으로 발견된 종양 내부의 정돈된 림프조직 구조 (germinal center-like). B cell follicle + T cell zone + HEV (high endothelial venule) 구성. Helmink et al. 2020 *Nature*: TLS 존재가 anti-PD-1 반응 강력 예측 — TLS+ tumor가 TLS-보다 ORR ~3배.
+
 ### 4.10 Lineage tracing — 세포 가계도
 
 세포가 어떻게 분열·분화해 왔는지 추적. 이전에는 형광 단백질 + 시간점 다중 sampling이었지만 — single-cell + DNA barcode로 paradigm shift.
+
+**분자 메커니즘별 분류**:
+
+| Approach | 분자 mechanism | 정보 |
+|---|---|---|
+| **CRISPR scarring** (GESTALT, ScarTrace, MEMOIR) | Cas9이 same locus에서 반복적 NHEJ-mediated indel → 시간에 따라 누적되는 unique scar | tree topology, branching time |
+| **Polylox** (Pei 2017 *Nature*) | Cre-loxP에서 ~2.2 Mb의 loxP cluster를 Cre가 무작위 invert/excise → 1.8 × 10⁶ unique barcode | adult mouse HSC lineage |
+| **LARRY** (Weinreb 2020 *Science*) | Lentiviral barcoded library (5-30 bp random) → in vitro 감염 → in vivo transfer | clonal output 정량 |
+| **mtDNA mutation** (Ludwig 2019 *Cell*, Lareau 2021 *Nat Biotech*) | 자연 mtDNA heteroplasmy를 lineage barcode로 활용 (in vivo human tissue) | unedited human cell lineage |
+| **TAPS, NSC-seq** | endogenous methylation drift | passive clock |
+| **Watermelon** (Oren 2021 *Nature*) | lineage barcode + functional reporter | drug-tolerant clone tracking |
+| **CARLIN, scGESTALT** (Bowling 2020 *Cell*) | inducible Cas9 scarring + scRNA-seq simultaneous readout | molecular state + lineage |
+
+> **Mitochondrial mutation의 자연 barcode**: 한 세포가 ~100-1,000 mtDNA copy 보유 → ~10⁻⁷/bp/generation의 자연 mutation rate → heteroplasmy fraction이 cell division 따라 drift. Same lineage cell은 같은 mtDNA variant 공유. Single-cell ATAC-seq에서 mtDNA read를 동시 capture (mtscATAC-seq) — 인체 임상 sample에 그대로 적용 가능한 lineage tracing. Lareau lab의 mgatk 도구.
 
 | 기술 | 원리 |
 |---|---|
@@ -452,6 +597,13 @@ CRISPR scarring + scRNA-seq → 어느 cell type이 어느 ancestor에서 왔는
 
 세포가 분화·전이 중일 때, 시간점 데이터가 없어도 **세포 상태의 연속체** 를 발현 패턴에서 재구성. 가장 영향력 있는 single-cell 발견 중 하나.
 
+> **분자 사례 — Hematopoiesis trajectory**:
+> 1980년대 교과서 hematopoiesis: HSC → CMP/CLP → 각 lineage로 분기하는 정돈된 binary tree.
+> scRNA-seq + trajectory (Velten 2017 *Nat Cell Biol*, Tusi 2018 *Nature*): 사실 **continuum** — 명확한 분기점 없이, 세포가 priming gradient 따라 연속적으로 결정. *GATA1*+ erythroid priming, *PU.1*/*SPI1*+ myeloid priming이 stochastic하게 진행, antagonism이 lineage 선택.
+> 결과: classical CMP·MEP 정의가 — 실제로는 heterogeneous mixture. 새로운 lineage map.
+
+> **분자 사례 — 면역세포 분화의 pseudotime**: Sade-Feldman et al. 2018 *Cell* — melanoma 환자 TIL의 scRNA-seq + diffusion pseudotime → naive → effector → exhausted progression 재구성. *TCF7* (memory)가 trajectory 초기, *TOX*·*PDCD1*·*HAVCR2*가 exhaustion 종착점. *TCF7*+ stem-like cell 비율이 anti-PD-1 반응 예측.
+
 | 도구 | 모델 | 특성 |
 |---|---|---|
 | **Monocle 2/3** (Trapnell) | reverse graph embedding | 가장 오래됨, 직관적 |
@@ -463,7 +615,33 @@ CRISPR scarring + scRNA-seq → 어느 cell type이 어느 ancestor에서 왔는
 
 ### 5.3 RNA velocity — 미래 예측의 벡터
 
-La Manno et al. (2018, *Nature*) — splicing의 비평형(non-equilibrium)을 이용해 세포의 "미래 방향" 추정. Unspliced(intron-containing) RNA / spliced RNA 비율이 그 유전자가 늘어나고 있는지(transcription 진행 중) 줄어들고 있는지를 알려준다.
+La Manno et al. (2018, *Nature*) — splicing의 비평형(non-equilibrium)을 이용해 세포의 "미래 방향" 추정.
+
+**분자 모델**:
+```
+DNA → (transcription) → pre-mRNA (intron 포함, "unspliced", u)
+                              ↓ (splicing, rate β)
+                            mature mRNA ("spliced", s)
+                              ↓ (degradation, rate γ)
+                            decay
+
+du/dt = α(t) - β·u        (α = transcription rate)
+ds/dt = β·u - γ·s
+```
+정상상태(steady state)에서 `s = (β/γ)·u`. 한 유전자의 transcription이 **상승 중**이면 — u가 s보다 비례적으로 많아짐 (curve의 unspliced 쪽). **하강 중**이면 — u/s 비율 감소. 이 deviation이 — 그 세포 미래 방향의 신호.
+
+| 도구 | 발전 |
+|---|---|
+| **velocyto** (La Manno 2018) | 원조, steady-state 가정 |
+| **scVelo** (Bergen 2020 *Nat Biotech*) | dynamical model — α/β/γ를 EM으로 학습, 표준화 |
+| **UniTVelo** (2022) | unified latent time, multi-lineage |
+| **VeloVI** (Gayoso 2024) | scVI-기반, uncertainty quantification |
+| **veloVAE, MultiVelo** | multi-modal velocity (RNA + ATAC) |
+
+**가정의 한계**:
+- 모든 유전자가 같은 degradation rate γ를 가진다 가정 — 실제로는 mRNA half-life가 분 ~ 일 단위로 가변.
+- Multi-lineage가 한 유전자에서 다른 dynamics를 가질 수 있음.
+- Bergen et al. 2024 *Nat Methods* "RNA velocity의 critique" — equal degradation 가정이 깨지는 시스템 (hematopoiesis 일부)에서 misleading.
 
 | 도구 | 발전 |
 |---|---|
@@ -488,6 +666,9 @@ La Manno et al. (2018, *Nature*) — splicing의 비평형(non-equilibrium)을 �
 
 단일세포 데이터는 **compositional**: 한 sample의 cell type 비율은 합이 1로 제약. 단순 t-test는 잘못된 추론을 한다.
 
+> **N vs n 논쟁의 분자 사례**: COVID-19 PBMC scRNA-seq 연구 — 환자 5명 vs 건강인 5명, 각 sample에서 ~10,000 cell. 단순 cell-level Wilcoxon이 *IFI27* 같은 ISG를 "환자에서 1000배 많이 발현"으로 출력 — 그러나 그것은 환자 1명의 강한 신호가 5,000 cell × 5 환자 = 25,000 cell의 평균으로 보임. **Pseudobulk (DESeq2 with patient as replicate)** 로 다시 분석 → 효과 크기 1/10로 축소, 일부는 유의 아님.
+> Squair et al. 2021 *Nat Commun* — 14개 sc DE method 비교, mixed-effect 또는 pseudobulk가 false positive 가장 낮음.
+
 | 방법 | 접근 |
 |---|---|
 | **scCODA** (Büttner 2021) | Bayesian Dirichlet-multinomial |
@@ -501,10 +682,13 @@ La Manno et al. (2018, *Nature*) — splicing의 비평형(non-equilibrium)을 �
 
 scRNA-seq read에서 SNV/variant calling이 가능하다 (정확도는 WGS에 미치지 못함). 활용:
 
-- **mtDNA mutation** — 자연적으로 발생하는 mtDNA 변이를 lineage barcode로 사용 (Ludwig 2019, Lareau 2021)
-- **Clonal hematopoiesis** — 혈액 세포의 clone 추적
-- **Cancer subclonal structure** — inferCNV (CNV from RNA), CopyKAT
-- **Allele-specific expression** — single-cell 단위 imprinting/escape
+- **mtDNA mutation** — 자연적으로 발생하는 mtDNA 변이를 lineage barcode로 사용 (Ludwig 2019, Lareau 2021). mtDNA는 ~100-1,000 copy/cell + 10⁻⁷ mutation rate/bp/generation → heteroplasmy clock.
+- **Clonal hematopoiesis** — 혈액 세포의 clone 추적. *DNMT3A*, *TET2*, *ASXL1* 같은 CHIP driver의 발현 sample 단위 분석.
+- **Cancer subclonal structure** — **inferCNV** (Patel 2014): scRNA-seq에서 chromosome region의 평균 expression이 reference (normal) 대비 systematically 높/낮으면 amplification/deletion 추정. **CopyKAT** (Gao 2021): Bayesian segmentation. **Numbat** (Gao 2023): single-cell allelic CN.
+- **Allele-specific expression** — single-cell 단위 imprinting/escape. *XIST* 발현 cell이 random X-inactivation 패턴 보여줌.
+- **scTrio-seq, smart-seq + variant calling** — coding region SNV recovery.
+
+> **분자 사례 — CHIP의 single-cell 추적**: Nam et al. 2019 *Nat Genet* — *DNMT3A* R882H mutation을 가진 환자의 PBMC scRNA-seq → 변이 보유 myeloid·lymphoid clone을 각각 식별 → CHIP clone이 lineage 전반에 분포함을 직접 보임. WGS만으로는 cell type별 비율 측정 불가.
 
 ### 5.7 Gene regulatory network (GRN) 추론
 
@@ -517,12 +701,32 @@ scRNA-seq read에서 SNV/variant calling이 가능하다 (정확도는 WGS에 �
 
 ### 5.8 Perturbation single-cell — Perturb-seq
 
-Dixit et al. (2016) — CRISPR sgRNA library + scRNA-seq. 한 실험에서 수천 개 유전자의 knockout이 transcriptome에 미치는 영향 동시 측정.
+Dixit et al. (2016 *Cell*) — CRISPR sgRNA library + scRNA-seq. 한 실험에서 수천 개 유전자의 knockout이 transcriptome에 미치는 영향 동시 측정.
 
-- **Perturb-seq, CROP-seq, CRISP-seq** — 거의 동시 발표(2016)
-- **Sci-Plex** — 화학 perturbation (drug)
-- **GWPS** (genome-wide Perturb-seq, Replogle 2022) — 모든 유전자 동시
-- **MIMOSCA**, **scMAGeCK** — Perturb-seq 분석 도구
+**기술 분자 디자인**:
+```
+[ Lentivirus with: U6 promoter - sgRNA - EF1α - Cas9-puro (또는 dCas9-KRAB for CRISPRi) ]
+       + barcode (sgRNA sequence 자체) on the polyA-captured 3' transcript
+   ↓ (Pool 감염, MOI < 0.3 → 한 세포에 한 sgRNA)
+   ↓ (puromycin selection)
+   ↓ (각 세포가 한 gene KO 또는 knockdown)
+   ↓ (10x scRNA-seq → transcriptome + sgRNA identity 동시 capture)
+   ↓ (per-perturbation differential expression)
+```
+
+| 변형 | 특징 |
+|---|---|
+| **Perturb-seq, CROP-seq, CRISP-seq** (2016 동시) | Cas9 KO, scRNA-seq readout |
+| **CRISPRi Perturb-seq** | dCas9-KRAB — TSS 근처 sgRNA로 knockdown (KO보다 정량적) |
+| **CRISPRa Perturb-seq** | dCas9-VP64/SAM — gene activation |
+| **Sci-Plex** (Srivatsan 2020) | 화학 perturbation (small molecule), hashing으로 sample 구분 |
+| **GWPS (Genome-Wide Perturb-Seq, Replogle 2022 *Cell*)** | 모든 ~10,000 expressed gene CRISPRi knockdown × 2.5M 세포. K562·RPE1 cell line. 전체 transcriptional response landscape |
+| **TAP-seq** | targeted RNA panel만 시퀀싱 → 비용 ↓ |
+| **CITE-Perturb** | sgRNA + RNA + surface protein |
+| **MUSIC, Spear-ATAC** | sgRNA + ATAC |
+| **MIMOSCA, scMAGeCK, Mixscape (Papalexi 2021)** | 분석 도구 |
+
+**의미**: 한 실험에서 — 수천 perturbation × 수십만 cell × 수만 gene readout. Functional genomics를 single-cell 단위로 가져오는 시도. Cell type-specific effect 직접 측정 가능 (bulk screen은 평균만).
 
 ### 5.9 Foundation models for single-cell
 
@@ -538,6 +742,23 @@ NLP의 transformer가 single-cell로 — 2023년부터 폭발적.
 | **CellPLM** (Wen 2023) | 11M cells | + spatial | spatial pretraining |
 | **scELMo** (Liu 2023) | + LLM gene embedding | text-augmented | LLM 결합 |
 | **scTab** (2024) | — | hierarchical cell type | classification |
+
+#### scGPT vs Geneformer — 아키텍처·token화 차이
+
+| 항목 | **scGPT** | **Geneformer** |
+|---|---|---|
+| 학습 데이터 | CELLxGENE 33M cell | Genecorpus-30M (NCBI GEO + Tabula) |
+| Token | gene + 정량적 expression bin | gene **rank** (expression order만, 값은 버림) |
+| Layer | 12 transformer layer | 6 transformer layer |
+| Hidden dim | 512 | 256 |
+| Head | 8 | 4 |
+| Position embedding | 없음 (gene 자체가 token) | 없음 |
+| Pre-train task | Masked gene expression + generative | MLM (rank-based) |
+| 강점 | expression value 정량 보존 | 정량 noise에 robust |
+| 약점 | dataset 간 정규화 의존 | absolute level 정보 손실 |
+| Public weight | 12개 cell type-specific + foundation | 6L pre-trained + 12L large |
+
+**Kedzierska et al. (2023)** 이 두 모델을 zero-shot으로 단순 baseline(scVI, PCA + Harmony + kNN)과 비교 → 다수 task에서 baseline에 패배 또는 무차 보고. **Fine-tuning 시에는 양쪽 모두 의미 있는 향상**. 학계는 "foundation model = special downstream task에서 유용한 도구"로 자리잡는 중.
 
 논쟁: **Kedzierska et al. (2023) "Assessing the limits of zero-shot foundation models in single-cell biology"** — zero-shot로는 Geneformer/scGPT가 단순 baseline(scVI, PCA + kNN)에 종종 패배. **Fine-tuning 시에는 의미가 있음.** 이 논문이 분야의 자기검토를 촉발.
 
@@ -555,16 +776,21 @@ NLP의 transformer가 single-cell로 — 2023년부터 폭발적.
 | **Tabula Muris (Senis)** | Stanford | mouse, age-stratified |
 | **Allen Brain Cell Atlas** | Allen Institute | brain 전문 |
 | **HuBMAP** | NIH | spatial + single-cell, 인체지도 |
+| **KBDS (Korea Biomedical Data Stations)** | 한국생명공학연구원(KOBIC) | 한국인 single-cell 통합 |
+| **K-CURE** | 국가암빅데이터 — single-cell 종양 코호트 | 한국인 cancer scRNA |
+| 서울대 single-cell core, 세브란스 single-cell facility | — | 임상 sample 처리 |
 
 ### 5.11 임상 응용
 
 #### 5.11.1 면역 종양학(Immuno-oncology)
 
 - **TIL (Tumor-Infiltrating Lymphocyte) phenotyping** — exhausted T cell, Treg, NK 비율
-- **T cell exhaustion 마커** — PD-1, TIM-3, LAG-3, TOX
+- **T cell exhaustion 마커** — PD-1 (*PDCD1*), TIM-3 (*HAVCR2*), LAG-3 (*LAG3*), TIGIT, TOX (master regulator, Khan 2019 *Nature*)
 - **TCR clonality** — 종양 내 expanded clone vs reactive clone
-- **Neoantigen-reactive T cell 동정** — TCR + 표면 marker
+- **Neoantigen-reactive T cell 동정** — neoantigen-specific TCR + activation marker (*CD39*, *CXCL13*)
 - **Response prediction** — 면역치료 반응자 vs 비반응자의 TME 차이
+
+> **분자 메커니즘 — T cell exhaustion의 epigenetic lock-in**: 만성 antigen 자극 → *NFATc1* 단독 활성(AP-1 partner 없이) → *TOX* induction → *PDCD1*, *HAVCR2*, *LAG3*, *TIGIT* enhancer의 chromatin opening + DNA methylation 영구 변화. 이 epigenetic memory가 — checkpoint inhibitor를 줘도 일부 exhausted T cell이 회복되지 않는 이유. **TOX KO 마우스**에서는 만성 LCMV 감염 시 functional T cell이 유지됨(Scott et al. 2019 *Nature*).
 
 #### 5.11.2 발달과 태아 atlas
 

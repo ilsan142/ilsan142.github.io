@@ -90,11 +90,25 @@ AlphaFold / RoseTTAFold  in silico    예측 (실험 대체 X) 2024 노벨화학
 
 ### 2-2. 단백질 구조 출생 (1953–1965)
 
+- **1951** — Linus Pauling, Corey, Branson: **α-helix** 모델 (3.6 잔기/turn, i→i+4
+  N-H···O=C H-bond) 과 **β-sheet** 제안. 화학 결합·hydrogen bonding의 기하학에서
+  연역적으로 유도. 흥미롭게 같은 해 DNA의 helix 구조를 풀려고 시도했으나, Franklin의
+  B-form X-ray fiber pattern을 못 보고 3-stranded helix 모델로 실패.
 - **1953** — Watson, Crick, Franklin, Wilkins: DNA 이중나선 (Nature, 4월 25일).
-  핵산 구조의 출생.
-- **1958** — Kendrew: **myoglobin** 의 첫 단백질 구조 (6 Å, 후에 2 Å).
-- **1959** — Perutz: **hemoglobin** 구조. (Kendrew·Perutz 1962 노벨화학상)
-- **1965** — Phillips: **lysozyme** — 효소 구조의 첫 사례, 효소 작용 메커니즘 제시.
+  핵산 구조의 출생. Franklin의 Photo 51이 결정적 증거.
+- **1958** — Kendrew: **myoglobin** (Mb, 153 aa, 17 kDa, 단일 polypeptide + heme b)의
+  첫 단백질 구조 (6 Å, 후에 2 Å). 향유고래(sperm whale) Mb 사용. 8개 α-helix
+  (A~H) 가 **globin fold**. heme의 Fe²⁺가 산소 결합.
+- **1959** — Perutz: **hemoglobin** (Hb) 구조 — α₂β₂ tetramer, 각 subunit이 Mb와 유사한
+  globin fold + heme b. 약 35년 작업의 결실. **cooperative O₂ binding** (R-state vs
+  T-state 전이, Bohr effect, 2,3-BPG 결합)이 사대 결합점 사이 quaternary 재배열로
+  설명됨. (Kendrew·Perutz 1962 노벨화학상)
+  - Hb 농도 ~150 g/L blood (~2.3 mM tetramer), 한 적혈구당 ~2.7×10⁸ Hb 분자.
+  - HbA: α₂β₂, HbA₂: α₂δ₂ (minor), HbF: α₂γ₂ (태아). Sickle cell: β-Glu6Val 변이로
+    deoxy 상태에서 polymerization → 적혈구 변형.
+- **1965** — Phillips: **lysozyme** (HEW, hen egg-white, 129 aa, 14 kDa) — 효소 구조의
+  첫 사례, 활성부위의 Glu35·Asp52가 cell wall peptidoglycan 가수분해 (Phillips 메커
+  니즘). 효소 작용 메커니즘의 구조적 첫 설명.
 
 ### 2-3. NMR 등장과 PDB 시작 (1971–1985)
 
@@ -104,22 +118,45 @@ AlphaFold / RoseTTAFold  in silico    예측 (실험 대체 X) 2024 노벨화학
 
 ### 2-4. 합리적 신약 + 막단백질 (1985–2010)
 
-- **1989** — HIV protease 구조 → HIV/AIDS 약물 saquinavir, ritonavir (1995–96 FDA
-  승인). **structure-based drug design** 의 첫 큰 성공.
-- **1985** — Deisenhofer, Huber, Michel: photosynthetic reaction center —
-  **막단백질** 의 첫 고해상도 X-ray 구조 (1988 노벨화학상).
+- **1985** — Deisenhofer, Huber, Michel: **photosynthetic reaction center**
+  (*Rhodopseudomonas viridis*, 4 subunit, 10 cofactor 포함) — **막단백질** 의 첫 고해상도
+  X-ray 구조 (1988 노벨화학상). LDAO detergent로 정제, 결정화. 막단백질이 X-ray로
+  풀릴 수 있음을 증명한 분기점.
+- **1989** — Navia et al.: **HIV-1 protease** (homodimer, 99 aa × 2, aspartyl protease)
+  구조 → HIV/AIDS 약물 saquinavir, ritonavir (1995–96 FDA 승인). **structure-based
+  drug design** 의 첫 큰 성공. 활성부위의 Asp25·Asp25' 가 약물과 H-bond.
+- **1990** — Henderson: bacteriorhodopsin의 첫 cryo-EM atomic model (3.5 Å) — 막단백질
+  + electron crystallography.
+- **1998** — MacKinnon: **KcsA K⁺ channel** (Streptomyces, 4 subunit) 구조 — selectivity
+  filter의 TVGYG sequence가 carbonyl oxygen으로 K⁺를 정확히 coordinate, Na⁺는 거부.
+  ion channel selectivity의 분자 기제. (2003 노벨화학상)
 - **2000** — Ramakrishnan, Steitz, Yonath: **ribosome** 구조 (2009 노벨화학상). 거대
-  복합체 구조의 시대.
-- **2007–2012** — Kobilka, Lefkowitz: β₂-adrenergic 등 **GPCR** 구조 (2012 노벨화학상).
-  신약 표적 1순위가 풀림.
+  복합체 구조의 시대. **70S ribosome** = 30S (16S rRNA + 21 단백질) + 50S (23S rRNA +
+  5S rRNA + 34 단백질). 진핵 80S = 40S (18S rRNA + 33 단백질) + 60S (28S + 5.8S + 5S rRNA +
+  47 단백질). 약 2.5 MDa. peptidyl transferase center가 **rRNA로만** 구성 — ribozyme
+  본질 확인. 항생제 결합부위 (gentamicin, erythromycin, linezolid 등) 직접 시각화.
+- **2000** — McKay·Steitz: 50S + chloramphenicol 등 항생제 결합 구조.
+- **2007–2012** — Kobilka, Lefkowitz: **β₂-adrenergic receptor** (β₂AR, 413 aa, 7TM)
+  등 **GPCR** 구조 (2012 노벨화학상). GPCR은 인간 신약 표적의 ~34% (Hauser 2017).
+  β₂AR-Gs complex 구조 (2011)로 active state 시각화. T4 lysozyme fusion이 결정화
+  trick.
+- **rhodopsin** (Palczewski 2000) — first GPCR 구조. retinal cofactor의 11-cis ↔
+  all-trans 이성화 = visual transduction. light → opsin 활성화 → transducin (Gαt)
+  GDP→GTP → PDE → cGMP 가수분해 → CNG channel close → photoreceptor hyperpolarization.
 
 ### 2-5. Cryo-EM 혁명 (2013–현재)
 
+- **1981** — Jacques Dubochet: 시료의 **vitrification** (액체 ethane plunge freeze)으로
+  얼음 결정 없는 무정형 얼음 안에 분자 보존. cryo-EM 시료 표준화.
 - **2013** — "**Resolution revolution**" — Cheng·Henderson·Frank 등이 direct
-  electron detector + 신호처리로 cryo-EM 해상도가 ~10 Å에서 **~3 Å** 으로 도약.
+  electron detector (DDD, K2/K3, Falcon, DE-20) + 신호처리로 cryo-EM 해상도가 ~10 Å에서
+  **~3 Å** 으로 도약. TRPV1 ion channel (Cheng·Julius 2013 *Nature*) 3.4 Å이 분기점.
 - **2017** — Henderson, Frank, Dubochet **노벨화학상** (cryo-EM 개발 공로).
+- **2020** — apoferritin (24-mer cage, 480 kDa) 1.22 Å cryo-EM (Naydenova·Russo 2020,
+  Yip 2020 *Nature*) — 결정학을 분해능에서 사실상 따라잡음. 2024년엔 ~1.15 Å까지 도달.
 - **2020년 이후** — 결정학·NMR을 빠르게 추월. PDB 신규 구조의 ~40%가 cryo-EM (2024).
-- **Cryo-ET** — 세포 안의 in situ 구조 — 분자 cell biology와 구조생물학의 융합.
+- **Cryo-ET** — 세포 안의 in situ 구조 — 분자 cell biology와 구조생물학의 융합. 핵공
+  복합체 (NPC, ~1000 단백질, ~120 MDa), 세포 안 ribosome 등 in situ.
 
 ### 2-6. AlphaFold 혁명 (2018–현재)
 
@@ -136,6 +173,18 @@ AlphaFold / RoseTTAFold  in silico    예측 (실험 대체 X) 2024 노벨화학
   **Protenix** (ByteDance) — AF3 수준의 오픈 모델.
 - **2024.10** — 노벨화학상: Hassabis·Jumper (AlphaFold), Baker (단백질 설계).
 
+### 2-6-1. 분자 카탈로그 — 외워둘 가치 있는 5개 거대 복합체
+
+| 복합체 | 분자량 | 구성 | 기능 |
+|---|---|---|---|
+| **ATP synthase** (F₁F₀) | ~600 kDa | F₁: α₃β₃γδε (3 catalytic site); F₀: a·b₂·c₈–c₁₅ ring | proton motive force → ATP 합성, c-ring 회전 |
+| **Ribosome 70S** | ~2.5 MDa | 30S (16S rRNA + 21 p) + 50S (23S + 5S rRNA + 34 p) | mRNA → 단백질 합성 (20 aa/sec 박테리아) |
+| **Proteasome 26S** | ~2.5 MDa | 20S core (α₇β₇β₇α₇, 4 ring) + 19S regulatory | polyUb-K48 단백질 분해 |
+| **Spliceosome** | ~4–5 MDa | 5 snRNP (U1, U2, U4, U5, U6) + 50+ 단백질 | pre-mRNA splicing, 2 transesterification step |
+| **Nuclear Pore Complex (NPC)** | ~120 MDa | ~30 nucleoporin × 8 (8-fold symmetry) | 핵-세포질 macromolecule 수송, ~30 nm 채널 |
+
+이들이 cryo-EM 혁명으로 ~3 Å 해상도에서 atom 수준으로 풀린 것이 2010년대 후반의 사건.
+
 ### 2-7. 단백질 설계 시대 (2018–현재)
 
 - **2018–2020** — Baker lab: Rosetta-based de novo design — TIM-barrel, novel fold.
@@ -147,6 +196,30 @@ AlphaFold / RoseTTAFold  in silico    예측 (실험 대체 X) 2024 노벨화학
 ---
 
 ## 3. 핵심 개념
+
+### 3-0. 단백질 folding의 열역학
+
+**Anfinsen dogma** (1957, RNase A refolding 실험, 1972 노벨상): "단백질의 native
+structure는 시퀀스에 의해 thermodynamically 결정된다." 즉 변성된 단백질을 환경 회복
+시 다시 native fold로 자발적으로 접힘.
+
+```
+ΔG_folding = ΔH - TΔS  ≈  -5 ~ -15 kcal/mol  (전형적 globular protein)
+
+  ΔH < 0:  H-bond, van der Waals, salt bridge 형성
+  -TΔS > 0:  conformational entropy 손실 (chain 자유도 ↓)
+  +TΔS > 0:  hydrophobic effect (물 분자 자유도 ↑) — 사실상 folding의 추진력
+```
+
+**Levinthal paradox** (1969): 100 aa 단백질이 임의 conformation 탐색 시 우주 나이보다
+오랜 시간 필요. 실제 folding은 µs–s. 답은 **folding funnel** (Wolynes·Onuchic 1990s) —
+무한 평탄 random search가 아니라 깔때기 모양 자유에너지 풍경에서 native로 수렴.
+
+**Chaperone**: 단독 folding이 어려운 단백질을 돕는 단백질.
+- **HSP70** (DnaK in E. coli, ATP 의존): nascent chain 보호.
+- **HSP60 / GroEL-GroES** (E. coli, 14-mer barrel + 7-mer cap, ~800 kDa): 챔버 안에서
+  folding. 미스폴딩 단백질의 마지막 기회.
+- **HSP90**: 신호 단백질 (steroid receptor, kinase) 의 conformation 유지.
 
 ### 3-1. 단백질 구조의 4단계
 
@@ -216,24 +289,42 @@ DSSP (Define Secondary Structure of Proteins) 표기:
 
 | Motif | 구조 | 기능 |
 |---|---|---|
-| **Zinc finger** | Cys₂-His₂ 등 Zn²⁺ 결합 | DNA 결합 (TF) |
-| **Leucine zipper** | 두 α-helix의 Leu 반복 | dimerization |
-| **Helix-turn-helix** | DNA 결합 | 박테리아 TF |
-| **β-barrel** | β-strand가 원통 모양 | porin (막), GFP |
-| **Greek key** | β-sheet의 특정 topology | immunoglobulin fold |
-| **Rossmann fold** | α/β/α, NAD/FAD 결합 | dehydrogenase |
-| **TIM barrel** | (β/α)₈ barrel | 효소의 ~10% |
+| **Zinc finger** | Cys₂-His₂ 등 Zn²⁺ 결합 | DNA 결합 (TF) — Sp1, GLI, ZFP, TFIIIA |
+| **Leucine zipper** | 두 α-helix의 Leu 반복 (heptad d position) | dimerization — Fos, Jun, C/EBP, GCN4 |
+| **Helix-turn-helix (HTH)** | DNA 결합 | 박테리아 TF — λ repressor, Cro, LacI |
+| **β-barrel** | β-strand가 원통 모양 | porin (OmpF, OmpA, 막), GFP (11-strand barrel) |
+| **Greek key** | β-sheet의 특정 topology | immunoglobulin fold (Ig domain, ~110 aa) |
+| **Rossmann fold** | α/β/α, NAD/FAD 결합 (GxGxxG motif) | dehydrogenase — LDH, MDH, GAPDH |
+| **TIM barrel** | (β/α)₈ barrel | 효소의 ~10% — triose-P isomerase (이름 유래), enolase, RuBisCO |
+| **WD40 repeat** | 7개 blade β-propeller | scaffold — Gβ, WDR5, COP1 |
+| **EF-hand** | helix-loop-helix Ca²⁺ binding | calmodulin, troponin C, parvalbumin |
+| **SH2 domain** | phospho-Tyr 결합 (~100 aa) | 신호 전달 — Grb2, Src, STAT |
+| **SH3 domain** | proline-rich (PxxP) 결합 (~60 aa) | 신호 전달 — Grb2, Src |
+| **PH domain** | phosphoinositide 결합 | 막 표적 — Akt PH (PIP3 binding) |
+| **Kringle** | 3 disulfide knot | plasminogen, hepatocyte growth factor |
+| **EGF-like** | 6 cysteine, 3 disulfide | Notch, factor IX/X, fibrillin |
+| **Death domain** | 6-helix bundle | apoptosis — FADD, TRADD, RIP |
 
 ### 3-4. 본질적 무질서 단백질 (Intrinsically Disordered Protein, IDP)
 
 오랜 "**구조 = 기능**" 도그마의 예외. 어떤 단백질은 **고정된 fold 없이도 기능**한다.
 
 - 인간 단백질의 ~30%가 IDP 영역(>30 잔기의 disordered region)을 갖는다.
-- p53의 N-말단 transactivation domain, TAU, α-synuclein, IDP의 예시.
+- 대표 IDP/IDR 예시 (생리·병리):
+  - **p53 N-말단 transactivation domain** (TAD, 1–60 aa) — MDM2 결합 시 induced fit으로
+    α-helix 형성. p53의 ~37% 가 disordered.
+  - **α-synuclein** (140 aa, 14 kDa) — 정상 시 IDP, 응집 시 amyloid fibril → 파킨슨병
+    Lewy body. PD 환자 뇌척수액에서 oligomer 검출 가능.
+  - **Tau** (4 isoform, 352–441 aa) — microtubule binding, hyperphosphorylation 후
+    paired helical filament → 알츠하이머 NFT.
+  - **FUS, TDP-43** (RNA-binding proteins) — low-complexity domain이 LLPS의 driver,
+    ALS·FTD에서 응집.
+  - **histone H1, H3 tail** — 핵 단백질의 IDP 영역.
 - 기능: **transient binding**(여러 partner와 약하게), **regulation hub**, **liquid-
-  liquid phase separation (LLPS)** 의 driver.
-- 측정: NMR (특히 강함), SAXS, single-molecule FRET, predictor (IUPred, PONDR,
-  AlphaFold pLDDT < 50).
+  liquid phase separation (LLPS)** 의 driver. p53 TAD가 MDM2·CBP·TFIIH 등 여러 partner와
+  IDR-folding-upon-binding으로 동일 잔기를 다른 binding partner에 재사용.
+- 측정: NMR (특히 강함, chemical shift dispersion 좁음), SAXS (radius of gyration 큼),
+  single-molecule FRET, predictor (IUPred, PONDR, AlphaFold pLDDT < 50).
 
 > AlphaFold가 어떤 잔기를 disordered로 예측(pLDDT 매우 낮음)하는 것은 "예측 실패"
 > 가 아니라 **"여기는 본래 무질서함"** 일 가능성이 크다.
@@ -527,10 +618,14 @@ python protein_mpnn_run.py \
 ##### Baker lab의 대표 성과
 
 - 신규 fold 단백질 (TIM-barrel, β-barrel) — 자연에 없는 새 fold.
-- **De novo binder** — 특정 표적에 결합하는 단백질. SARS-CoV-2 spike binder, IL-2
-  mimic 등.
-- **De novo enzyme** — 합리적 활성 부위 설계.
-- **De novo 항체** — 2023–2024년 본격화.
+- **Top7** (Kuhlman 2003 *Science*) — 자연에 없는 fold, 디자인된 첫 단백질. αβ topology.
+- **De novo binder** — 특정 표적에 결합하는 단백질. SARS-CoV-2 spike binder (Cao 2020
+  *Science*), IL-2 mimic (Silva 2019 *Nature* — IL-2와 같은 receptor binding이지만
+  부작용 적음, "neoleukin-2/15"), TGFβ binder, **mini-protein vaccine**.
+- **De novo enzyme** — Kemp eliminase, Diels-Alderase, retro-aldolase (Röthlisberger
+  2008 *Nature*) — RosettaDesign 합리적 활성 부위 설계.
+- **De novo 항체** — 2023–2024년 본격화 (Bennett·Watson 2024 *Nature*).
+- **De novo signaling complex** — co-localized 멀티-subunit binder.
 
 2024년 노벨화학상의 절반이 Baker lab의 단백질 설계 공로.
 
@@ -653,6 +748,17 @@ ML 기반 force field:
 RNA도 단백질 못지않게 복잡한 구조를 갖는다. ribosome, riboswitch, IRES, group I/II
 intron, tRNA, miRNA precursor 등.
 
+#### 대표 RNA 구조
+
+- **tRNA** (~76 nt, L-shape) — 1974 Kim·Rich, Klug. 첫 핵산 3D 구조. anticodon loop +
+  acceptor stem (CCA-3'). 20+ modified base (m1A, ψ, D, m5C 등).
+- **Hammerhead ribozyme** — 자기 절단 RNA, 50 nt. ribozyme의 첫 구조.
+- **Group I intron** (Tetrahymena, Cech 1989 노벨화학상) — RNA self-splicing.
+- **Riboswitch** — 5'UTR이 ligand 직접 결합 (FMN, TPP, lysine, glycine 등) → 구조
+  변화로 전사·번역 조절. 박테리아 약물 표적.
+- **HIV TAR**, **HIV RRE** — 바이러스 조절 RNA.
+- **HOTAIR**, **NEAT1**, **MALAT1** — 긴 비코딩 RNA (lncRNA), 핵 구조·암.
+
 #### Secondary 구조 vs Tertiary
 
 - **Secondary**: stem-loop, hairpin, internal loop, bulge — Watson-Crick + G-U
@@ -681,10 +787,28 @@ CASP15 (2022) 부터 RNA structure가 별도 카테고리. 단백질만큼 성�
 
 #### GPCR — 구조 혁명
 
-- **2007** — β₂-adrenergic 첫 구조 (Kobilka).
-- **2011** — A2A adenosine, 다른 GPCR 줄지어 풀림.
-- **2017** — Cryo-EM이 GPCR-G protein 복합체 routine 풀이.
+- **2000** — rhodopsin (Palczewski) — 첫 GPCR 구조. retinal cofactor 가 Schiff base로
+  Lys296 결합. light가 11-cis → all-trans 이성화를 trigger.
+- **2007** — **β₂-adrenergic** 첫 구조 (Kobilka). T4 lysozyme fusion으로 결정화 trick.
+  adrenaline·albuterol 등 β-agonist의 분자 기제 규명.
+- **2011** — Rasmussen·Kobilka: β₂AR–Gs 복합체 활성상태 구조. nanobody Nb35 사용.
+- **2011** — A2A adenosine, 다른 GPCR 줄지어 풀림. opioid receptor (μ, δ, κ), CXCR4,
+  dopamine D3, histamine H1, M2/M3 muscarinic 등.
+- **2017** — Cryo-EM이 GPCR-G protein 복합체 routine 풀이. calcitonin receptor-Gs
+  (Liang 2017 *Nature*) 가 분기점.
 - **2024** — AF3로 GPCR-ligand prediction.
+
+##### GPCR의 7TM 구조
+
+7개 trans-membrane α-helix (TM1–TM7) + intracellular loop (ICL1–3) + extracellular
+loop (ECL1–3). 활성화 시 **TM6 cytoplasmic end가 14 Å 바깥쪽으로 회전** — Gα subunit
+binding site 노출. ligand → conformational change → Gα GDP→GTP → downstream
+(adenylate cyclase / PLC / Rho 등).
+
+**약물 표적으로서**: FDA 승인 약물의 ~34%가 GPCR 표적 (Hauser 2017 *Nat Rev Drug Discov*).
+β-blocker (propranolol, metoprolol, atenolol — β-adrenergic), AT1R blocker (losartan,
+valsartan — 혈압), antihistamine (loratadine, cetirizine — H1), antipsychotic
+(haloperidol, clozapine — D2, 5-HT2A), opioid (morphine, fentanyl — μ-OR).
 
 ##### GPCR DB
 
@@ -693,17 +817,39 @@ CASP15 (2022) 부터 RNA structure가 별도 카테고리. 단백질만큼 성�
 
 #### Ion channel, transporter
 
-- Kv (potassium voltage-gated): MacKinnon 노벨화학상 2003.
-- ABC transporter, MFS transporter — 큰 막횡단 단백질.
+- **K⁺ channel (KcsA, Kv1.2, hERG 등)**: MacKinnon 노벨화학상 2003. **TVGYG selectivity
+  filter** 가 K⁺ (~2.8 Å)을 dehydrate 후 carbonyl O로 정확히 fit; Na⁺ (~1.9 Å)은 너무
+  작아 거부. K⁺ 흐름속도 ~10⁸/sec — diffusion limit에 가까움. hERG K⁺ channel 차단
+  신약은 QT prolongation 부작용 → FDA hERG screening 의무.
+- **Na⁺ channel (Nav1.1–1.9)**: 활동전위, 국소 마취제(lidocaine), 진통제(carbamazepine).
+- **Ca²⁺ channel (Cav)**: nifedipine·amlodipine (혈압).
+- **ABC transporter**: ATP-binding cassette. 인간 49개. CFTR (cystic fibrosis,
+  ΔF508 변이가 백인 발생률 1/2500), MDR1/P-gp (다제내성), ABCA1 (HDL formation).
+- **GLUT** (SLC2 family, MFS fold): glucose transporter. GLUT1 (적혈구·BBB),
+  GLUT2 (간·췌장 β-cell), GLUT4 (근육·지방, insulin-responsive).
+- **Aquaporin** (Agre 2003 노벨화학상): 물 분자 transport, NPA motif.
 
 ### 4-8. 생체분자 응축물 (Biomolecular Condensate)
 
 LLPS (liquid-liquid phase separation) — 단백질·RNA 가 막 없이 액상 응축물 형성.
 
-- **P-body, stress granule, nucleolus, Cajal body** 등.
-- 주된 driver: IDP + RNA 결합 + multivalent interaction.
+- **P-body, stress granule, nucleolus, Cajal body, PML body** 등.
+- 주된 driver: IDP + RNA 결합 + multivalent interaction. low-complexity domain
+  (LCD), prion-like domain (PLD), Arg/Tyr rich tract, polyQ/polyG tract.
+- 대표 인자: **FUS** (526 aa, ALS 변이), **TDP-43** (414 aa, ALS·FTD), **hnRNPA1**,
+  **EWS·FLI1** (Ewing sarcoma fusion), **MED1·BRD4** (transcriptional condensate),
+  **G3BP1·2** (stress granule), **NPM1** (nucleolus의 amphiphilic scaffold).
 - Hyman, Brangwynne, Rosen 등이 2010년대 중반부터 부상시킴.
-- 신호전달·전사·스트레스 응답에 중요.
+- 신호전달·전사·스트레스 응답에 중요. CSK·SOS-RAS 응축물, T cell receptor (TCR)
+  signaling cluster (LAT condensate, Rosen).
+
+#### 단백질 구조의 정량 감각
+
+- Globular 단백질 평균 밀도: ~1.35 g/cm³ (소금기 있는 결정 ~1.2 g/cm³).
+- 단백질 1 nm³당 평균 ~1 잔기. 50 kDa 단백질의 부피 ~60 nm³ (~5 nm 지름의 구).
+- 활성부위 pocket: 평균 ~500 Å³, druggable threshold 200–800 Å³.
+- 친수성/소수성 분포: globular 단백질 표면의 ~80%는 친수성, 코어는 ~80% 소수성
+  (Lys/Arg/Asp/Glu/Asn/Gln/Ser/Thr → 표면, Val/Leu/Ile/Phe/Met → 코어).
 
 구조생물학 입장에선 새로운 분야 — "구조 없는 응집(condensate)" 이 어떻게 기능하나.
 
@@ -907,6 +1053,23 @@ Voigt lab의 융합 방향.
 - **Rosetta Commons workshop** — 단백질 설계.
 
 ---
+
+### 8-6. 구조생물학의 분자 카탈로그 (외워두면 좋은 12개)
+
+| 분자 | 크기 | 첫 구조 / 인물 | 의의 |
+|---|---|---|---|
+| **Myoglobin** | 153 aa | 1958 Kendrew (1962 노벨) | 첫 단백질 구조 |
+| **Hemoglobin** | α₂β₂, 574 aa | 1959 Perutz (1962 노벨) | 알로스테릭 cooperative |
+| **Lysozyme** | 129 aa | 1965 Phillips | 첫 효소 메커니즘 |
+| **DNA double helix** | 2 strand | 1953 Watson·Crick·Franklin | 유전 분자 |
+| **tRNA** | 76 nt | 1974 Kim·Rich·Klug | L-shape, 첫 핵산 3D |
+| **Photosynthetic RC** | 4 subunit | 1985 Deisenhofer (1988 노벨) | 첫 막단백질 |
+| **HIV protease** | 99 aa × 2 | 1989 Navia | SBDD 시작 |
+| **Bacteriorhodopsin** | 248 aa | 1990 Henderson | 첫 EM atomic model |
+| **K⁺ channel (KcsA)** | 4-mer | 1998 MacKinnon (2003 노벨) | ion selectivity |
+| **Rhodopsin / β₂AR** | 7TM | 2000/2007 (2012 노벨) | GPCR의 시작 |
+| **Ribosome 70S** | ~2.5 MDa | 2000 Ramakrishnan·Steitz·Yonath (2009 노벨) | rRNA catalysis |
+| **ATP synthase F₁** | α₃β₃γ | 1994 Walker (1997 노벨) | 회전형 nano-motor |
 
 *"우리는 구조를 보지 않고는 생명을 이해할 수 없다. 화학은 본질적으로 3차원이다."*
 — Linus Pauling (paraphrase, 1939).
