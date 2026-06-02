@@ -58,6 +58,11 @@ callouts:
     title: 중요
     color: red
 
+# ── Mermaid 다이어그램 (just-the-docs 내장 지원) ─────────────────
+# ```mermaid 코드 블록 자동 렌더. 분자 경로·신호전달·계통도 표시용.
+mermaid:
+  version: "11.4.0"
+
 # ── 빌드 ────────────────────────────────────────────────────────
 plugins:
   - jekyll-remote-theme

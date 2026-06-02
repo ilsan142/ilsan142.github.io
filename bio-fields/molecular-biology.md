@@ -482,24 +482,30 @@ DNA는 매일 수만 번 손상됩니다 (UV, ROS, 화학물질, 복제 오류, 
 
 분자 단계:
 
-```
-DSB
-  ↓
-MRN complex (MRE11-RAD50-NBS1) 인식 → ATM 활성
-  ↓
-End resection: CtIP + MRN → 짧은 절제 → BLM/DNA2 또는 EXO1 → 긴 3' ssDNA
-  ↓
-RPA가 ssDNA 코팅
-  ↓
-BRCA1 + BRCA2 → RPA를 RAD51로 교체 (BRCA2가 핵심 mediator)
-  ↓
-RAD51 nucleoprotein filament → homology search → sister chromatid 침투
-  ↓
-D-loop 형성 → Pol δ extension → Holliday junction
-  ↓
-Resolvase (MUS81-EME1, SLX1-SLX4, GEN1) 또는 BLM-TOP3A "dissolution"
-  ↓
-Crossover 또는 non-crossover 결과
+```mermaid
+flowchart TD
+    A([DSB 형성]) --> B[MRN complex<br/>MRE11 · RAD50 · NBS1<br/>인식]
+    B --> C[ATM 활성<br/>γH2AX · MDC1 동원]
+    C --> D[End resection<br/>CtIP + MRN — 짧은 절제]
+    D --> E[BLM·DNA2 또는 EXO1<br/>긴 3′ ssDNA 생성]
+    E --> F[RPA가 ssDNA 코팅<br/>secondary structure 방지]
+    F --> G[BRCA1 + BRCA2 → RAD51 교체<br/>BRCA2가 핵심 mediator]
+    G --> H[RAD51 nucleoprotein filament<br/>homology search<br/>sister chromatid 침투]
+    H --> I[D-loop 형성]
+    I --> J[Pol δ extension]
+    J --> K[Holliday junction]
+    K --> L{Resolution}
+    L -->|Resolvase 절단| M[MUS81-EME1<br/>SLX1-SLX4<br/>GEN1]
+    L -->|Dissolution| N[BLM-TOP3A-RMI1/2<br/>convergent migration]
+    M --> O([Crossover 또는 Non-crossover])
+    N --> O
+
+    classDef start fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef end_node fill:#c8e6c9,stroke:#1b5e20,stroke-width:2px
+    classDef decision fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    class A start
+    class O end_node
+    class L decision
 ```
 
 - **S/G2 phase** 에서만 (sister가 있어야), G1에는 NHEJ가 우세 — 선택은 **53BP1 (NHEJ 촉진) vs BRCA1 (HR 촉진)** 의 길항
