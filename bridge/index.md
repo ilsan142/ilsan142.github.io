@@ -50,13 +50,30 @@ permalink: /bridge/
 **주제**: ProteinMPNN · ESM-IF · AlphaFold 3 를 묶어 "원하는 구조 → 시퀀스"
 역설계 루프 만들기. wet-lab 피드백을 코드 루프에 어떻게 끼우는지.
 
+### [Case C. Variant → 임상 해석](case-variant-clinical)
+**대상**: 임상 유전상담사 · 의생명정보학자 · AI 엔지니어 <br>
+**주제**: Trio WES 받아 GATK/DeepVariant 호출 → VEP·AlphaMissense annotation →
+ClinVar·HPO 표현형 매칭 → LLM RAG로 임상 보고서 초안까지. ACMG/AMP 분류와
+사람의 마지막 판단이 어디 들어가는지.
+
+### [Case D. Single-cell Cell Type Annotation](case-singlecell-annotation)
+**대상**: AI 엔지니어 · 면역학자 · 종양 single-cell 연구자 <br>
+**주제**: PBMC 또는 tumor scRNA-seq → scanpy QC·클러스터링 → marker gene +
+scGPT·Geneformer zero-shot annotation → manual 교차 검증. Foundation model이
+"맞다"고 말해도 의심해야 하는 지점.
+
+### [Case E. Liquid Biopsy + Mutational Signature](case-liquid-biopsy)
+**대상**: 암유전체학자 · 임상 종양학자 · AI 엔지니어 <br>
+**주제**: cfDNA/ctDNA 시퀀싱 → 변이 호출 (low VAF) → SBS 시그니처 추출 (SigProfiler) →
+BRCA HRD · APOBEC · smoking 해석 → 치료 결정 연결. Liquid biopsy의 detection
+한계와 false negative.
+
 ---
 
 ## 앞으로 추가할 케이스 (계획)
 
-- **Case C. Variant → Clinical** : VCF + 전자의무기록 RAG로 희귀질환 후보 좁히기
-- **Case D. Single-cell trajectory** : scRNA-seq 데이터에서 scGPT + Pseudotime
-- **Case E. Cryo-EM density → atomic model** : AlphaFold 3 + ModelAngelo
 - **Case F. CRISPR guide design** : DNABERT-2 임베딩으로 off-target 예측
+- **Case G. Cryo-EM density → atomic model** : ModelAngelo + AlphaFold 3 cross-check
+- **Case H. Microbiome 16S → function** : QIIME2 + PICRUSt2 + 임상 metabolite
 
 기여 환영 — Issues / PR 로.
