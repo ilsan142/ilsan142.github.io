@@ -26,6 +26,22 @@ code, pre {
   border-radius: 0 6px 6px 0;
 }
 
+// 화면 크기에 따라 유동적으로: viewport의 90%, 1800px 상한
+// — 작은 노트북에서는 그대로, 큰 모니터에서는 자동 확장
 .main-content {
-  max-width: 1080px;
+  max-width: min(90%, 1800px);
+}
+
+// just-the-docs의 main wrapper도 같은 정책 적용
+.main {
+  max-width: none;
+}
+.main-content-wrap {
+  max-width: none;
+}
+
+// 표는 본문 폭을 꽉 채우도록 (한국어 본문 + 영어 병기로 폭이 늘어남)
+.main-content table {
+  display: table;
+  width: 100%;
 }
