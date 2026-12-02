@@ -14,7 +14,8 @@ permalink: /
 
 [Bio 전공자 → AI](for-bio/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [AI 엔지니어 → Bio](for-ai/){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[통합 케이스](bridge/){: .btn .fs-5 .mb-4 .mb-md-0 }
+[통합 케이스](bridge/){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[환경 설정](setup/){: .btn .btn-outline .fs-5 .mb-4 .mb-md-0 }
 
 ---
 
