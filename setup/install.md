@@ -10,7 +10,7 @@ description: "Windows에서 WSL2 + Ubuntu + Miniforge(mamba) + JupyterLab 분석
 # 분석 환경 세팅하기: WSL2 → Ubuntu → mamba → JupyterLab
 {: .no_toc }
 
-Windows PC 한 대로 생명정보학 + AI 분석 환경을 만듭니다. 각 층이 왜 필요한지는 [1. 왜 이렇게 구성하나](../why/)를 먼저 보세요.
+Windows PC 한 대로 생명정보학 + AI 분석 환경을 만듭니다. 각 계층이 왜 필요한지는 [1. 왜 이렇게 구성하나](../why/)를 먼저 보세요.
 {: .fs-6 .fw-300 }
 
 <details open markdown="block">
@@ -26,7 +26,7 @@ Windows PC 한 대로 생명정보학 + AI 분석 환경을 만듭니다. 각 �
 
 | 구성 요소 | 역할 | 이유 |
 |---|---|---|
-| **WSL2** | Windows 안의 진짜 Linux 커널 | 생명정보학 도구(samtools, bwa, STAR, GATK …)는 대부분 Linux 전용 |
+| **WSL2** | Windows 안에서 실행되는 실제 Linux 커널 | 생명정보학 도구(samtools, bwa, STAR, GATK …)는 대부분 Linux 전용 |
 | **Ubuntu (LTS)** | Linux 배포판 | 튜토리얼·에러 검색 결과가 가장 많음 |
 | **Miniforge (mamba)** | 패키지·환경 관리자 | conda-forge + bioconda 채널 기본, 빠른 의존성 해결, Anaconda 상용 라이선스 문제 없음 |
 | **JupyterLab** | 대화형 분석 | Python/R 노트북, Windows 브라우저에서 그대로 접속 |
@@ -109,7 +109,7 @@ sudo apt install -y build-essential git curl wget unzip htop
 | `/mnt/c/`, `/mnt/d/` | **매우 느림** (수~수십 배) | Windows 파일 잠깐 읽기/복사 |
 
 {: .important }
-> FASTQ 정렬, `mamba install`, `git` 같은 I/O 많은 작업은 반드시 **Linux 홈(`~`) 안**에서 하세요.
+> FASTQ 정렬, `mamba install`, `git` 같이 I/O가 많은 작업은 반드시 **Linux 홈(`~`) 안**에서 하세요.
 > Windows 탐색기에서 Linux 파일은 주소창에 `\\wsl$\Ubuntu-24.04\home\<user>` 로 열 수 있습니다.
 
 ---
@@ -255,7 +255,7 @@ mamba install -n bio ipykernel -y
 mamba create -n rbio r-base r-irkernel bioconductor-deseq2 r-tidyverse -y
 ```
 
-`r-irkernel`이 있으면 `nb_conda_kernels`가 R 커널도 자동으로 잡습니다.
+`r-irkernel`이 있으면 `nb_conda_kernels`가 R 커널도 자동으로 인식합니다.
 
 ### 4-3. 실행 — Windows 브라우저로 접속
 
@@ -302,8 +302,8 @@ NVIDIA GPU가 있으면 WSL2에서 CUDA를 그대로 씁니다.
    ```
 
 {: .warning }
-> **WSL 안에 Linux용 NVIDIA 드라이버를 설치하지 마세요.** Windows 드라이버가 WSL로 노출되는 구조라
-> 리눅스 드라이버를 깔면 오히려 깨집니다.
+> **WSL 안에 Linux용 NVIDIA 드라이버를 설치하지 마세요.** WSL은 Windows 드라이버를 그대로 공유해서 쓰는 구조라
+> 리눅스 드라이버를 설치하면 오히려 충돌이 납니다.
 
 ---
 

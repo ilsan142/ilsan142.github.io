@@ -10,7 +10,7 @@ description: "생명정보학·AI 분석 툴과 그 의존성, 그리고 WSL·co
 # 왜 이렇게 구성하나
 {: .no_toc }
 
-"pip install 하면 되는 거 아냐?"에 대한 답. 분석 툴이 **무엇으로 만들어졌고 무엇에 기대는지**를 보면 환경 구조가 저절로 나옵니다.
+"pip install 하면 되는 거 아냐?"에 대한 답. 분석 툴이 **무엇으로 만들어졌고 무엇에 의존하는지**를 보면 환경을 왜 이렇게 구성해야 하는지 자연스럽게 이해됩니다.
 {: .fs-6 .fw-300 }
 
 <details open markdown="block">
@@ -39,7 +39,7 @@ flowchart LR
 
 이걸 종류별로 나누면:
 
-| 분류 | 대표 툴 | 만든 언어 | 주로 쓰는 곳 |
+| 분류 | 대표 툴 | 개발 언어 | 주요 용도 |
 |---|---|---|---|
 | **CLI 바이너리** | samtools, bcftools, bedtools, bwa, bowtie2, STAR, minimap2, salmon | C / C++ | 정렬, 변이, 파일 조작 |
 | **JVM 툴** | GATK, Picard, FastQC, Nextflow | Java | 변이 콜링, QC, 파이프라인 |
@@ -57,9 +57,9 @@ flowchart LR
 
 ## 2. 그 툴들이 기대는 디펜던시
 
-툴은 혼자 돌지 않습니다. 겉으로 보이지 않는 **시스템 라이브러리·런타임**이 밑에 깔려 있습니다.
+툴은 단독으로 실행되지 않습니다. 겉으로 보이지 않는 **시스템 라이브러리·런타임**이 밑에 깔려 있습니다.
 
-| 툴 | 필요한 것 (디펜던시) | 없거나 버전이 틀리면 |
+| 툴 | 필요한 것 (디펜던시) | 없거나 버전이 맞지 않으면 |
 |---|---|---|
 | samtools / bcftools | **htslib**, zlib, bzip2, xz(lzma), libcurl, openssl | `error while loading shared libraries: libhts.so` |
 | pysam | Python + **htslib**를 C로 컴파일한 바인딩 | pip 설치 시 컴파일 실패 (`gcc`, 헤더 없음) |
@@ -102,8 +102,8 @@ flowchart LR
 ### ① 왜 Linux (WSL2)인가
 
 - bioconda 패키지는 **linux-64**가 1순위 지원 대상이고, Windows 네이티브 빌드는 대부분 없습니다.
-- HPC 클러스터, 클라우드, Docker 모두 Linux → 로컬에서 짠 스크립트가 **서버에서 그대로** 돕니다.
-- WSL2는 가상화된 **진짜 Linux 커널**이라 Cygwin/Git Bash와 달리 바이너리가 그대로 실행됩니다.
+- HPC 클러스터, 클라우드, Docker 모두 Linux → 로컬에서 짠 스크립트가 **서버에서 그대로** 실행됩니다.
+- WSL2는 가상화된 **실제 Linux 커널**이라 Cygwin/Git Bash와 달리 바이너리가 그대로 실행됩니다.
 - Windows 파일, 브라우저, VS Code와는 그대로 연결됩니다 → 듀얼부팅 불필요.
 
 ### ② 왜 pip가 아니라 conda (mamba)인가
@@ -130,7 +130,7 @@ flowchart LR
 ### ③ 왜 Miniforge + conda-forge + bioconda인가
 
 - **bioconda**: 1만 개가 넘는 생명정보학 툴을 미리 빌드해 둔 채널. 대신 **conda-forge를 기반 라이브러리로 쓰도록** 만들어져 있습니다.
-- 그래서 채널 순서는 반드시 `conda-forge` → `bioconda`, 우선순위는 `strict`. 순서가 틀리면 htslib 같은 공용 라이브러리 버전이 섞여 깨집니다.
+- 그래서 채널 순서는 반드시 `conda-forge` → `bioconda`, 우선순위는 `strict`. 순서가 잘못되면 htslib 같은 공용 라이브러리 버전이 섞여 깨집니다.
 - **Miniforge**는 처음부터 conda-forge만 쓰도록 설정된 최소 설치판이라 이 조건을 기본으로 만족하고, mamba가 함께 들어 있습니다.
 - Anaconda `defaults` 채널은 conda-forge와 빌드 방식이 달라 섞으면 충돌하고, 일정 규모 이상 기관은 상용 약관 적용 대상일 수 있습니다.
 
@@ -148,11 +148,11 @@ paper2023   ← 특정 논문 재현용 고정 버전
 - **충돌 격리**: numpy 1.x가 필요한 툴과 2.x가 필요한 툴이 서로를 망가뜨리지 않습니다.
 - **복구가 쉬움**: 망가지면 `conda env remove` 후 다시 만들면 끝. base를 망가뜨리면 conda 전체를 재설치해야 합니다.
 - **재현성**: 환경 하나 = `environment.yml` 하나 → 논문·동료·서버에 그대로 전달.
-- **solver 속도**: 환경이 작을수록 mamba가 버전 조합을 빨리 찾습니다.
+- **의존성 계산 속도**: 환경이 작을수록 mamba가 버전 조합을 빨리 찾습니다.
 
 ### ⑤ 왜 JupyterLab을 따로 두는가
 
-- JupyterLab 자체도 수십 개의 디펜던시(tornado, nodejs 확장 등)를 가집니다. 분석 환경마다 깔면 **분석 패키지와 충돌**할 수 있습니다.
+- JupyterLab 자체도 수십 개의 패키지(tornado, nodejs 확장 등)에 의존합니다. 분석 환경마다 깔면 **분석 패키지와 충돌**할 수 있습니다.
 - **Jupyter는 하나, 커널은 여러 개** 구조면 한 브라우저 탭에서 Python(bio), R(rbio), GPU(ai) 노트북을 번갈아 열 수 있습니다.
 - JupyterLab을 업데이트해도 분석 환경은 그대로 → 결과가 바뀌지 않습니다.
 
@@ -169,4 +169,4 @@ paper2023   ← 특정 논문 재현용 고정 버전
 | "노트북마다 다른 환경을 쓰고 싶어요" | ⑤ Jupyter 커널 |
 | "서버/동료 PC에서 결과가 달라요" | ④ `environment.yml` (+ 필요시 컨테이너) |
 
-이제 실제로 쌓으러 갑니다 → [2. 분석 환경 세팅하기](../install/)
+이제 실제로 구축해 봅니다 → [2. 분석 환경 세팅하기](../install/)
