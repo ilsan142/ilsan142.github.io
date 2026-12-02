@@ -18,6 +18,7 @@ description: "두 트랙 공통 출발점 — 생명정보학 + AI 분석 환경
 |---|---|---|
 | 1 | [왜 이렇게 구성하나](why/) | 분석에 필요한 툴, 그 툴들의 디펜던시, 그래서 생기는 문제와 계층별 해법 |
 | 2 | [분석 환경 세팅하기](install/) | Windows → WSL2 → Ubuntu → Miniforge(mamba) → JupyterLab 실제 설치 |
+| 3 | [(선택) GitHub 사용해보기](github/) | JupyterLab에서 노트북을 만들고 Git으로 커밋해 GitHub에 업로드 |
 
 ```mermaid
 flowchart LR

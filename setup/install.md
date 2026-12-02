@@ -330,4 +330,5 @@ NVIDIA GPU가 있으면 WSL2에서 CUDA를 그대로 씁니다.
 - [ ] Windows 브라우저에서 JupyterLab 접속, `bio` 커널 선택 가능
 - [ ] (GPU) `torch.cuda.is_available()` → `True`
 
-환경이 준비됐으면 → [Bio → AI 트랙](../../for-bio/) 또는 [AI → Bio 트랙](../../for-ai/)으로.
+환경이 준비됐으면 → [3. (선택) GitHub 사용해보기](../github/)로 첫 노트북을 만들어 올려 보거나,
+[Bio → AI 트랙](../../for-bio/) 또는 [AI → Bio 트랙](../../for-ai/)으로.
