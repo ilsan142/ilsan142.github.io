@@ -3,11 +3,19 @@
 AI를 잘 쓰고 싶은 **생명정보학 전공자** 와, 생명정보학에 발을 들이려는 **AI 엔지니어**
 양쪽을 위한 한국어 양방향 가이드.
 
+## 처음이라면
+
+분석 환경부터 → [환경 설정](https://ilsan142.github.io/setup/) (WSL2 · mamba · JupyterLab · GitHub)
+
 ## 사이트 구조
 
 ```
 /
 ├── index.md                 # 랜딩 (두 트랙 진입점)
+├── setup/                   # 환경 설정 (두 트랙 공통 출발점)
+│   ├── why.md               # 왜 이렇게 구성하나 — 툴·의존성·계층별 해법
+│   ├── install.md           # WSL2 · Ubuntu · Miniforge(mamba) · JupyterLab 설치
+│   └── github.md            # (선택) JupyterLab 노트북 → Git → GitHub 업로드
 ├── for-bio/                 # Bio 전공자 → AI 트랙
 │   ├── coding-agents.md     # Claude Code · Cursor · Codex 입문
 │   ├── bio-ai-models.md     # AlphaFold · ESM · Boltz · Evo · scGPT ...
@@ -28,9 +36,20 @@ AI를 잘 쓰고 싶은 **생명정보학 전공자** 와, 생명정보학에 �
 │       ├── expression-analysis.md
 │       ├── structure-prediction.md
 │       └── clinical.md
+├── bio-fields/              # 생물학 분야별 심층 레퍼런스 (16개 분야)
+│   ├── molecular-biology.md · cell-biology.md · genetics.md
+│   ├── genomics.md · transcriptomics.md · proteomics.md · metabolomics.md
+│   ├── epigenomics.md · functional-genomics.md · single-cell-omics.md
+│   ├── structural-biology.md · systems-biology.md · evolutionary-biology.md
+│   └── cancer-genomics.md · immunogenomics.md · microbiomics.md
 ├── bridge/                  # 두 분야 통합 케이스 스터디
-│   ├── case-rnaseq.md       # Claude Code로 RNA-seq 파이프라인
-│   └── case-protein-design.md
+│   ├── case-rnaseq.md                # Claude Code로 RNA-seq 파이프라인
+│   ├── case-protein-design.md        # 단백질 설계
+│   ├── case-variant-clinical.md      # 변이 → 임상 해석
+│   ├── case-singlecell-annotation.md # scRNA-seq 세포 주석
+│   └── case-liquid-biopsy.md         # 액체생검
+├── misc/                    # 잡다한 지식
+│   └── ai-engineering-evolution.md   # 프롬프트 → 컨텍스트 → 하네스 → 루프 → 그래프
 └── omc-guide/               # 별도 가이드 (oh-my-claudecode)
     └── index.html
 ```
